@@ -44,6 +44,7 @@ Everything runs on a single Colab L4. Point sampling is CPU-bound and done once 
 The shared generalist stalls at σ ≈ 0.45 from both random init and specialist warm-start — roughly Fubini–Study, i.e. it has learned nothing shape-specific. Earlier attempts (v1/v2) to feed the recipe as an input to one network memorised the training shapes and did not transfer. Best-of-specialists via the router is the working generalist.
 
 ![Transfer: specialist vs generalist on held-out shapes](figures/fig1_transfer.png)
+"10-epoch scratch under fast LR decay; see correction in §2 and converged comparison in §3"
 
 ### 2. How far does a village extend?
 
