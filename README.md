@@ -14,6 +14,7 @@ Training a neural Calabi–Yau metric (cymetric, PhiFS ansatz) on a *neighbourho
 - **At the village edge (ε ≈ 0.8):** warm-start and scratch converge to the same σ ≈ 0.05; warm-start just gets there 2–3× sooner.
 - **The edge is a slope, not a cliff.** Zero-shot accuracy degrades smoothly with recipe distance, and warm-start beats an equal-budget scratch run at every radius we tested.
 - **One network for the whole space does not work** at this scale: a shared generalist stalls at σ ≈ 0.45 whether initialised randomly or from a specialist. "Best-of-specialists" plus a router is the generalist.
+- **Difficulty is distance, not degeneration.** None of the 118 shapes used here is near the discriminant locus (all sit inside the band spanned by random bicubics), so nearness to a singular shape explains neither which shapes are hard nor the ε = 0.8 tie.
 
 Covering a moduli space is therefore an engineering problem — tile it with villages — not a modelling problem.
 
@@ -36,7 +37,7 @@ Everything runs on a single Colab L4. Point sampling is CPU-bound and done once 
 
 ### 1. Specialists work; a shared generalist does not
 
-| | σ on own village | σ on unseen shape (warm-start, 10 ep) | σ on unseen shape (scratch, 10 ep) |
+| | σ on own village | σ on unseen shape (warm-start, 10 ep) | σ on unseen shape (scratch, 10 ep)[^1] |
 |---|---|---|---|
 | Specialist (per village) | ≈ 0.045 | ≈ 0.025 | ≈ 0.16 |
 | Shared generalist (all villages) | ≈ 0.45 | — | — |
@@ -44,7 +45,6 @@ Everything runs on a single Colab L4. Point sampling is CPU-bound and done once 
 The shared generalist stalls at σ ≈ 0.45 from both random init and specialist warm-start — roughly Fubini–Study, i.e. it has learned nothing shape-specific. Earlier attempts (v1/v2) to feed the recipe as an input to one network memorised the training shapes and did not transfer. Best-of-specialists via the router is the working generalist.
 
 ![Transfer: specialist vs generalist on held-out shapes](figures/fig1_transfer.png)
-| | σ on own village | σ on unseen shape (warm-start, 10 ep) | σ on unseen shape (scratch, 10 ep)[^1] |
 
 ### 2. How far does a village extend?
 
@@ -88,6 +88,16 @@ This was the obvious objection to Section 2, so we ran it. Every arm trained wit
 
 ![Convergence: scratch vs warm-start vs shrink-perturb, ε=0.2 and ε=0.8](figures/fig4_convergence.png)
 
+### 4. Are the hard shapes the near-singular ones?
+
+A natural worry about Sections 2–3 is that some perturbed shapes are hard not because they are far from the village but because they happen to lie close to the discriminant locus, where the bicubic becomes singular (p = 0 and all six partials ∂p/∂z_j vanish at the same point). As a proxy for distance to the discriminant we sample ~24 000 points on each shape with the same line-intersection construction cymetric uses, normalise each ℙ² factor to unit norm, and take the 1st percentile of |∇p| over its median. A shape close to a singular one has a tail of points where the gradient nearly vanishes, so its score drops. The same statistic computed on cymetric's own 50 000 sampled points agrees at Spearman 0.87 over the 90 shapes with a cached dataset, and 40 fresh random bicubics give the reference distribution.
+
+**Nothing is near-degenerate.** All 118 experiment shapes (4 bases, 48 training shapes, 12 held-outs, 48 radius shapes, 6 strangers) fall inside the band spanned by the 40 random bicubics (0.48–0.55 vs 0.47–0.56), and the smallest gradient found on any shape is 0.2–0.3× the median, never the orders-of-magnitude collapse a near-singular shape would show. The score is essentially a per-village constant (each village's shapes cluster within ±0.005 of their base) and has no relation to held-out difficulty across villages: C has the lowest score and the best zero-shot σ.
+
+**Difficulty is ε.** Over the 24 radius shapes of villages A and D, σ tracks ε at Spearman 0.98 (zero-shot) and 0.97 (warm-start). After removing the ε trend a weak correlation with the low-gradient tail remains (≈0.6 on 24 shapes; the shape with the fatter tail is the slightly harder member of its pair in 5 of 6 pairs that differ by more than the sampling and Monte-Carlo noise), and the same score correlates with scratch difficulty (+0.4), which does not depend on ε at all. We read this as intrinsic shape difficulty — where curvature concentrates — rather than degeneration; the σ differences involved are 0.001–0.04. Neither the ε = 0.8 tie nor the ranking of hard shapes is explained by nearness to the discriminant.
+
+![Degeneration check: score vs random bicubics, and score vs σ](figures/fig5_degeneration.png)
+
 ---
 
 ## What this means
@@ -102,7 +112,8 @@ This was the obvious objection to Section 2, so we ran it. Every arm trained wit
 
 - One family (bicubic), one village studied to convergence (A), two shapes per radius. Village D replicates the fixed-budget results only.
 - The village boundary is bracketed (between ε = 0.2 and 0.8), not located.
-- "Recipe distance" is Euclidean on normalised coefficients modulo phase; it is not a moduli-space metric and is not invariant under the full symmetry group of the ambient space.
+- "Recipe distance" is Euclidean on normalised coefficients modulo phase; it is not a moduli-space metric and is not invariant under the full symmetry group of the ambient space. Of the 100 coefficient directions, 16 are PGL(3)×PGL(3) reparametrisations and one is overall scale, so ε overstates the distance moved in the 83-dimensional complex-structure moduli space.
+- The degeneration proxy (Section 4) sees only sampled points; a singular locus with a very small basin could be missed by the percentile statistic, though the minimum-gradient statistic never collapsed either.
 - σ measures Ricci-flatness on sample points; nothing here is validated against a known exact metric or a downstream physical quantity.
 - No hyperparameter search on the specialist architecture.
 
@@ -114,6 +125,7 @@ This was the obvious objection to Section 2, so we ran it. Every arm trained wit
 scripts/moduli_net_v5.py   # villages A–D, specialists, router, held-out tests (Section 1)
 scripts/radius.py          # Section 2 (--base=A|B|C|D, --long for the 30-epoch budget)
 scripts/convergence.py     # Section 3 (--base=A; early stopping, 300-epoch ceiling)
+scripts/degeneration.py    # Section 4 (numpy only, CPU, ~6 min; run in the folder with the CSV logs)
 results/*.csv              # the logs behind every table above
 ```
 
@@ -127,6 +139,7 @@ Environment: cymetric from GitHub in a Python 3.11 venv with CUDA 11 pip wheels 
 
 - Replicate Sections 2–3 on a second family (quintic or a CICY) to check the village picture isn't bicubic-specific.
 - Locate the village boundary (ε = 0.3, 0.4, 0.5, 0.6 to convergence).
+- Report distances in the Weil–Petersson metric on complex-structure moduli space rather than in coefficient space, so "village radius" is a statement about the geometry rather than the parametrisation.
 - Downstream: Yukawa couplings / mass ratios on a three-generation ℤ₃×ℤ₃ quotient of the bicubic, where the metric's accuracy actually cashes out.
 
 Contact: justus@numinalabs.app

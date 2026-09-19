@@ -1,1 +1,1 @@
-Drop the CSV logs from Drive/cy_v4 here: moduli_v4_log.csv, moduli_v5_log.csv, radiusA_log.csv, radiusD_log.csv, radiusA_log_long.csv
+Drop the CSV logs from Drive/cy_v4 here: moduli_v4_log.csv, moduli_v5_log.csv, radiusA_log.csv, radiusD_log.csv, radiusA_log_long.csv, degeneration_log.csv (Section 4: per-shape degeneracy score with every logged σ joined in; the `cy_*` and `w_*` cross-check columns are filled only when the script runs next to the cached `moduli_data_*` folders — the Spearman 0.87 quoted in the README comes from that run)
