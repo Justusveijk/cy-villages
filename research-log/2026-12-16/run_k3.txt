@@ -1,0 +1,26 @@
+[check] Fermat: sigma_FS=0.3739  sigma_balanced(k=3)=0.1958  iters=7
+base: sigma_FS=0.4146 sigma*=0.2106 iters=10 MC repeats=[0.211  0.2124 0.2146]
+{'eps': 0.02, 'rep': 0, 'dist': 0.0199, 'sigma_FS': 0.4149, 'zero_shot': 0.2137, 'sigma_cold': 0.2129, 'sigma_warm': 0.2129, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0629} 54s
+{'eps': 0.02, 'rep': 1, 'dist': 0.02, 'sigma_FS': 0.4136, 'zero_shot': 0.212, 'sigma_cold': 0.2106, 'sigma_warm': 0.2106, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.0795} 65s
+{'eps': 0.02, 'rep': 2, 'dist': 0.0199, 'sigma_FS': 0.4175, 'zero_shot': 0.2143, 'sigma_cold': 0.2122, 'sigma_warm': 0.2122, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0703} 77s
+{'eps': 0.05, 'rep': 0, 'dist': 0.0498, 'sigma_FS': 0.417, 'zero_shot': 0.2147, 'sigma_cold': 0.2136, 'sigma_warm': 0.2136, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0738} 88s
+{'eps': 0.05, 'rep': 1, 'dist': 0.05, 'sigma_FS': 0.4151, 'zero_shot': 0.2137, 'sigma_cold': 0.2106, 'sigma_warm': 0.2106, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0589} 99s
+{'eps': 0.05, 'rep': 2, 'dist': 0.0498, 'sigma_FS': 0.4176, 'zero_shot': 0.2147, 'sigma_cold': 0.2178, 'sigma_warm': 0.2178, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0744} 110s
+{'eps': 0.1, 'rep': 0, 'dist': 0.0991, 'sigma_FS': 0.4211, 'zero_shot': 0.2161, 'sigma_cold': 0.2112, 'sigma_warm': 0.2112, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0798} 121s
+{'eps': 0.1, 'rep': 1, 'dist': 0.0998, 'sigma_FS': 0.4289, 'zero_shot': 0.2286, 'sigma_cold': 0.2183, 'sigma_warm': 0.2183, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.0876} 133s
+{'eps': 0.1, 'rep': 2, 'dist': 0.0998, 'sigma_FS': 0.4147, 'zero_shot': 0.2249, 'sigma_cold': 0.2178, 'sigma_warm': 0.2178, 'it_cold': 10, 'it_warm': 8, 'h_gap': 0.0001, 'init_gap': 0.0829} 145s
+{'eps': 0.2, 'rep': 0, 'dist': 0.198, 'sigma_FS': 0.4356, 'zero_shot': 0.2503, 'sigma_cold': 0.2206, 'sigma_warm': 0.2206, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.1597} 156s
+{'eps': 0.2, 'rep': 1, 'dist': 0.1979, 'sigma_FS': 0.419, 'zero_shot': 0.2504, 'sigma_cold': 0.2197, 'sigma_warm': 0.2197, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.1462} 168s
+{'eps': 0.2, 'rep': 2, 'dist': 0.1984, 'sigma_FS': 0.4382, 'zero_shot': 0.2459, 'sigma_cold': 0.2094, 'sigma_warm': 0.2094, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.1543} 180s
+{'eps': 0.4, 'rep': 0, 'dist': 0.3834, 'sigma_FS': 0.4579, 'zero_shot': 0.3086, 'sigma_cold': 0.2183, 'sigma_warm': 0.2183, 'it_cold': 10, 'it_warm': 10, 'h_gap': 0.0, 'init_gap': 0.2504} 192s
+{'eps': 0.4, 'rep': 1, 'dist': 0.3845, 'sigma_FS': 0.4524, 'zero_shot': 0.2955, 'sigma_cold': 0.2194, 'sigma_warm': 0.2194, 'it_cold': 11, 'it_warm': 10, 'h_gap': 0.0, 'init_gap': 0.2409} 204s
+{'eps': 0.4, 'rep': 2, 'dist': 0.3873, 'sigma_FS': 0.4242, 'zero_shot': 0.2821, 'sigma_cold': 0.2157, 'sigma_warm': 0.2157, 'it_cold': 10, 'it_warm': 9, 'h_gap': 0.0001, 'init_gap': 0.2004} 215s
+{'eps': 0.8, 'rep': 0, 'dist': 0.6755, 'sigma_FS': 0.3964, 'zero_shot': 0.336, 'sigma_cold': 0.2044, 'sigma_warm': 0.2044, 'it_cold': 11, 'it_warm': 10, 'h_gap': 0.0, 'init_gap': 0.335} 227s
+{'eps': 0.8, 'rep': 1, 'dist': 0.6822, 'sigma_FS': 0.434, 'zero_shot': 0.3932, 'sigma_cold': 0.2155, 'sigma_warm': 0.2155, 'it_cold': 11, 'it_warm': 11, 'h_gap': 0.0, 'init_gap': 0.4037} 239s
+{'eps': 0.8, 'rep': 2, 'dist': 0.6558, 'sigma_FS': 0.4577, 'zero_shot': 0.4308, 'sigma_cold': 0.2153, 'sigma_warm': 0.2153, 'it_cold': 11, 'it_warm': 10, 'h_gap': 0.0001, 'init_gap': 0.4389} 252s
+{'eps': 'null', 'rep': 0, 'dist': 0.0982, 'sigma_FS': 0.4166, 'zero_shot': 0.5166, 'sigma_cold': 0.2155, 'sigma_warm': 0.2155, 'it_cold': 10, 'it_warm': 11, 'h_gap': 0.0, 'init_gap': 0.548} 264s
+wrote ../2026-12-16/donaldson_k3_log.csv
+
+real	4m23.940s
+user	6m50.356s
+sys	0m25.926s
