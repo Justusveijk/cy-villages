@@ -12,7 +12,7 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   the family of solutions really uses. Answers Magdalena's "balls vs slices" for the classical method,
   and gives a cheap estimate of how many villages cover a region. Compare random directions vs
   directions between village centres.
-- [next] **Higher-k Donaldson to see if the flat zero-shot region shrinks as accuracy improves.**
+- [next, started 16 Dec: k=3,4 show the penalty growing with k] **Higher-k Donaldson to see if the flat zero-shot region shrinks as accuracy improves.**
   If the flat region scales with the truncation error, the NN "linear from the start" decay is just
   what happens at higher accuracy, not an NN artefact.
 - [next] **Coverage estimate.** From the measured radius, count how many villages of radius r cover the
