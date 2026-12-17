@@ -1,0 +1,52 @@
+# Ideas backlog
+
+Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc, or a supervisor's input.
+
+## Tried
+- [done 16 Dec] **Donaldson control.** Does "slope, not cliff" hold for the classical balanced-metric
+  method, which has no neural network and a unique fixed point? See 2026-12-16/LOG.md.
+
+- [done 17 Dec] **Solution-manifold width (balls vs slices, classical method).** Effective dimension
+  ~17 of 60 sampled directions; stiffest direction costs ~15x more than the softest. See 2026-12-17/LOG.md.
+- [done 17 Dec] k=4 finished: penalty grows with k at every eps >= 0.1.
+
+## Queued (CPU-feasible)
+- [next] **Remove coordinate-change (PGL(5)) directions** from the width test and recount; is the soft
+  subspace just gauge? Then: is the stiff subspace shared across bases (one tiling rule for everyone)?
+- [next] **Anisotropic tiling estimate:** combine the stiff/soft spectrum with the radius to estimate how
+  many villages cover a region, vs. the isotropic count.
+- [was next] **Solution-manifold width (from engineering: reduced-basis methods / Kolmogorov n-width).**
+  Compute balanced h-matrices for ~50 shapes around a base, SVD them, and ask how many directions
+  the family of solutions really uses. Answers Magdalena's "balls vs slices" for the classical method,
+  and gives a cheap estimate of how many villages cover a region. Compare random directions vs
+  directions between village centres.
+- [next, started 16 Dec: k=3,4 show the penalty growing with k] **Higher-k Donaldson to see if the flat zero-shot region shrinks as accuracy improves.**
+  If the flat region scales with the truncation error, the NN "linear from the start" decay is just
+  what happens at higher accuracy, not an NN artefact.
+- [next] **Coverage estimate.** From the measured radius, count how many villages of radius r cover the
+  bicubic coefficient sphere (mod phase and the PGL(3)xPGL(3) action, which removes 16 of 100 dims),
+  as an order of magnitude with stated assumptions.
+- [next] **Linear mode connectivity (from deep learning, Frankle et al. 2020).** Are a specialist and its
+  warm-started child in the same loss basin (no barrier on the straight line between weights), while
+  a scratch network is in another? This would explain why warm-start *ends* better at eps 0.2.
+  Small networks on CPU first.
+
+## Later
+- Second family (2,4) in P1xP3, balls vs slices with the real networks, transfer curve: need GPU (compute thread).
+- Yukawa ratio on the Z3xZ3 bicubic quotient with cymyc: warm-started vs scratch metric.
+- Track C (DESI dark energy vs swampland slope) and black-hole superradiance from public LVK spins:
+  CPU-feasible public-data runs, outside cy-villages.
+- Symbolic regression of the transfer curve itself (the method of 2603.12384 / 2606.28487 applied to
+  "warm-start gain vs distance").
+
+## Papers checked (arXiv pages read)
+- 2603.12384 Constantin, Lukas, Nutricati: Kahler moduli only; complex structure fixed; warm-start from
+  neighbouring t1/t2 point: first run 240 epochs, later runs 10 epochs. Calls complex-structure
+  extension "highly desirable" future work.
+- 2606.28487 Constantin, Lee, Lukas, Nutricati (26 Jun 2026): analytic metrics with complex-structure and
+  Kahler dependence via ansatz + symbolic regression; tested on a one-parameter bicubic family. No warm-start.
+- 2611.33311 Jejjala, Mayorga Pena (review): has a section "Metrics across moduli space"; the parts read
+  contain no statement on warm-start transfer across complex structure.
+- 2602.07834 Eng: Fermat quintic only; "transfer" is across degree k, not across shapes.
+- 2511.02481 NOWS (neural operator warm starts for iterative PDE solvers): other-field analogue of the
+  village idea, a cheap learned guess handed to a classical solver.

@@ -1,0 +1,6 @@
+response rows (60, 1225) mean |r| = 0.1653149978853244
+independent-points noise per row |n| = 0.2738344378876279
+common-number noise per row (two line sets, 4 shapes): [0.0381 0.0441 0.0493 0.0401]
+singular values (top 10): [0.441  0.4286 0.3822 0.3486 0.3434 0.2926 0.27   0.2545 0.241  0.2324]
+singular values (last 5): [0.0453 0.0429 0.0407 0.0399 0.0362]
+PR = 17.43  n90 = 26   | Gaussian reference PR = 57.09 n90 = 52
