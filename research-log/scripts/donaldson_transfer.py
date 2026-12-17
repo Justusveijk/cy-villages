@@ -9,7 +9,7 @@ QUICK = '--quick' in sys.argv
 K = int(ARGS.get('k', 3))
 NTRAIN = int(ARGS.get('ntrain', 8000 if QUICK else 40000))
 NVAL = int(ARGS.get('nval', 6000 if QUICK else 30000))
-EPS = [0.05, 0.4] if QUICK else [0.02, 0.05, 0.1, 0.2, 0.4, 0.8]
+EPS = [float(x) for x in ARGS['eps'].split(',')] if 'eps' in ARGS else ([0.05, 0.4] if QUICK else [0.02, 0.05, 0.1, 0.2, 0.4, 0.8])
 NPER = 1 if QUICK else 3
 TOL, MAXIT = 1e-4, 200
 OUT = ARGS.get('out', f'donaldson_k{K}_log.csv')
@@ -144,7 +144,7 @@ if __name__ == '__main__':
           f'MC repeats={np.round(mc, 4)}', flush=True)
     stranger = Shape(recipe(99), 2); Astr, _ = solve(stranger.tr, np.eye(NK))
     rows = []
-    jobs = [(e, j) for e in EPS for j in range(NPER)] + [('null', 0)]
+    jobs = [(e, j) for e in EPS for j in range(NPER)] + ([] if '--nonull' in sys.argv else [('null', 0)])
     for e, j in jobs:
         c = recipe(4242, c0, 0.1) if e == 'null' else recipe(1000 + 10 * j + int(100 * e), c0, e)   # null: eps-0.1 neighbour, warm-started from a stranger
         sh = Shape(c, 500 + len(rows))
