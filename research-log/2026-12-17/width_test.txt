@@ -1,0 +1,10 @@
+top     +1  zero-shot=0.2653 own=0.2075 penalty=1.279
+top     -1  zero-shot=0.2979 own=0.2142 penalty=1.391
+second  +1  zero-shot=0.3065 own=0.2153 penalty=1.424
+second  -1  zero-shot=0.2988 own=0.2120 penalty=1.409
+bottom  +1  zero-shot=0.2143 own=0.2090 penalty=1.025
+bottom  -1  zero-shot=0.2126 own=0.2084 penalty=1.020
+rand1   +1  zero-shot=0.2291 own=0.2133 penalty=1.074
+rand1   -1  zero-shot=0.2410 own=0.2128 penalty=1.132
+rand2   +1  zero-shot=0.2366 own=0.2136 penalty=1.108
+rand2   -1  zero-shot=0.2247 own=0.2049 penalty=1.096

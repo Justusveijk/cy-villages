@@ -6,8 +6,16 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 16 Dec] **Donaldson control.** Does "slope, not cliff" hold for the classical balanced-metric
   method, which has no neural network and a unique fixed point? See 2026-12-16/LOG.md.
 
+- [done 17 Dec] **Solution-manifold width (balls vs slices, classical method).** Effective dimension
+  ~17 of 60 sampled directions; stiffest direction costs ~15x more than the softest. See 2026-12-17/LOG.md.
+- [done 17 Dec] k=4 finished: penalty grows with k at every eps >= 0.1.
+
 ## Queued (CPU-feasible)
-- [next] **Solution-manifold width (from engineering: reduced-basis methods / Kolmogorov n-width).**
+- [next] **Remove coordinate-change (PGL(5)) directions** from the width test and recount; is the soft
+  subspace just gauge? Then: is the stiff subspace shared across bases (one tiling rule for everyone)?
+- [next] **Anisotropic tiling estimate:** combine the stiff/soft spectrum with the radius to estimate how
+  many villages cover a region, vs. the isotropic count.
+- [was next] **Solution-manifold width (from engineering: reduced-basis methods / Kolmogorov n-width).**
   Compute balanced h-matrices for ~50 shapes around a base, SVD them, and ask how many directions
   the family of solutions really uses. Answers Magdalena's "balls vs slices" for the classical method,
   and gives a cheap estimate of how many villages cover a region. Compare random directions vs
