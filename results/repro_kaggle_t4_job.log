@@ -1,0 +1,51 @@
+sample+load r0.2_0: 158s, train points 45000
+      warm     ep   1  sigma 0.0557  best 0.0557  (40s)
+      warm     ep   5  sigma 0.0455  best 0.0455  (155s)
+      warm     ep  10  sigma 0.0438  best 0.0435  (299s)
+      warm     ep  20  sigma 0.0435  best 0.0414  (596s)
+      warm     ep  30  sigma 0.0441  best 0.0407  (890s)
+      warm     ep  40  sigma 0.0407  best 0.0405  (1182s)
+      warm     ep  50  sigma 0.0400  best 0.0400  (1472s)
+{"epochs": 56, "final": 0.040666256099939346, "best": 0.039977479726076126, "seconds": 1645.8031208515167, "s_per_epoch": 29.389341443777084}
+      scratch  ep   1  sigma 0.2949  best 0.2949  (39s)
+      scratch  ep   5  sigma 0.1790  best 0.1790  (156s)
+      scratch  ep  10  sigma 0.1238  best 0.1238  (304s)
+      scratch  ep  20  sigma 0.0980  best 0.0980  (594s)
+      scratch  ep  30  sigma 0.0907  best 0.0862  (892s)
+      scratch  ep  40  sigma 0.0800  best 0.0800  (1183s)
+      scratch  ep  50  sigma 0.0757  best 0.0735  (1469s)
+      scratch  ep  60  sigma 0.0716  best 0.0702  (1760s)
+      scratch  ep  70  sigma 0.0672  best 0.0672  (2059s)
+      scratch  ep  80  sigma 0.0690  best 0.0660  (2366s)
+      scratch  ep  90  sigma 0.0660  best 0.0634  (2663s)
+      scratch  ep 100  sigma 0.0664  best 0.0615  (2949s)
+      scratch  ep 110  sigma 0.0621  best 0.0609  (3241s)
+      scratch  ep 120  sigma 0.0614  best 0.0582  (3533s)
+      scratch  ep 130  sigma 0.0581  best 0.0571  (3817s)
+      scratch  ep 140  sigma 0.0576  best 0.0565  (4117s)
+      scratch  ep 150  sigma 0.0555  best 0.0555  (4420s)
+      scratch  ep 160  sigma 0.0557  best 0.0551  (4704s)
+      scratch  ep 170  sigma 0.0544  best 0.0544  (4991s)
+      scratch  ep 180  sigma 0.0553  best 0.0540  (5276s)
+      scratch  ep 190  sigma 0.0535  best 0.0533  (5565s)
+      scratch  ep 200  sigma 0.0537  best 0.0533  (5849s)
+{"epochs": 202, "final": 0.05340477079153061, "best": 0.05332041159272194, "seconds": 5905.908776283264, "s_per_epoch": 29.23717215981814}
+{
+ "shape": "r0.2_0",
+ "dist": 0.19490173266721242,
+ "warm": {
+  "epochs": 56,
+  "final": 0.040666256099939346,
+  "best": 0.039977479726076126,
+  "seconds": 1645.8031208515167,
+  "s_per_epoch": 29.389341443777084
+ },
+ "scratch": {
+  "epochs": 202,
+  "final": 0.05340477079153061,
+  "best": 0.05332041159272194,
+  "seconds": 5905.908776283264,
+  "s_per_epoch": 29.23717215981814
+ }
+}
+[exit 0, 7745s]

@@ -68,6 +68,23 @@ Reading: the warm arm matches to within the Monte-Carlo noise (about 0.002). The
 
 Practical lesson: jobs in the Claude container only run while Claude is actively working, and the container restarts often. The script therefore checkpoints weights, optimizer state and early-stopping counters every epoch and resumes on rerun. Any long CPU job here needs the same.
 
+## 5b. Kaggle T4 run (17 Dec 2026)
+
+Same job as section 5 (`scripts/repro_cpu.py --arms=warm,scratch`), run through `kaggle/run_kaggle.py` on a free Kaggle T4 (kernel version 3). Console log: `results/repro_kaggle_t4_job.log` (sigma every 10 epochs and the final summary; Kaggle's output files sit on kaggleusercontent.com, which the Claude environment cannot reach yet).
+
+| Arm | Colab L4 | CPU (4 cores) | Kaggle T4 |
+|---|---|---|---|
+| Warm-start, best sigma | 0.0396 @ 71 ep | 0.0398 @ 64 ep | 0.0400 @ 56 ep |
+| Scratch, best sigma | 0.0563 @ 184 ep | 0.0594 @ 165 ep | 0.0533 @ 202 ep |
+| Gap (scratch minus warm) | 0.017 | 0.020 | 0.013 |
+| Seconds per epoch | about 12 | 44 to 45 | 29.3 |
+
+Reading: warm-start lands at 0.040 on all three machines. Scratch spreads between 0.053 and 0.059 (early stopping is noisy and TF seeds are not fixed); in every run scratch ends clearly above warm and needs about three times the epochs. The headline holds.
+
+Speed: the T4 is only 1.5 times faster than 4 CPU cores and about 2.4 times slower than the L4. The 40 to 50 L4-hours for the open boxes become roughly 100 to 120 T4 GPU-hours on one GPU. Kaggle gives two T4s per session, so running two arms side by side (one per GPU) should roughly halve that, to about 50 to 60 hours of quota, or two weeks at about 30 hours a week. Not yet tested.
+
+Kaggle gotchas: GPU and internet need a phone-verified account (without it the job silently runs on CPU, offline); brand-new accounts are refused for the first hours; Kaggle's image points uv at its system Python 3.13, so the runner clears UV_* variables and names the venv's python.
+
 ## 6. Draft: Snellius direct-access request (UvA)
 
 Where: SURF servicedesk, "Apply for access", the direct institute contract form for UvA/VU/TU/e (https://servicedesk.surf.nl/jira/plugins/servlet/desk/portal/13/create/51). It goes to the UvA IT coordinator first, then to SURF. Log in with your UvA account. Fill in your supervisor's name and UvA e-mail where the form asks.
