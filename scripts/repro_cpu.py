@@ -1,6 +1,6 @@
 # CPU reproduction of one headline number: warm-start vs scratch at eps=0.2, village A,
 # shape r0.2_0. Same seeds, data, model, LR schedule and early stopping as convergence.py,
-# but checkpoints every epoch (weights + Adam state + early-stopping counters) so a killed
+# but checkpoints every epoch (weights, Adam state and early-stopping counters in one checkpoint) so a killed
 # job resumes where it stopped. Run from a folder holding specialist_A.weights.h5:
 #   python scripts/repro_cpu.py [--arms=warm,scratch] [--shape=0]
 import os, sys, csv, time, json
@@ -24,29 +24,37 @@ out = json.load(open(summary_path)) if os.path.exists(summary_path) else {'shape
 
 def run_arm(mode):
     init_w, lr = (W, C.LR_WARM) if mode == 'warm' else (None, C.LR)
-    ckdir, state_p, rows_p = f'ckpt_{name}_{mode}', f'ckpt_{name}_{mode}/state.json', f'rows_{name}_{mode}.csv'
+    ckdir, rows_p = f'ckpt_{name}_{mode}', f'rows_{name}_{mode}.csv'
     k = C.new_core()
     if init_w is not None: k.set_weights(init_w)
     m = C.wrap(k, s['B'], lr)
-    ck = tf.train.Checkpoint(core=k, opt=m.optimizer)
-    if os.path.exists(state_p):
-        st = json.load(open(state_p)); ck.restore(tf.train.latest_checkpoint(ckdir))
-        print(f"   resuming {mode} at epoch {st['ep']}", flush=True)
+    # counters live inside the checkpoint so weights, Adam state and early stopping always agree
+    st = {n: tf.Variable(v, dtype=tf.float64) for n, v in
+          dict(ep=0, best=float('inf'), since=0, seconds=0.0, final=float('nan')).items()}
+    ck = tf.train.Checkpoint(core=k, opt=m.optimizer, **st)
+    mgr = tf.train.CheckpointManager(ck, ckdir, max_to_keep=2)
+    latest = mgr.latest_checkpoint
+    if latest:
+        ck.restore(latest); ep0 = int(st['ep'].numpy())
+        print(f"   resuming {mode} at epoch {ep0}", flush=True)
+        with open(rows_p) as f: rows = [r for r in csv.reader(f) if int(r[4]) <= ep0]   # drop rows past the checkpoint
+        with open(rows_p, 'w', newline='') as f: csv.writer(f).writerows(rows)
     else:
-        st = dict(ep=0, best=float('inf'), since=0, seconds=0.0)
         with open(rows_p, 'w', newline='') as f: csv.writer(f).writerow([eps, name, dist, mode, 0, C.sigma(m, s['d'])])
-    while st['ep'] < C.E_MAX and st['since'] < C.PATIENCE:
-        t1 = time.time(); st['ep'] += 1; ep = st['ep']
+    g = lambda n: st[n].numpy().item()
+    while g('ep') < C.E_MAX and g('since') < C.PATIENCE:
+        t1 = time.time(); ep = int(g('ep')) + 1
         m.optimizer.learning_rate.assign(lr * 0.5**(ep / C.HALF_LIFE))
         C.two_phase_epoch(m, s['d'])
         val = C.sigma(m, s['d'])
-        if val < st['best'] - C.MIN_DELTA: st['best'], st['since'] = val, 0
-        else: st['since'] += 1
-        st['seconds'] += time.time() - t1; st['final'] = val
+        if val < g('best') - C.MIN_DELTA: st['best'].assign(val); st['since'].assign(0)
+        else: st['since'].assign_add(1)
+        st['ep'].assign(ep); st['final'].assign(val); st['seconds'].assign_add(time.time() - t1)
         with open(rows_p, 'a', newline='') as f: csv.writer(f).writerow([eps, name, dist, mode, ep, val])
-        ck.save(f'{ckdir}/ck'); json.dump(st, open(state_p, 'w'))
+        mgr.save()
         if ep in (1, 5) or ep % 10 == 0:
-            print(f"      {mode:8s} ep {ep:3d}  sigma {val:.4f}  best {st['best']:.4f}  ({st['seconds']:.0f}s)", flush=True)
+            print(f"      {mode:8s} ep {ep:3d}  sigma {val:.4f}  best {g('best'):.4f}  ({g('seconds'):.0f}s)", flush=True)
+    st = {n: g(n) for n in st}; st['ep'] = int(st['ep'])
     return dict(epochs=st['ep'], final=st['final'], best=st['best'], seconds=st['seconds'],
                 s_per_epoch=st['seconds']/max(st['ep'], 1))
 
