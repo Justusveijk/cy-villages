@@ -14,8 +14,9 @@ def sh(cmd):
     if r.returncode: sys.exit(r.returncode)
 
 sh('nvidia-smi -L || true')
-sh('pip install -q uv && uv venv /kaggle/cy311 --python 3.11 -q && . /kaggle/cy311/bin/activate && '
-   'uv pip install -q "git+https://github.com/pythoncymetric/cymetric.git" "numpy<2" pandas '
+# Kaggle's image sets UV_* variables that point uv at the system Python 3.13, so clear them and name the venv's python explicitly.
+sh('unset UV_SYSTEM_PYTHON UV_PYTHON UV_PROJECT_ENVIRONMENT; pip install -q uv && uv venv /kaggle/cy311 --python 3.11 --python-preference only-managed -q && '
+   '/kaggle/cy311/bin/python -V && uv pip install --python /kaggle/cy311/bin/python -q "git+https://github.com/pythoncymetric/cymetric.git" "numpy<2" pandas '
    '"nvidia-cudnn-cu11==8.7.0.84" "nvidia-cublas-cu11==11.11.3.6" "nvidia-cuda-runtime-cu11==11.8.89" '
    '"nvidia-cuda-nvrtc-cu11==11.8.89" "nvidia-cufft-cu11==10.9.0.58" "nvidia-curand-cu11==10.3.0.86" '
    '"nvidia-cusolver-cu11==11.4.1.48" "nvidia-cusparse-cu11==11.7.5.86" "nvidia-cuda-cupti-cu11==11.8.87" "nvidia-nccl-cu11==2.16.5"')
