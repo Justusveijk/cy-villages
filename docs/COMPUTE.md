@@ -27,7 +27,7 @@ So this is a few days of one modest GPU, or a week of a few CPU cores. It is not
 
 ## 2. Headline reproduction on CPU
 
-See `scripts/repro_cpu.py` and section 5 below for the result once it finishes.
+Done on 17 Dec 2026, on 4 CPU cores with no GPU. The headline reproduces; details in section 5.
 
 ## 3. Options
 
@@ -55,7 +55,18 @@ No. An M-series Max with 32 GB would run this, but TensorFlow on Apple GPUs (ten
 
 ## 5. CPU reproduction result
 
-(filled in when the run finishes)
+Shape r0.2_0 (village A, epsilon 0.2), same seeds, data recipe, model, LR schedule and early stopping as `convergence.py`. Script: `scripts/repro_cpu.py`; per-epoch log: `results/repro_cpu_log.csv`.
+
+| Arm | Colab L4 (results/convergenceA_log.csv) | This CPU run |
+|---|---|---|
+| Warm-start, best sigma | 0.0396, stopped at epoch 71 | 0.0398, stopped at epoch 64 |
+| Scratch, best sigma | 0.0563, stopped at epoch 184 | 0.0594, stopped at epoch 165 |
+| Gap (scratch minus warm) | 0.017 | 0.020 |
+| Wall time | not logged per run | warm 48 min, scratch 2 h 1 min (44 to 45 s per epoch) |
+
+Reading: the warm arm matches to within the Monte-Carlo noise (about 0.002). The scratch arm ends about 0.003 higher, slightly outside that noise; early stopping with patience 15 is itself random (TensorFlow seeds are not fixed), and the second epsilon 0.2 shape on Colab plateaued at 0.053, so a spread of a few thousandths between scratch runs is expected. Mid-run the curves agree closely (scratch at epoch 47: 0.0809 on CPU, 0.0807 on Colab). The headline, that warm-start reaches a clearly better plateau in about a third of the epochs, holds.
+
+Practical lesson: jobs in the Claude container only run while Claude is actively working, and the container restarts often. The script therefore checkpoints weights, optimizer state and early-stopping counters every epoch and resumes on rerun. Any long CPU job here needs the same.
 
 ## 6. Draft: Snellius direct-access request (UvA)
 
