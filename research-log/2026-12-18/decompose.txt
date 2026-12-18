@@ -1,0 +1,7 @@
+gauge rank 25 (expect 25)
+random directions, mean gauge fraction: 0.197  expected 25/126 = 0.198
+night-2 top        gauge fraction = 0.280
+night-2 second     gauge fraction = 0.293
+night-2 bottom     gauge fraction = 0.182
+night-2 2nd-bottom gauge fraction = 0.206
+corr(gauge fraction, response size) over 60 directions = 0.325
