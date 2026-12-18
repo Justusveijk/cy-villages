@@ -10,9 +10,14 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   ~17 of 60 sampled directions; stiffest direction costs ~15x more than the softest. See 2026-12-17/LOG.md.
 - [done 17 Dec] k=4 finished: penalty grows with k at every eps >= 0.1.
 
+- [done 18 Dec] **Coordinate changes removed.** Soft directions are not gauge; lopsidedness survives
+  (PR 19, ~9x spread). Pure coordinate changes cost as much as real moves. See 2026-12-18/LOG.md.
+
 ## Queued (CPU-feasible)
-- [next] **Remove coordinate-change (PGL(5)) directions** from the width test and recount; is the soft
-  subspace just gauge? Then: is the stiff subspace shared across bases (one tiling rule for everyone)?
+- [next] **Is the stiff subspace shared across bases?** Repeat the width run at 2-3 other base shapes
+  and compare the stiff subspaces (principal angles). Shared = one tiling rule for the whole space.
+- [next] **Canonical form for recipes** (fix PGL(3)xPGL(3) on the bicubic) and check that the router
+  fingerprint is invariant under coordinate changes. CPU part now; network part needs the GPU.
 - [next] **Anisotropic tiling estimate:** combine the stiff/soft spectrum with the radius to estimate how
   many villages cover a region, vs. the isotropic count.
 - [was next] **Solution-manifold width (from engineering: reduced-basis methods / Kolmogorov n-width).**

@@ -1,0 +1,12 @@
+top     +1  zero-shot=0.2717 own=0.2125 penalty=1.278
+top     -1  zero-shot=0.2499 own=0.2109 penalty=1.185
+bottom  +1  zero-shot=0.2061 own=0.2030 penalty=1.015
+bottom  -1  zero-shot=0.2163 own=0.2090 penalty=1.035
+rand    +1  zero-shot=0.2318 own=0.2127 penalty=1.090
+rand    -1  zero-shot=0.2427 own=0.2133 penalty=1.138
+gauge0  +1  zero-shot=0.2362 own=0.2099 penalty=1.125
+gauge1  +1  zero-shot=0.2324 own=0.2094 penalty=1.110
+gauge2  +1  zero-shot=0.2570 own=0.2119 penalty=1.213
+gauge3  +1  zero-shot=0.2355 own=0.2099 penalty=1.122
+gauge4  +1  zero-shot=0.2547 own=0.2099 penalty=1.213
+gauge5  +1  zero-shot=0.2440 own=0.2106 penalty=1.159
