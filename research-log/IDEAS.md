@@ -14,8 +14,10 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   (PR 19, ~9x spread). Pure coordinate changes cost as much as real moves. See 2026-12-18/LOG.md.
 
 ## Queued (CPU-feasible)
-- [next] **Is the stiff subspace shared across bases?** Repeat the width run at 2-3 other base shapes
-  and compare the stiff subspaces (principal angles). Shared = one tiling rule for the whole space.
+- [done 19 Dec] **Stiff subspace across bases: partly shared** (overlap 0.42-0.46 vs chance 0.17,
+  ceiling 0.99); lopsidedness itself is the same at every base. See 2026-12-19/LOG.md.
+- [next] **Overlap vs distance between bases:** bases 0.1, 0.3, 0.6 apart. Where does sharing fall off?
+  That is the tiling rule's own radius.
 - [next] **Canonical form for recipes** (fix PGL(3)xPGL(3) on the bicubic) and check that the router
   fingerprint is invariant under coordinate changes. CPU part now; network part needs the GPU.
 - [next] **Anisotropic tiling estimate:** combine the stiff/soft spectrum with the radius to estimate how
