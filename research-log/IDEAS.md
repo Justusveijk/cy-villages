@@ -16,8 +16,12 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 ## Queued (CPU-feasible)
 - [done 19 Dec] **Stiff subspace across bases: partly shared** (overlap 0.42-0.46 vs chance 0.17,
   ceiling 0.99); lopsidedness itself is the same at every base. See 2026-12-19/LOG.md.
-- [next] **Overlap vs distance between bases:** bases 0.1, 0.3, 0.6 apart. Where does sharing fall off?
-  That is the tiling rule's own radius.
+- [done 20 Dec] **Overlap vs distance:** 0.93 / 0.77 / 0.61 at 0.1 / 0.3 / 0.6; half-way ~0.4.
+- [next] **Anisotropic coverage estimate** using PR ~19 and half-way ~0.4: rough count of villages
+  vs the isotropic count (CPU, an afternoon of arithmetic plus one check).
+- [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
+  zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
+  predict where the networks are fragile? That would make the CPU method a planning tool.
 - [next] **Canonical form for recipes** (fix PGL(3)xPGL(3) on the bicubic) and check that the router
   fingerprint is invariant under coordinate changes. CPU part now; network part needs the GPU.
 - [next] **Anisotropic tiling estimate:** combine the stiff/soft spectrum with the radius to estimate how
