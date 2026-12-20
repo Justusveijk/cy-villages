@@ -6,8 +6,17 @@ _args = sys.argv[1:]; sys.argv = [sys.argv[0], 'none']
 import width as W, gauge as G
 from multiprocessing import Pool
 
-WD = '../2026-12-19/cache'; os.makedirs(WD, exist_ok=True)
+WD = os.environ.get('SHARE_WD', '../2026-12-19/cache'); os.makedirs(WD, exist_ok=True)
 BASES = {b: W.D.recipe(b) for b in (0, 1, 2)}
+_path = None
+def _pathdir():
+    global _path
+    if _path is None:
+        rng = np.random.default_rng(5555); d = rng.normal(size=126) + 1j * rng.normal(size=126)
+        q = G.gauge_basis(BASES[0])[0]; d = d - q @ (q.conj().T @ d); _path = d / np.linalg.norm(d)
+    return _path
+for _b, _t in ((10, 0.100), (11, 0.307), (12, 0.698)):
+    _c = BASES[0] + _t * _pathdir(); BASES[_b] = _c / np.linalg.norm(_c)
 _Q = {}
 def Q(b):
     if b not in _Q: _Q[b] = G.gauge_basis(BASES[b])[0]
@@ -40,6 +49,13 @@ if __name__ == '__main__':
         jobs = [(b, seed, 'base')] + [(b, seed, i) for i in range(W.NDIR)]
         with Pool(4) as p: p.map(job, jobs)
         print('done', b, seed)
+    elif _args[0] == 'path':
+        V0 = top(R(0, 11))[0]
+        for b in (10, 11, 12):
+            if not os.path.exists(fname(b, 11, 59)): continue
+            dist = np.sqrt(max(0, 2 - 2 * abs(np.vdot(BASES[0], BASES[b]))))
+            Rb = R(b, 11); Vb, w = top(Rb); s_ = np.sqrt(np.maximum(w, 0))
+            print(f'base {b}: distance {dist:.3f}  overlap with c0 {overlap(V0, Vb):.3f}  PR {(s_**2).sum()**2/(s_**4).sum():.1f}  corr size {np.corrcoef(np.linalg.norm(R(0,11),axis=1), np.linalg.norm(Rb,axis=1))[0,1]:.3f}')
     else:
         sets = {'c0/s11': R(0, 11), 'c0/s12': R(0, 12), 'c1/s11': R(1, 11), 'c2/s11': R(2, 11)}
         tops = {}
