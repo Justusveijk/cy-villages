@@ -17,8 +17,10 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 19 Dec] **Stiff subspace across bases: partly shared** (overlap 0.42-0.46 vs chance 0.17,
   ceiling 0.99); lopsidedness itself is the same at every base. See 2026-12-19/LOG.md.
 - [done 20 Dec] **Overlap vs distance:** 0.93 / 0.77 / 0.61 at 0.1 / 0.3 / 0.6; half-way ~0.4.
-- [next] **Anisotropic coverage estimate** using PR ~19 and half-way ~0.4: rough count of villages
-  vs the isotropic count (CPU, an afternoon of arithmetic plus one check).
+- [done 21 Dec] **Coverage estimate:** lopsided 10^29-10^105 villages vs isotropic 10^90-10^171.
+  Whole-family covering is out of reach; target physically relevant regions. See 2026-12-21/LOG.md.
+- [next] **Which region to target?** Find the published lists of physically interesting loci for the
+  bicubic (symmetric points, Z3xZ3-invariant subfamily and its dimension) and count villages there.
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.

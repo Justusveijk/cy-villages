@@ -1,0 +1,8 @@
+quintic  d=202 r=0.2 s=3: isotropic 10^171  lopsided 10^105  (stiff dims 64)
+quintic  d=202 r=0.2 s=9: isotropic 10^171  lopsided 10^54  (stiff dims 64)
+quintic  d=202 r=0.4 s=3: isotropic 10^110  lopsided 10^44  (stiff dims 64)
+quintic  d=202 r=0.4 s=9: isotropic 10^110  lopsided 10^35  (stiff dims 64)
+bicubic  d=166 r=0.2 s=3: isotropic 10^140  lopsided 10^86  (stiff dims 53)
+bicubic  d=166 r=0.2 s=9: isotropic 10^140  lopsided 10^45  (stiff dims 53)
+bicubic  d=166 r=0.4 s=3: isotropic 10^90  lopsided 10^36  (stiff dims 53)
+bicubic  d=166 r=0.4 s=9: isotropic 10^90  lopsided 10^29  (stiff dims 53)
