@@ -19,8 +19,10 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 20 Dec] **Overlap vs distance:** 0.93 / 0.77 / 0.61 at 0.1 / 0.3 / 0.6; half-way ~0.4.
 - [done 21 Dec] **Coverage estimate:** lopsided 10^29-10^105 villages vs isotropic 10^90-10^171.
   Whole-family covering is out of reach; target physically relevant regions. See 2026-12-21/LOG.md.
-- [next] **Which region to target?** Find the published lists of physically interesting loci for the
-  bicubic (symmetric points, Z3xZ3-invariant subfamily and its dimension) and count villages there.
+- [done 22 Dec] **Target region:** X^{3,3} (three-generation, split-bicubic Z3xZ3 quotient, 3 moduli)
+  needs ~10-1000 villages; the (2,11) bicubic quotient ~10^4-10^11. See 2026-12-22/LOG.md.
+- [next] **Classical metrics on the Z3xZ3-invariant bicubic family:** sample invariant coefficients,
+  repeat the lopsidedness test there (needs a bicubic point sampler on CPU).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.
