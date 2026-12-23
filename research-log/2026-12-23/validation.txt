@@ -1,0 +1,7 @@
+check c0, c3 of det(G1+tG2) vanish (rank-2 blocks): 3.4716652083301583e-16
+recipe(0): sigma_FS A=0.4151+-0.0005  B=0.4178+-0.0017  |A-B|/se=1.6   wrong-density=0.4117 |W-B|/se=3.3
+recipe(1): sigma_FS A=0.4246+-0.0011  B=0.4191+-0.0024  |A-B|/se=2.1   wrong-density=0.4192 |W-B|/se=0.0
+recipe(2): sigma_FS A=0.4189+-0.0018  B=0.4214+-0.0019  |A-B|/se=1.0   wrong-density=0.4191 |W-B|/se=1.0
+recipe(0): E_A[c2/c1] = 0.996 +- 0.006   E_B[c1/c2] = 1.000 +- 0.007   (both must be 1)
+recipe(1): E_A[c2/c1] = 0.994 +- 0.010   E_B[c1/c2] = 0.994 +- 0.007   (both must be 1)
+recipe(2): E_A[c2/c1] = 1.007 +- 0.003   E_B[c1/c2] = 1.006 +- 0.006   (both must be 1)
