@@ -14,7 +14,7 @@ for k in ['train','val']:
     L=[[],[],[]]
     for i in range(0,len(X),5000):
         x=X[i:i+5000]; pb=m.pullbacks(x); L[0].append(pb.numpy()); L[1].append(m.fubini_study_pb(x,pb=pb).numpy()); L[2].append(patches(x))
-    d.update({f'X_{k}':X.numpy(),f'om_{k}':y[:,-1].astype('f4'),f'pb_{k}':np.concatenate(L[0]),f'fs_{k}':np.concatenate(L[1]),f'xp_{k}':np.concatenate(L[2])})
+    d.update({f'X_{k}':X.numpy(),f'om_{k}':y[:,-1].astype('f4'),f'w_{k}':y[:,-2].astype('f4'),f'pb_{k}':np.concatenate(L[0]),f'fs_{k}':np.concatenate(L[1]),f'xp_{k}':np.concatenate(L[2])})
 xv=s['d']['X_val'].astype('f4'); g=np.concatenate([m(tf.constant(xv[i:i+1000])).numpy() for i in range(0,5000,1000)])
 d['g_val_check']=g; d['sigma_check']=C.sigma(m,s['d']); d['t_check']=float(tf.reduce_mean(m.compute_transition_loss(tf.constant(xv))))
 for i,w in enumerate(core.get_weights()): d[f'w{i}']=w; print(w.shape)

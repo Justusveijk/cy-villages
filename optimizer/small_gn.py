@@ -2,7 +2,8 @@
 #   python small_gn.py --data=r02_0.npz --base=fs|warm --init=FILE|none --width=32 --depth=2 --batch=10000 --steps=100 --tag=x
 import sys, time, os, numpy as np, jax, jax.numpy as jnp
 from jax.flatten_util import ravel_pytree
-a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9', opt='lm', lr='1e-3', mb='256')
+a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9', opt='lm', lr='1e-3', mb='256', extra='', frozen='', fitk='0')
+# --extra=a.npz,b.npz adds training points; --frozen=a.npz,.. adds frozen trained networks to the base metric; --fitk=1 corrects the constant kappa from the starting network (the volume is topological, so the weighted mean of det g/(kappa Omega) must be 1)
 a.update(dict(s[2:].split('=') for s in sys.argv[1:] if '=' in s))
 D = np.load(a['data']); kap = float(D['kappa']); w, dep, N = int(a['width']), int(a['depth']), int(a['batch'])
 rng = np.random.default_rng(int(a['seed']))
@@ -28,8 +29,17 @@ def ratio(p, x, pb, g0, om):
     g = g0 + ddphi(lambda z: phi(p, z), x, pb)
     d = (g[0,0]*(g[1,1]*g[2,2]-g[1,2]*g[2,1]) - g[0,1]*(g[1,0]*g[2,2]-g[1,2]*g[2,0]) + g[0,2]*(g[1,0]*g[2,1]-g[1,1]*g[2,0])).real
     return d/(kap*om)
+def unflat(th, sizes):                            # same order as ravel_pytree
+    o, k = [], 0
+    for m, n in zip(sizes, sizes[1:]): o.append((jnp.asarray(th[k:k+m*n]).reshape(m, n), jnp.asarray(th[k+m*n:k+m*n+n]))); k += m*n + n
+    return o
 def load(k):                                      # --batch=0 means all training points
-    x, pb, fs, om = [jnp.asarray(D[f'{n}_{k}']) for n in ('X', 'pb', 'fs', 'om')]
+    src = [D] + ([np.load(e) for e in a['extra'].split(',') if e] if k == 'train' else [])
+    x, pb, fs, om = [jnp.asarray(np.concatenate([d[f'{n}_{k}'] for d in src])) for n in ('X', 'pb', 'fs', 'om')]
+    for q in a['frozen'].split(','):
+        if q:
+            Z = np.load(q); pz = unflat(Z['th'], list(Z['sizes']))
+            fs = fs + jax.jit(lambda: jax.lax.map(lambda b: ddphi(lambda z: phi(pz, z), *b), (x, pb), batch_size=1000))()
     if a['base'] == 'warm':
         W = [D[f'w{i}'] for i in range(9)]
         def big(z):
@@ -38,9 +48,16 @@ def load(k):                                      # --batch=0 means all training
         fs = fs + jax.jit(lambda: jax.lax.map(lambda b: ddphi(big, *b), (x, pb), batch_size=1000))()
     return x, pb, fs, om
 if __name__ == '__main__':
-    TR, VA = load('train'), load('val'); N = N or len(TR[0]); th, un = ravel_pytree(jax.tree.map(jnp.asarray, P)); n = len(th)
-    if a['init'] != 'none': th = jnp.asarray(np.load(a['init'])['th'])
-    r_ = lambda t, z: ratio(un(t), *z) - 1
+    TR, VA = load('train'), load('val'); N = N or len(TR[0]); th, un = ravel_pytree(jax.tree.map(jnp.asarray, P)); nw = len(th); FK = a['fitk'] == '1'; lk0 = 0.
+    if a['init'] != 'none': Z = np.load(a['init']); th = jnp.asarray(Z['th']); lk0 = float(Z['logk']) if 'logk' in Z else 0.
+    for q in a['frozen'].split(','):
+        if q and a['init'] == 'none': Z = np.load(q); lk0 = float(Z['logk']) if 'logk' in Z else lk0
+    if FK:                                        # held-out points are not used here
+        w_ = jnp.asarray(np.concatenate([d['w_train'] for d in [D] + [np.load(e) for e in a['extra'].split(',') if e]]))
+        q_ = jax.jit(lambda t: jax.lax.map(lambda z: ratio(un(t), *z), TR, batch_size=1000))(th); lk0 = -float(jnp.log((w_*q_).sum()/w_.sum()))
+        print(f'kappa correction {lk0:.5f}', flush=True)
+    n = nw; print(f'training points {len(TR[0])}, batch {N}', flush=True)
+    r_ = lambda t, z: ratio(un(t), *z)*np.exp(lk0).astype('f4') - 1
     sig = jax.jit(lambda t: jnp.abs(jax.lax.map(lambda z: r_(t, z), VA, batch_size=1000)).mean())
     loss = jax.jit(lambda t, B: (jax.lax.map(lambda z: r_(t, z), B, batch_size=1000)**2).mean())
     @jax.jit
@@ -80,4 +97,4 @@ if __name__ == '__main__':
         T += time.time() - t0; s = float(sig(th)); f.write(f'{k},{T:.2f},{s},{L},{m}\n'); f.flush()
         if k in (1, 2, 5) or k % 10 == 0: print(f'{k:4d} {T:6.1f}s sigma {s:.4f} batchL {L:.6f}->{Ln:.6f} damp {m:.1e}', flush=True)
         if T > float(a['seconds']): break
-    np.savez(f"runs/{a['tag']}.npz", th=th, seconds=T, sigma=s, sizes=sizes); print('final', T, s)
+    np.savez(f"runs/{a['tag']}.npz", th=th, logk=lk0, seconds=T, sigma=s, sizes=sizes); print('final', T, s)
