@@ -16,7 +16,7 @@ Current-method numbers are best-epoch values from README section 3 and the CPU/T
 
 ## What it says
 - Success threshold (0.030 at eps 0.2) passed on both shapes, and eps 0.8 reaches the same level.
-- The village still helps, mostly with speed: sigma 0.0275 after 2 steps (21 s), which scratch needs 220 s or more for.
+- The village still helps, mostly with speed: sigma 0.0275 after 2 steps (21 s), which scratch needs roughly 200 to 250 s for.
 - With this method scratch nearly catches up inside the village (0.020-0.022 against 0.019-0.020). README section 3 says it does not catch up; that
   looks like a property of the old network and Adam, not of the shapes.
 
