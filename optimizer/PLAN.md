@@ -44,3 +44,6 @@ new batch each step. So on a Kaggle T4, all 45k points every step (no batch nois
 2. With that size: r0.2_0, r0.2_1, r0.8_0, each from scratch and from the base-shape network. Final sigma is reported, not best.
 Thresholds unchanged: 0.030 success, 0.036 null at eps 0.2. If village and scratch end at the same sigma at eps 0.2, then "scratch never
 catches up" (README section 3) is a property of Adam training, not of the shapes, and the README needs that caveat.
+
+First test, final: warm + Gauss-Newton on the 4x256 network ended at sigma 0.0536 after 445 s (160 steps, transition loss 0.00099), against
+about 0.040 for Adam's 10 epochs in the same time. Null at the shortened budget, not at the 2x budget planned originally.
