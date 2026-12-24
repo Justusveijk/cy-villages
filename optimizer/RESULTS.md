@@ -21,7 +21,7 @@ Current-method numbers are best-epoch values from README section 3 and the CPU/T
   looks like a property of the old setup, not of the shapes.
 
 ## Limits
-- One village, three shapes, one seed each, no error bars.
+- Sections above: village A, three shapes, one seed each. The four-village section below adds B, C, D and a second seed.
 - Training loss is well below held-out loss, so it overfits. More points should help; not tested.
 - The network and the optimiser changed together. The Adam control below separates them, but the loss also changed (squared error here, absolute error in the repo recipe), and that is not separated.
 - First test (Gauss-Newton on the old 4x256 network, CPU): null, 0.0536 after 445 s.
@@ -46,3 +46,21 @@ Control: Adam from scratch reaches 0.0298, just inside 0.030, so by the rule fix
 old setup 0.053-0.059 from scratch and 0.040 warm; new network with Adam 0.030 and 0.024; new network with Gauss-Newton 0.020 and 0.019. The network gives
 roughly three quarters of the improvement and Gauss-Newton the rest. Adam used one untuned learning rate per arm, so its numbers could improve.
 The Adam village arm started from a base network trained with Gauss-Newton.
+
+## Four villages, two seeds (24 Dec 2026, one T4 per run, 4 h 4 min for the whole job)
+
+Verdict by the plan: **holds in all four villages.** Mean held-out sigma; eps 0.2 is 2 shapes x 2 seeds, eps 0.8 is 1 shape x 2 seeds.
+
+| village | eps 0.2, from village (240 s) | eps 0.2, scratch (480 s) | eps 0.8, from village | eps 0.8, scratch |
+|---|---|---|---|---|
+| A | 0.0205 | 0.0224 | 0.0232 | 0.0223 |
+| B | 0.0205 | 0.0226 | 0.0225 | 0.0216 |
+| C | 0.0197 | 0.0218 | 0.0230 | 0.0234 |
+| D | 0.0224 | 0.0240 | 0.0243 | 0.0243 |
+
+- Every from-village run at eps 0.2 lies between 0.0193 and 0.0234 (threshold 0.030). Two seeds differ by 0.0005 on average.
+- **Village vs scratch at eps 0.2:** the village run is lower in all 16 matched pairs, by 8.5% on average (standard error 0.5, treating pairs as independent),
+  with half the training time. That is under the 10% set in advance, so "scratch does not catch up" is dropped for this setup. At eps 0.8 there is no gain (1.6% higher, 8 pairs).
+- **Speed:** from the village, one step (11 to 13 s) gives 0.033 to 0.038 at eps 0.2 and two steps give 0.026 to 0.029. Scratch needs about 20 to 30 steps (4 to 6 min) for that.
+- **Re-score in cymetric:** all 12 from-village seed 0 networks on 10,000 fresh points: 0.0201 to 0.0236 at eps 0.2, 0.0225 to 0.0242 at eps 0.8, metric positive everywhere sampled.
+- Not covered: a converged old-setup baseline exists only for village A, so the factor of about two is measured there only. The two seeds share the same sampled points.

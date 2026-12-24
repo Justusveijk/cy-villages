@@ -82,7 +82,7 @@ This was the obvious objection to Section 2, so we ran it. Every arm trained wit
 
 **Inside the village (ε = 0.2), scratch does not catch up.** It plateaus at σ ≈ 0.055 after ~185 epochs. The warm-started network plateaus at σ ≈ 0.039 after 40–70 epochs — a better solution, not merely a faster one. Warm-start at *epoch 1* (σ = 0.053–0.055) already matches scratch's fully converged value.
 
-**A correction (Dec 2026).** This gap belongs to the setup, not to the shapes. With a smaller network whose inputs are patch-invariant, trained with Gauss-Newton, scratch reaches σ ≈ 0.020–0.022 on the same two shapes and the village start reaches 0.019–0.020, in about 10 minutes each on a T4. There the village start mainly saves time. One seed per shape so far; see [`optimizer/RESULTS.md`](optimizer/RESULTS.md).
+**A correction (Dec 2026).** This gap belongs mostly to the setup, not to the shapes. With a smaller network whose inputs are patch-invariant, trained with Gauss-Newton, scratch reaches σ ≈ 0.022–0.024 in 8 minutes on a T4 and the village start σ ≈ 0.020–0.022 in 4 minutes (ε = 0.2, villages A–D, two shapes and two seeds each). The village start is still 8.5% lower on average, but it mainly saves time. See [`optimizer/RESULTS.md`](optimizer/RESULTS.md).
 
 **At the edge (ε = 0.8), it's a tie.** All arms converge to σ ≈ 0.05–0.057, within shape-to-shape noise (scratch alone spans 0.053–0.057 across the four shapes). Warm-start still reaches any given σ 2–3× sooner, but the quality advantage is gone. Somewhere between ε = 0.2 and 0.8 the village stops giving a better answer and only gives a faster one.
 
