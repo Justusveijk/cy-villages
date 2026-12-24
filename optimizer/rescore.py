@@ -1,9 +1,9 @@
 # Independent check: put a network trained by small_gn.py into cymetric's own PhiFSModel and score it there.
-#   REPO=... SHAPE=r0.2_0 W=runs/x.npz python rescore.py   (needs specialist_A.weights.h5 and the sampled shape here)
-import sys, os; sys.argv = ['x', '--base=A']; sys.path.insert(0, os.environ['REPO'] + '/scripts')
+#   REPO=... [BASE=A] SHAPE=r0.2_0 W=runs/x.npz python rescore.py   (needs specialist_{BASE}.weights.h5 and the sampled shape here)
+import sys, os; sys.argv = ['x', '--base=' + os.environ.get('BASE', 'A')]; sys.path.insert(0, os.environ['REPO'] + '/scripts')
 import numpy as np, tensorflow as tf, convergence as C
 from cymetric.pointgen.pointgen_cicy import CICYPointGenerator
-name = os.environ['SHAPE']; eps, i = map(float, name[1:].split('_')); b = C.recipe(0); c = b if eps == 0 else C.recipe(500+int(i), b, eps)
+name = os.environ['SHAPE']; eps, i = map(float, name[1:].split('_')); b = C.recipe(C.BASE_SEED); c = b if eps == 0 else C.recipe(500+10*C.BASE_SEED+int(i), b, eps)
 s = C.make_shape(name, c); Z = np.load(os.environ['W']); th, sizes = Z['th'], list(Z['sizes'])
 P, k = [], 0                                     # same order as jax's ravel: (W, b) per layer
 for m, n in zip(sizes, sizes[1:]): P.append((th[k:k+m*n].reshape(m, n), th[k+m*n:k+m*n+n])); k += m*n + n
@@ -25,9 +25,9 @@ def report(tag, X, y):
     r = np.linalg.det(g).real/(float(m.kappa)*y[:, -1]); ev = np.linalg.eigvalsh(g)
     t = float(tf.reduce_mean(m.compute_transition_loss(tf.constant(X[:5000]))))
     w = y[:, -2]
-    print(f'{name} {tag}: sigma {np.abs(1-r).mean():.5f}  weighted {np.sum(w*np.abs(1-r))/w.sum():.5f}  patch loss {t:.2e}  smallest eigenvalue {ev.min():.2e}  points {len(X)}', flush=True)
+    print(f'{C.BASE} {name} {tag}: sigma {np.abs(1-r).mean():.5f}  weighted {np.sum(w*np.abs(1-r))/w.sum():.5f}  patch loss {t:.2e}  smallest eigenvalue {ev.min():.2e}  points {len(X)}', flush=True)
 print('saved sigma', float(Z['sigma'])); report('held-out', s['d']['X_val'], s['d']['y_val'])
-d = f'fresh_{name}'                              # new points, never seen in training
+d = f'fresh_{C.BASE}_{name}'                              # new points, never seen in training
 if not os.path.exists(f'{d}/dataset.npz'):
     pg = CICYPointGenerator([C.MONOMIALS], [c], C.KMODULI, C.AMBIENT, verbose=0); np.random.seed(int(os.environ.get('PSEED', 777))); pg.prepare_dataset(10000, d)
 q = np.load(f'{d}/dataset.npz'); X = np.concatenate([q['X_train'], q['X_val']]); y = np.concatenate([q['y_train'], q['y_val']])

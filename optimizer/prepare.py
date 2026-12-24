@@ -1,8 +1,8 @@
-# Samples one shape and precomputes pullbacks for gn.py / small_gn.py. REPO=... SHAPE=r0.2_0 OUT=r02_0.npz python prepare.py  (needs specialist_A.weights.h5 here)
-import sys, os; sys.argv=['x','--base=A']; sys.path.insert(0,os.environ['REPO']+'/scripts')
+# Samples one shape and precomputes pullbacks for gn.py / small_gn.py. REPO=... [BASE=A] SHAPE=r0.2_0 OUT=r02_0.npz python prepare.py  (needs specialist_{BASE}.weights.h5 here)
+import sys, os; sys.argv=['x','--base='+os.environ.get('BASE','A')]; sys.path.insert(0,os.environ['REPO']+'/scripts')
 import numpy as np, tensorflow as tf, convergence as C, h5py
 name,out=os.environ['SHAPE'],os.environ['OUT']
-b=C.recipe(0); eps,i=map(float,name[1:].split('_')); s=C.make_shape(name,b if eps==0 else C.recipe(500+int(i),b,eps)); core=C.new_core(); core.load_weights(C.SPEC); m=C.wrap(core,s['B'],1e-3)
+b=C.recipe(C.BASE_SEED); eps,i=map(float,name[1:].split('_')); s=C.make_shape(name,b if eps==0 else C.recipe(500+10*C.BASE_SEED+int(i),b,eps)); core=C.new_core(); core.load_weights(C.SPEC); m=C.wrap(core,s['B'],1e-3)
 def patches(X):
     fixed=m._find_max_dQ_coords(X); op=tf.reshape(tf.gather(m.fixed_patches,fixed),(-1,m.nProjective))
     mask=tf.cast(m._indices_to_mask(op),tf.bool); cp=tf.complex(X[:,:6],X[:,6:])

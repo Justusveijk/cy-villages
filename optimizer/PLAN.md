@@ -54,3 +54,12 @@ The first GPU run passed the success threshold (RESULTS.md). It looks too good, 
    and smallest metric eigenvalue (det g can be right while g is not positive). Passes if both sigmas are at most 0.030 and the eigenvalue is positive.
 2. Control: same 96x3 network and loss trained with Adam (600 s from scratch, 300 s from the village). If this also reaches 0.030, the gain comes from the
    network's built-in symmetry, not from Gauss-Newton. One learning rate per arm, no tuning.
+
+## Four villages (written before the run starts)
+Question: does the village A result hold on B, C and D, and with another random start? Same 96x3 network and Gauss-Newton settings, nothing retuned.
+Per village: a base network (450 s), then r0.2_0, r0.2_1 and r0.8_0, each from the base network (240 s) and from scratch (480 s), with network seeds 0 and 1.
+Village means here: trained on the village's centre shape, not on its 12 training shapes as in the README.
+- **Holds** if the mean from-village sigma at eps 0.2 is at most 0.030 in every village. **Fails** in a village if it is above 0.036.
+- From village vs scratch at eps 0.2: compare the 16 matched pairs (4 villages, 2 shapes, 2 seeds); "scratch does not catch up" is kept only if the village run is at least 10% lower on average.
+- Every from-village seed 0 network is re-scored in cymetric on 10,000 fresh points; sigma must stay at most 0.030 at eps 0.2 and the metric positive.
+Not covered: converged old-setup baselines for B, C and D, which exist only for village A.
