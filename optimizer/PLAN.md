@@ -47,3 +47,10 @@ catches up" (README section 3) is a property of Adam training, not of the shapes
 
 First test, final: warm + Gauss-Newton on the 4x256 network ended at sigma 0.0536 after 445 s (160 steps, transition loss 0.00099), against
 about 0.040 for Adam's 10 epochs in the same time. Null at the shortened budget, not at the 2x budget planned originally.
+
+## Checks after the first GPU run (written before they start)
+The first GPU run passed the success threshold (RESULTS.md). It looks too good, so on a second T4 job, r0.2_0 only:
+1. Re-score the 96x3 village network inside cymetric's own model, on the held-out points and on 10,000 freshly sampled ones; also patch loss
+   and smallest metric eigenvalue (det g can be right while g is not positive). Passes if both sigmas are at most 0.030 and the eigenvalue is positive.
+2. Control: same 96x3 network and loss trained with Adam (600 s from scratch, 300 s from the village). If this also reaches 0.030, the gain comes from the
+   network's built-in symmetry, not from Gauss-Newton. One learning rate per arm, no tuning.

@@ -2,7 +2,7 @@
 #   python small_gn.py --data=r02_0.npz --base=fs|warm --init=FILE|none --width=32 --depth=2 --batch=10000 --steps=100 --tag=x
 import sys, time, os, numpy as np, jax, jax.numpy as jnp
 from jax.flatten_util import ravel_pytree
-a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9')
+a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9', opt='lm', lr='1e-3', mb='256')
 a.update(dict(s[2:].split('=') for s in sys.argv[1:] if '=' in s))
 D = np.load(a['data']); kap = float(D['kappa']); w, dep, N = int(a['width']), int(a['depth']), int(a['batch'])
 rng = np.random.default_rng(int(a['seed']))
@@ -56,6 +56,21 @@ if __name__ == '__main__':
     print(f"params {n}  start sigma {s:.4f}", flush=True); os.makedirs('runs', exist_ok=True)
     f = open(f"runs/{a['tag']}.csv", 'w'); f.write(f'step,seconds,sigma,train_loss,damping # {a} params {n}\n0,0,{s},,\n')
     T = 0.
+    if a['opt'] == 'adam':                        # control: same network and loss, Adam with cosine decay over --seconds
+        MB, S, lr0 = int(a['mb']), float(a['seconds']), float(a['lr'])
+        @jax.jit
+        def epoch(c, key, lr):
+            def one(c, i):
+                t, u, v, q = c; g = jax.grad(lambda t: (jax.vmap(lambda z: r_(t, z))(tuple(x[i] for x in TR))**2).mean())(t)
+                q += 1; u = .9*u + .1*g; v = .999*v + .001*g*g
+                return (t - lr*(u/(1-.9**q))/(jnp.sqrt(v/(1-.999**q)) + 1e-8), u, v, q), None
+            idx = jax.random.permutation(key, len(TR[0]))[:len(TR[0])//MB*MB].reshape(-1, MB)
+            return jax.lax.scan(one, c, idx)[0]
+        c = (th, 0*th, 0*th, 0.); epoch(c, jax.random.key(0), 0.)[0].block_until_ready(); k = 0
+        while T < S:
+            k += 1; t0 = time.time(); c = epoch(c, jax.random.key(k), lr0*0.5*(1 + np.cos(np.pi*min(T/S, 1)))); c[0].block_until_ready(); T += time.time() - t0
+            if k in (1, 2, 5) or k % 20 == 0: s = float(sig(c[0])); f.write(f'{k},{T:.2f},{s},,\n'); f.flush(); print(f'{k:4d} {T:6.1f}s sigma {s:.4f}', flush=True)
+        th = c[0]; s = float(sig(th)); a['steps'] = '0'
     for k in range(1, int(a['steps'])+1):
         t0 = time.time(); B = take(k); A, g, L = normal(th, B); L = float(L)
         for _ in range(8):
