@@ -9,7 +9,12 @@ EPS = [float(x) for x in ARGS.get('eps', '0.02,0.05,0.1,0.2,0.4,0.8').split(',')
 OUT = ARGS.get('out', f'../2026-12-24/bicubic_k{K}_log.csv'); TOL, MAXIT = 1e-4, 200
 
 def degk(n, k): return [m for m in itertools.product(range(k + 1), repeat=n) if sum(m) == k]
-MK = np.array([a + b for a in degk(3, K) for b in degk(3, K)], dtype=np.int64); NK = len(MK)
+MK = np.array([a + b for a in degk(3, K) for b in degk(3, K)], dtype=np.int64)
+if K >= 3:   # on X the degree-(3,3) part has one relation (P itself): drop the monomial where the base recipe is largest
+    _drop = [tuple(m) for m in MK.tolist()].index(tuple(S.MON[np.abs(S.recipe(0)).argmax()]))
+    MK = np.delete(MK, _drop, 0)          # valid for K = 3 only; K >= 4 needs a proper quotient basis
+    assert K == 3
+NK = len(MK)
 
 def sections(z):
     s = (z[:, None, :] ** MK[None]).prod(-1)

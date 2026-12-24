@@ -22,8 +22,9 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 22 Dec] **Target region:** X^{3,3} (three-generation, split-bicubic Z3xZ3 quotient, 3 moduli)
   needs ~10-1000 villages; the (2,11) bicubic quotient ~10^4-10^11. See 2026-12-22/LOG.md.
 - [done 23 Dec] **Bicubic CPU sampler**, validated (intersection-number test + two samplers agree).
-- [next] **Balanced metrics on the bicubic** (O(k,k) sections), then the lopsidedness test on the
-  bicubic itself, then on the Z3xZ3-invariant family (action from 0809.4681).
+- [done 24 Dec] **Balanced metrics on the bicubic:** penalty steepens with k toward the network curve.
+- [next] **Radius vs sigma target:** for k=1,2,3 find eps where penalty = 1.5; fit radius vs sigma and
+  compare with the networks' point. Then lopsidedness on the bicubic, then the Z3xZ3 family.
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.
