@@ -8,7 +8,7 @@ def patches(X):
     mask=tf.cast(m._indices_to_mask(op),tf.bool); cp=tf.complex(X[:,:6],X[:,6:])
     pp=m._get_patch_coordinates(tf.repeat(cp,m.nTransitions,axis=0),mask)
     return tf.reshape(tf.concat([tf.math.real(pp),tf.math.imag(pp)],-1),(-1,m.nTransitions,12)).numpy()
-d={'kappa':m.kappa.numpy()}
+d={'kappa':m.kappa.numpy(),'coef':s['c'],'coef_wrong':C.recipe(987654)}
 for k in ['train','val']:
     X=tf.constant(s['d'][f'X_{k}'],tf.float32); y=s['d'][f'y_{k}']
     L=[[],[],[]]

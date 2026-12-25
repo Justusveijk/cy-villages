@@ -2,20 +2,32 @@
 #   python small_gn.py --data=r02_0.npz --base=fs|warm --init=FILE|none --width=32 --depth=2 --batch=10000 --steps=100 --tag=x
 import sys, time, os, numpy as np, jax, jax.numpy as jnp
 from jax.flatten_util import ravel_pytree
-a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9', opt='lm', lr='1e-3', mb='256', extra='', frozen='', fitk='0')
+a = dict(data='r02_0.npz', base='fs', init='none', width='32', depth='2', batch='10000', steps='100', seconds='1e9', tag='s', seed='0', damp='1e-3', floor='1e-9', opt='lm', lr='1e-3', mb='256', extra='', frozen='', fitk='0', sing='')
+# --sing=coef (or coef_wrong, a control) adds inputs log(s/s0 + c) with s = |dp|^2 of the shape's own (or an unrelated) polynomial, stored by prepare.py; see singular/PLAN.md
 # --extra=a.npz,b.npz adds training points; --frozen=a.npz,.. adds frozen trained networks to the base metric; --fitk=1 corrects the constant kappa from the starting network (the volume is topological, so the weighted mean of det g/(kappa Omega) must be 1)
 a.update(dict(s[2:].split('=') for s in sys.argv[1:] if '=' in s))
 D = np.load(a['data']); kap = float(D['kappa']); w, dep, N = int(a['width']), int(a['depth']), int(a['batch'])
 rng = np.random.default_rng(int(a['seed']))
-sizes = [18] + [w]*dep + [1]
+sizes = [21 if a['sing'] else 18] + [w]*dep + [1]
 P = [(rng.normal(size=(m, n)).astype('f4')/np.sqrt(m)*(1 if n > 1 else 0.1), rng.normal(size=n).astype('f4')*(n > 1)) for m, n in zip(sizes, sizes[1:])]
 iu = np.triu_indices(3, 1)
+EX3 = np.array([m for m in __import__('itertools').product(range(4), repeat=3) if sum(m) == 3])     # monomial order of scripts/convergence.py
+def mono3(z):                                     # the 10 cubic monomials of z in C^3 and their gradient (3, 10)
+    pw = jnp.stack([jnp.ones_like(z), z, z*z, z*z*z], 1); dp = jnp.stack([0*z, jnp.ones_like(z), 2*z, 3*z*z], 1); i = np.arange(3)
+    q, d = pw[i, EX3], dp[i, EX3]                 # (10, 3)
+    return q.prod(1), jnp.stack([d[:, 0]*q[:, 1]*q[:, 2], q[:, 0]*d[:, 1]*q[:, 2], q[:, 0]*q[:, 1]*d[:, 2]])
+def grad2(x, C):                                  # |dp|^2 in the Fubini-Study metric of P2 x P2 where p = 0; same in every patch and scaling
+    a, b = x[:3] + 1j*x[6:9], x[3:6] + 1j*x[9:12]; na, nb = jnp.sum(jnp.abs(a)**2), jnp.sum(jnp.abs(b)**2); a, b = a/jnp.sqrt(na), b/jnp.sqrt(nb)
+    ma, da = mono3(a); mb, db = mono3(b); u, v = da@(C@mb), db@(ma@C); return jnp.sum(u.real**2 + u.imag**2) + jnp.sum(v.real**2 + v.imag**2)
+if a['sing']:
+    CP = jnp.asarray(D[a['sing']].reshape(10, 10).astype('c8')); S0 = float(np.median(jax.jit(jax.vmap(lambda x: grad2(x, CP)))(jnp.asarray(D['X_train']))))
 def feat(x):
     o = []
     for s in (0, 3):
         z = x[s:s+3] + 1j*x[s+6:s+9]; h = jnp.outer(z, z.conj())/jnp.sum(jnp.abs(z)**2)
         o += [jnp.diag(h).real - 1/3, h[iu].real, h[iu].imag]
-    return 2*jnp.concatenate(o)
+    o = 2*jnp.concatenate(o)
+    return jnp.concatenate([o, jnp.log(grad2(x, CP)/S0 + jnp.array([.02, .2, 1.], 'f4'))]) if a['sing'] else o
 def phi(p, x):
     h = feat(x)
     for W, b in p[:-1]: h = jnp.tanh(h@W + b)
@@ -97,4 +109,4 @@ if __name__ == '__main__':
         T += time.time() - t0; s = float(sig(th)); f.write(f'{k},{T:.2f},{s},{L},{m}\n'); f.flush()
         if k in (1, 2, 5) or k % 10 == 0: print(f'{k:4d} {T:6.1f}s sigma {s:.4f} batchL {L:.6f}->{Ln:.6f} damp {m:.1e}', flush=True)
         if T > float(a['seconds']): break
-    np.savez(f"runs/{a['tag']}.npz", th=th, logk=lk0, seconds=T, sigma=s, sizes=sizes); print('final', T, s)
+    np.savez(f"runs/{a['tag']}.npz", th=th, logk=lk0, seconds=T, sigma=s, sizes=sizes, **(dict(coef=np.array(CP), s0=S0) if a['sing'] else {})); print('final', T, s)

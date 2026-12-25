@@ -8,7 +8,17 @@ s = C.make_shape(name, c); NETS = []
 for q in os.environ['W'].split(','):
     Z = np.load(q); th, sizes = Z['th'], list(Z['sizes']); P, k = [], 0   # same order as jax's ravel: (W, b) per layer
     for m, n in zip(sizes, sizes[1:]): P.append((th[k:k+m*n].reshape(m, n), th[k+m*n:k+m*n+n])); k += m*n + n
-    assert k == len(th); NETS.append(P)
+    assert k == len(th); NETS.append((P, (Z['coef'], float(Z['s0'])) if 's0' in Z else None))
+EX3 = np.array(C.deg3(3))
+def mono3(z):                                         # as in small_gn.py: cubic monomials (N, 10) and gradient (N, 3, 10)
+    e = tf.ones_like(z); pw = tf.stack([e, z, z*z, z*z*z], 2); dp = tf.stack([0*z, e, 2*z, 3*z*z], 2)
+    q, d = [tf.stack([tf.gather(t[:, i], EX3[:, i], axis=1) for i in range(3)], 0) for t in (pw, dp)]
+    return q[0]*q[1]*q[2], tf.stack([d[0]*q[1]*q[2], q[0]*d[1]*q[2], q[0]*q[1]*d[2]], 1)
+def sing(x, cs):                                      # log(s/s0 + c)
+    P = tf.constant(cs[0], tf.complex64); u = [tf.complex(x[:, i:i+3], x[:, i+6:i+9]) for i in (0, 3)]
+    u = [z/tf.cast(tf.sqrt(tf.reduce_sum(tf.math.real(z)**2 + tf.math.imag(z)**2, 1, keepdims=True)), tf.complex64) for z in u]
+    (ma, da), (mb, db) = mono3(u[0]), mono3(u[1]); g = tf.concat([tf.einsum('nia,ab,nb->ni', da, P, mb), tf.einsum('na,ab,nib->ni', ma, P, db)], 1)
+    return tf.math.log(tf.reduce_sum(tf.math.real(g)**2 + tf.math.imag(g)**2, 1, keepdims=True)/cs[1] + tf.constant([[.02, .2, 1.]]))
 class Net(tf.keras.Model):
     def call(self, x, training=False):
         o = []
@@ -18,8 +28,9 @@ class Net(tf.keras.Model):
             o.append(tf.stack([a[:, u]*a[:, v] + e[:, u]*e[:, v] for u, v in ((0,1),(0,2),(1,2))], 1)/n2)
             o.append(tf.stack([e[:, u]*a[:, v] - a[:, u]*e[:, v] for u, v in ((0,1),(0,2),(1,2))], 1)/n2)
         out = 0.
-        for P in NETS:
+        for P, cs in NETS:
             h = 2*tf.concat(o, 1)
+            if cs is not None: h = tf.concat([h, sing(x, cs)], 1)
             for W, bb in P[:-1]: h = tf.tanh(h@W + bb)
             out = out + 0.1*(h@P[-1][0])
         return out

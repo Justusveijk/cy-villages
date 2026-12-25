@@ -3,7 +3,7 @@
 Written before any GPU run. Work by Claude (AI) for Justus van Eijk. Follows the side result in requirement/RESULTS.md.
 
 **Idea.** s = |dp|^2 (the size of the gradient of the shape's own polynomial, scale-free) is small where the shape is nearly singular, and that is where the metric changes fastest.
-The network (96x3, optimizer/small_gn.py) gets three extra inputs log(s/s0 + c), c = 0.02, 0.2, 1, with s0 the typical s on the training points. Nothing else changes.
+The network (96x3, optimizer/small_gn.py) gets three extra inputs log(s/s0 + c), c = 0.02, 0.2, 1, with s0 the median s on the training points. Nothing else changes.
 
 **Arms**, each a village base (450 s) and then shape r0.2_0 started from that base (600 s), 45k points, Kaggle T4:
 - N: current network;
