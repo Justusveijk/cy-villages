@@ -21,6 +21,7 @@ def dmono(x, xp, n):                               # derivative along xp
         o.append(t + 0*x[..., 0])
     return np.stack(o, -1)
 def sample(C, N, rng):                             # points distributed by the Fubini-Study volume of X
+    # Solving for coordinate d alone gives density |p_d|^2/|dp|^2 relative to that volume. Equal numbers for d = 0..3 add these up to 1, so no weights are needed.
     out = []
     for d in range(4):                             # solve the quadratic for coordinate d, two roots per draw
         n = N//8; x = rng.normal(size=(n, 4, 2)) + 1j*rng.normal(size=(n, 4, 2)); x /= np.linalg.norm(x, axis=-1, keepdims=True)
