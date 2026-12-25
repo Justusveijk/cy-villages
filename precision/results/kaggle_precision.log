@@ -1,0 +1,162 @@
+$ nvidia-smi -L; pip install -q uv; unset UV_SYSTEM_PYTHON UV_PYTHON UV_PROJECT_ENVIRONMENT; uv venv /kaggle/cy311 --python 3.11 --python-preference only-managed -q && uv venv /kaggle/jx --python 3.11 --python-preference only-managed -q && uv pip install --python /kaggle/cy311/bin/python -q "git+https
+GPU 0: Tesla T4 (UUID: GPU-bca6a218-3a01-b04d-cb32-5e88a50d53d3)
+GPU 1: Tesla T4 (UUID: GPU-d9b2f292-c3e3-34be-8f30-9774eee3cdbe)
+[0, 101s]
+$ /kaggle/jx/bin/python -c 'import jax; print(jax.devices()); assert jax.devices()[0].platform == "gpu"'
+[CudaDevice(id=0), CudaDevice(id=1)]
+[0, 109s]
+chunk 2: 50000 points, kappa 0.00090396, first point [0.04449078 1.         0.71181136] (561s)
+chunk 1: 50000 points, kappa 0.00089817, first point [ 0.59088165 -0.09357959  1.        ] (568s)
+sigma 0.12502458691596985 trans 0.0011691339313983917 kappa 0.00090777886 6 (658s)
+sigma 0.0358608141541481 trans 0.0011697837617248297 kappa 0.00092067366 6 (693s)
+chunk 3: 50000 points, kappa 0.00090618, first point [-0.05801857  0.92955565  1.        ] (1030s)
+chunk 4: 50000 points, kappa 0.00090571, first point [ 0.5153988   1.         -0.02406773] (1037s)
+chunk 5: 50000 points, kappa 0.00090021, first point [ 1.         -0.12067869 -0.7328719 ] (1082s)
+chunk 6: 50000 points, kappa 0.00090272, first point [-0.11380396  0.63402563  1.        ] (1116s)
+chunk 7: 50000 points, kappa 0.00090150, first point [0.0099977  0.82642597 1.        ] (1288s)
+chunk 8: 50000 points, kappa 0.00090278, first point [0.2269026 1.        0.9138513] (1292s)
+distinct training points 445000 of 445000
+
+
+### base1 (1774s)
+training points 45000, batch 45000
+params 20545  start sigma 0.5136
+   1    9.6s sigma 0.4678 batchL 0.531313->0.403152 damp 3.3e-04
+   2   19.4s sigma 0.3206 batchL 0.403152->0.172747 damp 1.1e-04
+   5   51.2s sigma 0.1629 batchL 0.091030->0.042008 damp 1.6e-05
+  10  115.2s sigma 0.0492 batchL 0.005608->0.002904 damp 4.3e-06
+  20  242.6s sigma 0.0276 batchL 0.000560->0.000454 damp 1.2e-06
+  30  373.7s sigma 0.0247 batchL 0.000244->0.000237 damp 1.3e-06
+final 451.64258337020874 0.024698665365576744
+
+### base0 (1780s)
+training points 45000, batch 45000
+params 20545  start sigma 0.5122
+   1   10.8s sigma 0.3916 batchL 0.526067->0.271336 damp 1.3e-03
+   2   20.7s sigma 0.2599 batchL 0.271336->0.105671 damp 4.4e-04
+   5   55.0s sigma 0.1396 batchL 0.078227->0.030812 damp 6.6e-05
+  10  122.7s sigma 0.0599 batchL 0.005464->0.004604 damp 1.7e-05
+  20  256.3s sigma 0.0314 batchL 0.000781->0.000709 damp 4.8e-06
+  30  390.9s sigma 0.0252 batchL 0.000308->0.000293 damp 1.3e-06
+final 458.72126173973083 0.024170927703380585
+
+### A0 (2414s)
+training points 45000, batch 45000
+params 20545  start sigma 0.1269
+   1   12.9s sigma 0.0383 batchL 0.028804->0.002432 damp 3.3e-04
+   2   25.9s sigma 0.0291 batchL 0.002432->0.001228 damp 1.1e-04
+   5   63.5s sigma 0.0242 batchL 0.000708->0.000571 damp 4.1e-06
+  10  130.1s sigma 0.0226 batchL 0.000328->0.000285 damp 1.1e-06
+  20  265.4s sigma 0.0212 batchL 0.000182->0.000178 damp 1.2e-06
+  30  400.4s sigma 0.0207 batchL 0.000150->0.000148 damp 1.3e-06
+  40  535.9s sigma 0.0204 batchL 0.000133->0.000133 damp 1.5e-06
+final 603.3288190364838 0.02032056823372841
+
+### A1 (2414s)
+training points 45000, batch 45000
+params 20545  start sigma 0.1272
+   1   12.3s sigma 0.0393 batchL 0.029898->0.002602 damp 3.3e-04
+   2   24.9s sigma 0.0297 batchL 0.002602->0.001238 damp 1.1e-04
+   5   61.7s sigma 0.0232 batchL 0.000701->0.000562 damp 4.1e-06
+  10  126.1s sigma 0.0211 batchL 0.000300->0.000274 damp 1.1e-06
+  20  257.3s sigma 0.0204 batchL 0.000195->0.000190 damp 1.2e-06
+  30  388.1s sigma 0.0200 batchL 0.000163->0.000161 damp 1.3e-06
+  40  519.6s sigma 0.0199 batchL 0.000147->0.000146 damp 1.5e-06
+final 611.8867671489716 0.019732730463147163
+
+### B0 (6200s)
+kappa correction -0.00297
+training points 445000, batch 445000
+params 20545  start sigma 0.0202
+   1  113.2s sigma 0.0187 batchL 0.000713->0.000584 damp 3.3e-04
+   2  226.3s sigma 0.0181 batchL 0.000584->0.000543 damp 1.1e-04
+   5  565.1s sigma 0.0162 batchL 0.000470->0.000432 damp 4.1e-06
+  10 1137.0s sigma 0.0149 batchL 0.000359->0.000355 damp 4.3e-06
+  20 2278.1s sigma 0.0140 batchL 0.000314->0.000313 damp 4.8e-06
+  30 3419.0s sigma 0.0135 batchL 0.000293->0.000292 damp 5.3e-06
+final 3647.2191433906555 0.013436288572847843
+
+### B1 (6206s)
+kappa correction -0.00269
+training points 445000, batch 445000
+params 20545  start sigma 0.0197
+   1  110.0s sigma 0.0183 batchL 0.001552->0.000686 damp 3.3e-04
+   2  219.9s sigma 0.0176 batchL 0.000686->0.000562 damp 1.1e-04
+   5  549.4s sigma 0.0157 batchL 0.000476->0.000439 damp 4.1e-06
+  10 1104.8s sigma 0.0146 batchL 0.000375->0.000370 damp 4.3e-06
+  20 2214.1s sigma 0.0140 batchL 0.000332->0.000330 damp 4.8e-06
+  30 3323.2s sigma 0.0136 batchL 0.000308->0.000306 damp 5.3e-06
+final 3656.1005685329437 0.01342147495597601
+
+### C0 (9983s)
+kappa correction -0.00305
+training points 445000, batch 445000
+params 20545  start sigma 0.0169
+   1  113.4s sigma 0.0135 batchL 0.000445->0.000289 damp 3.3e-04
+   2  226.5s sigma 0.0134 batchL 0.000289->0.000287 damp 1.1e-04
+   5  565.0s sigma 0.0134 batchL 0.000287->0.000287 damp 4.1e-06
+  10 1129.3s sigma 0.0134 batchL 0.000287->0.000287 damp 1.7e-08
+  20 2271.1s sigma 0.0130 batchL 0.000277->0.000272 damp 3.0e-07
+  30 3408.0s sigma 0.0118 batchL 0.000221->0.000220 damp 8.3e-08
+final 3636.4718964099884 0.011587628163397312
+
+### D0 (9999s)
+kappa correction -0.00305
+training points 445000, batch 445000
+params 20545  start sigma 0.0134
+   1  110.5s sigma 0.0134 batchL 0.000287->0.000287 damp 3.3e-04
+   2  220.7s sigma 0.0134 batchL 0.000287->0.000287 damp 1.1e-04
+   5  549.4s sigma 0.0134 batchL 0.000287->0.000286 damp 4.1e-06
+  10 1104.1s sigma 0.0133 batchL 0.000280->0.000279 damp 4.3e-06
+  20 2212.8s sigma 0.0130 batchL 0.000269->0.000269 damp 4.8e-06
+  30 3322.8s sigma 0.0128 batchL 0.000261->0.000261 damp 5.3e-06
+final 3655.7055752277374 0.012736045755445957
+
+### E0 (10625s)
+kappa correction -0.00058
+training points 45000, batch 45000
+params 20545  start sigma 0.0227
+   1   12.5s sigma 0.0203 batchL 0.000284->0.000128 damp 3.3e-04
+   2   25.6s sigma 0.0203 batchL 0.000128->0.000127 damp 1.1e-04
+   5   63.9s sigma 0.0203 batchL 0.000127->0.000127 damp 4.1e-06
+  10  126.2s sigma 0.0203 batchL 0.000127->0.000126 damp 1.7e-08
+  20  262.2s sigma 0.0202 batchL 0.000117->0.000114 damp 7.5e-08
+  30  396.2s sigma 0.0209 batchL 0.000070->0.000069 damp 2.1e-08
+  40  528.4s sigma 0.0222 batchL 0.000046->0.000045 damp 1.4e-09
+final 608.507523059845 0.022760216146707535
+SUMMARY held-out {'base1': 0.024698665365576744, 'base0': 0.024170927703380585, 'A0': 0.02032056823372841, 'A1': 0.019732730463147163, 'B0': 0.013436288572847843, 'B1': 0.01342147495597601, 'C0': 0.011587628163397312, 'D0': 0.012736045755445957, 'E0': 0.022760216146707535} 10625s
+A0 | saved sigma 0.02032056823372841
+A0 | A r0.2_0 held-out: kappa-corrected sigma 0.02026 weighted 0.02435 c 1.00343 |  sigma 0.02032  weighted 0.02445  patch loss 1.60e-08  smallest eigenvalue 2.68e-02  points 5000
+A0 | overlap with training points: 0
+A0 | A r0.2_0 fresh: kappa-corrected sigma 0.02039 weighted 0.02498 c 1.00180 |  sigma 0.02048  weighted 0.02507  patch loss 1.59e-08  smallest eigenvalue 2.35e-02  points 20000
+B1 | saved sigma 0.01342147495597601
+B1 | A r0.2_0 held-out: kappa-corrected sigma 0.01338 weighted 0.01568 c 1.00362 |  sigma 0.01377  weighted 0.01600  patch loss 1.92e-08  smallest eigenvalue 2.69e-02  points 5000
+B1 | overlap with training points: 0
+B1 | A r0.2_0 fresh: kappa-corrected sigma 0.01370 weighted 0.01669 c 1.00326 |  sigma 0.01411  weighted 0.01709  patch loss 1.93e-08  smallest eigenvalue 2.38e-02  points 20000
+A1 | saved sigma 0.019732730463147163
+A1 | A r0.2_0 held-out: kappa-corrected sigma 0.01972 weighted 0.02415 c 1.00228 |  sigma 0.01973  weighted 0.02419  patch loss 1.73e-08  smallest eigenvalue 2.71e-02  points 5000
+A1 | overlap with training points: 0
+A1 | A r0.2_0 fresh: kappa-corrected sigma 0.02054 weighted 0.02693 c 1.00365 |  sigma 0.02048  weighted 0.02691  patch loss 1.75e-08  smallest eigenvalue 2.36e-02  points 20000
+B0 | saved sigma 0.013436288572847843
+B0 | A r0.2_0 held-out: kappa-corrected sigma 0.01343 weighted 0.01599 c 1.00344 |  sigma 0.01379  weighted 0.01634  patch loss 1.78e-08  smallest eigenvalue 2.70e-02  points 5000
+B0 | overlap with training points: 0
+B0 | A r0.2_0 fresh: kappa-corrected sigma 0.01362 weighted 0.01687 c 1.00264 |  sigma 0.01399  weighted 0.01721  patch loss 1.77e-08  smallest eigenvalue 2.38e-02  points 20000
+D0 | saved sigma 0.012736045755445957
+D0 | A r0.2_0 held-out: kappa-corrected sigma 0.01273 weighted 0.01514 c 1.00342 |  sigma 0.01310  weighted 0.01550  patch loss 1.83e-08  smallest eigenvalue 2.69e-02  points 5000
+D0 | overlap with training points: 0
+D0 | A r0.2_0 fresh: kappa-corrected sigma 0.01289 weighted 0.01597 c 1.00267 |  sigma 0.01328  weighted 0.01632  patch loss 1.85e-08  smallest eigenvalue 2.39e-02  points 20000
+C0 | saved sigma 0.011587628163397312
+C0 | A r0.2_0 held-out: kappa-corrected sigma 0.01157 weighted 0.01417 c 1.00348 |  sigma 0.01205  weighted 0.01463  patch loss 1.82e-08  smallest eigenvalue 2.69e-02  points 5000
+C0 | overlap with training points: 0
+C0 | A r0.2_0 fresh: kappa-corrected sigma 0.01159 weighted 0.01479 c 1.00268 |  sigma 0.01202  weighted 0.01519  patch loss 1.81e-08  smallest eigenvalue 2.39e-02  points 20000
+E0 | saved sigma 0.022760216146707535
+E0 | A r0.2_0 held-out: kappa-corrected sigma 0.02273 weighted 0.02623 c 1.00359 |  sigma 0.02280  weighted 0.02631  patch loss 1.64e-08  smallest eigenvalue 2.68e-02  points 5000
+E0 | overlap with training points: 0
+E0 | A r0.2_0 fresh: kappa-corrected sigma 0.02270 weighted 0.02671 c 1.00193 |  sigma 0.02282  weighted 0.02683  patch loss 1.63e-08  smallest eigenvalue 2.30e-02  points 20000
+DONE 11286s
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 301941 bytes to __results__.html
