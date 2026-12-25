@@ -1,0 +1,252 @@
+$ nvidia-smi -L; pip install -q uv; unset UV_SYSTEM_PYTHON UV_PYTHON UV_PROJECT_ENVIRONMENT; uv venv /kaggle/cy311 --python 3.11 --python-preference only-managed -q && uv venv /kaggle/jx --python 3.11 -
+GPU 0: Tesla T4 (UUID: GPU-213f2257-b906-4052-cbbe-a6f53d10fb67)
+GPU 1: Tesla T4 (UUID: GPU-baa2c4db-2dbb-deca-9eb8-21d2fb393f34)
+60cc8dfa583209997ffc51724585e0f9f5edbe7d
+[0] (83s)
+$ /kaggle/jx/bin/python -c 'import jax; print(jax.devices()); assert len(jax.devices()) == 2 and jax.devices()[0].platform == "gpu"'
+[CudaDevice(id=0), CudaDevice(id=1)]
+[0] (87s)
+train P r0.2_0: 45000 + 5000 points, kappa 0.0008552, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9998, its sigma 0.5235, min s/median 0.0522 (712s)
+train P r0_0: 45000 + 5000 points, kappa 0.0008624, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9995, its sigma 0.5206, min s/median 0.0608 (712s)
+train Q r0.2_0: 45000 + 5000 points, kappa 0.0006776, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 1.0010, its sigma 0.5036, min s/median 0.0579 (712s)
+train Q r0_0: 45000 + 5000 points, kappa 0.0007315, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9998, its sigma 0.4759, min s/median 0.0570 (712s)
+pool Q r0.2_0: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.14  0.25  0.569] largest chosen 0.569 (820s)
+pool P r0.2_0: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.125 0.234 0.561] largest chosen 0.561 (820s)
+
+### P_base0 training points 45000; params 21025 final 0.028981976211071014 
+  seconds:held-out sigma 0:0.5496 10:0.3110 20:0.2378 32:0.1839 42:0.1680 52:0.1280 64:0.0862 76:0.0752 87:0.0686 100:0.0444 113:0.0383 124:0.0375 137:0.0340 150:0.0317 161:0.0320 174:0.0299 188:0.0294 203:0.0293 215:0.0294 227:0.0293 240:0.0294 251:0.0298 263:0.0294 275:0.0294 287:0.0294 298:0.0293 310:0.0293 323:0.0292 335:0.0292 346:0.0290 358:0.0289 370:0.0289 382:0.0288 394:0.0288 404:0.0288 416:0.0289 428:0.0289 440:0.0290 452:0.0290 (1301s)
+
+### Q_base0 training points 45000; params 21025 final 0.014885888434946537 
+  seconds:held-out sigma 0:0.4864 10:0.3700 20:0.2022 30:0.1619 41:0.1472 51:0.1254 63:0.0876 76:0.0739 88:0.0537 102:0.0397 118:0.0267 131:0.0249 144:0.0237 158:0.0232 170:0.0223 184:0.0213 196:0.0207 210:0.0192 224:0.0186 238:0.0182 250:0.0179 263:0.0171 277:0.0168 291:0.0166 303:0.0163 316:0.0159 330:0.0157 344:0.0156 358:0.0155 372:0.0155 384:0.0153 398:0.0152 412:0.0151 425:0.0151 439:0.0150 451:0.0149 (1303s)
+train P r0.2_1: 45000 + 5000 points, kappa 0.0008811, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9989, its sigma 0.5352, min s/median 0.0456 (1370s)
+train Q r0.2_1: 45000 + 5000 points, kappa 0.0007258, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 1.0003, its sigma 0.4736, min s/median 0.0580 (1401s)
+pool P r0.2_1: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.132 0.237 0.556] largest chosen 0.556 (1440s)
+train P r0.8_0: 45000 + 5000 points, kappa 0.0008378, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9999, its sigma 0.4910, min s/median 0.0711 (1444s)
+train Q r0.8_0: 45000 + 5000 points, kappa 0.0006455, volume of (1,1) 14.0, weighted mean of the Fubini-Study ratio 0.9983, its sigma 0.4903, min s/median 0.0729 (1453s)
+pool Q r0.2_1: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.151 0.26  0.587] largest chosen 0.587 (1456s)
+pool P r0.8_0: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.16  0.263 0.58 ] largest chosen 0.580 (1513s)
+pool Q r0.8_0: 200000 points, s/median at quantiles 0.1% 1% 15%: [0.158 0.262 0.577] largest chosen 0.577 (1532s)
+
+### Q_base1 training points 45000; params 21025 final 0.015852870419621468 
+  seconds:held-out sigma 0:0.4616 11:0.3947 21:0.2562 32:0.1634 43:0.1464 56:0.1321 67:0.1004 79:0.0993 91:0.0768 104:0.0461 117:0.0315 131:0.0264 144:0.0245 157:0.0237 169:0.0229 183:0.0219 195:0.0214 209:0.0198 223:0.0192 237:0.0188 249:0.0184 263:0.0176 276:0.0173 290:0.0171 303:0.0170 317:0.0169 329:0.0166 343:0.0165 357:0.0163 370:0.0163 384:0.0162 397:0.0162 410:0.0160 423:0.0159 438:0.0159 451:0.0159 (1861s)
+
+### P_base1 training points 45000; params 21025 final 0.028158245608210564 
+  seconds:held-out sigma 0:0.5223 10:0.3545 20:0.2021 31:0.1887 42:0.1531 52:0.1063 63:0.0991 75:0.0688 86:0.0500 97:0.0496 109:0.0395 121:0.0315 133:0.0300 145:0.0299 155:0.0305 167:0.0315 179:0.0315 190:0.0321 202:0.0319 214:0.0317 226:0.0316 237:0.0314 249:0.0309 261:0.0307 272:0.0307 283:0.0302 295:0.0300 307:0.0299 319:0.0298 331:0.0297 342:0.0293 354:0.0292 366:0.0290 377:0.0289 389:0.0288 401:0.0288 412:0.0285 424:0.0284 436:0.0283 448:0.0282 460:0.0282 (1869s)
+fresh P r0.2_0: 50000 points, kappa 0.0008527 (2054s)
+fresh Q r0.2_0: 50000 points, kappa 0.0006773 (2074s)
+fresh P r0.2_1: 50000 points, kappa 0.0008832 (2129s)
+fresh Q r0.2_1: 50000 points, kappa 0.0007239 (2133s)
+fresh Q r0_0: 5000 points, kappa 0.0007343 (2381s)
+fresh P r0_0: 5000 points, kappa 0.0008567 (2386s)
+fresh P r0.8_0: 50000 points, kappa 0.0008418 (2505s)
+fresh Q r0.8_0: 50000 points, kappa 0.0006468 (2534s)
+Q r0_0 P_base0: sigma 0.49756 weighted 0.49015 uncorrected 0.49950 c 1.0034 non-positive 10 min eig -1.68e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0004 0.0006 0.0012 0.004 ] share of squared error in lowest 1% of s 0.058
+Q r0_0 Q_base0: sigma 0.02000 weighted 0.03753 uncorrected 0.01629 c 1.0108 non-positive 0 min eig 1.70e-02 patch 8.8e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.993 (2611s)
+P r0_0 P_base0: sigma 0.01893 weighted 0.02968 uncorrected 0.01960 c 1.0136 non-positive 0 min eig 1.34e-02 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.929
+P r0_0 Q_base0: sigma 0.47765 weighted 0.45966 uncorrected 0.47981 c 1.0036 non-positive 7 min eig -1.73e-01 patch 8.8e-09 n 5000 | ranks of bad [0.     0.0006 0.0016 0.0026 0.0028] share of squared error in lowest 1% of s 0.069 (2623s)
+fresh P r0.02_2: 5000 points, kappa 0.0008544 (2690s)
+fresh Q r0.02_2: 5000 points, kappa 0.0007326 (2720s)
+
+### Q_V0_r0.2_0 training points 75000; params 21025 final 0.017636431381106377 
+  seconds:held-out sigma 0:0.1060 17:0.0355 34:0.0269 52:0.0244 69:0.0229 89:0.0213 108:0.0203 127:0.0197 147:0.0191 168:0.0190 189:0.0189 210:0.0189 232:0.0189 252:0.0187 273:0.0186 294:0.0185 315:0.0185 336:0.0185 357:0.0184 379:0.0183 400:0.0183 421:0.0182 443:0.0182 462:0.0181 483:0.0181 504:0.0180 526:0.0180 547:0.0180 566:0.0179 587:0.0179 608:0.0178 629:0.0178 650:0.0178 670:0.0177 691:0.0177 712:0.0177 734:0.0176 755:0.0176 (2773s)
+
+### P_V0_r0.2_0 training points 75000; params 21025 final 0.016348958015441895 
+  seconds:held-out sigma 0:0.1087 16:0.0345 33:0.0298 49:0.0291 67:0.0282 84:0.0259 103:0.0249 121:0.0236 138:0.0219 157:0.0206 175:0.0199 192:0.0190 211:0.0186 229:0.0183 248:0.0181 266:0.0180 285:0.0179 302:0.0177 320:0.0176 339:0.0175 357:0.0174 376:0.0174 395:0.0173 412:0.0172 430:0.0171 449:0.0171 468:0.0171 486:0.0170 503:0.0169 522:0.0169 540:0.0168 559:0.0168 578:0.0168 595:0.0167 613:0.0167 632:0.0166 650:0.0166 667:0.0165 686:0.0165 704:0.0164 723:0.0164 743:0.0164 763:0.0163 (2790s)
+fresh P r0.02_3: 5000 points, kappa 0.0008520 (2795s)
+fresh Q r0.02_3: 5000 points, kappa 0.0007356 (2816s)
+P r0.02_2 P_base0: sigma 0.02036 weighted 0.02824 uncorrected 0.02210 c 1.0083 non-positive 1 min eig -6.05e-03 patch 1.1e-08 n 5000 | ranks of bad [0.0104] share of squared error in lowest 1% of s 0.397
+P r0.02_2 Q_base0: sigma 0.47498 weighted 0.45414 uncorrected 0.47806 c 1.0052 non-positive 7 min eig -2.26e-01 patch 8.8e-09 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0016 0.0064] share of squared error in lowest 1% of s 0.068 (2929s)
+Q r0.02_2 P_base0: sigma 0.49031 weighted 0.49236 uncorrected 0.49831 c 1.0144 non-positive 10 min eig -1.44e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0004 0.0012 0.0014 0.0016] share of squared error in lowest 1% of s 0.058
+Q r0.02_2 Q_base0: sigma 0.02374 weighted 0.04432 uncorrected 0.01924 c 1.0124 non-positive 0 min eig 1.73e-02 patch 9.0e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.987 (2959s)
+P r0.02_3 P_base0: sigma 0.02084 weighted 0.02693 uncorrected 0.02300 c 1.0100 non-positive 0 min eig 6.47e-03 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.308
+P r0.02_3 Q_base0: sigma 0.47425 weighted 0.45319 uncorrected 0.47739 c 1.0053 non-positive 5 min eig -7.93e-02 patch 8.8e-09 n 5000 | ranks of bad [0.     0.0002 0.0012 0.0016 0.0338] share of squared error in lowest 1% of s 0.062 (3038s)
+Q r0.02_3 P_base0: sigma 0.49602 weighted 0.48853 uncorrected 0.49667 c 1.0012 non-positive 9 min eig -2.29e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0004 0.001  0.0028 0.0036] share of squared error in lowest 1% of s 0.060
+Q r0.02_3 Q_base0: sigma 0.02207 weighted 0.03883 uncorrected 0.01933 c 1.0105 non-positive 0 min eig 1.68e-02 patch 8.8e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.991 (3050s)
+fresh P r0.05_2: 5000 points, kappa 0.0008584 (3088s)
+fresh Q r0.05_2: 5000 points, kappa 0.0007263 (3145s)
+fresh P r0.05_3: 5000 points, kappa 0.0008505 (3219s)
+fresh Q r0.05_3: 5000 points, kappa 0.0007418 (3229s)
+P r0.05_2 P_base0: sigma 0.03342 weighted 0.04710 uncorrected 0.03319 c 1.0130 non-positive 0 min eig 1.74e-02 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.915
+P r0.05_2 Q_base0: sigma 0.47655 weighted 0.45616 uncorrected 0.48136 c 1.0080 non-positive 6 min eig -2.28e-01 patch 8.7e-09 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0018 0.0024] share of squared error in lowest 1% of s 0.061 (3297s)
+Q r0.05_2 P_base0: sigma 0.48974 weighted 0.48512 uncorrected 0.49345 c 1.0066 non-positive 13 min eig -2.16e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0002 0.0004 0.001  0.0014] share of squared error in lowest 1% of s 0.072
+Q r0.05_2 Q_base0: sigma 0.03665 weighted 0.07158 uncorrected 0.03163 c 1.0219 non-positive 1 min eig -4.50e-02 patch 8.9e-09 n 5000 | ranks of bad [0.0002] share of squared error in lowest 1% of s 0.991 (3347s)
+P r0.05_3 P_base0: sigma 0.03634 weighted 0.04953 uncorrected 0.03780 c 1.0149 non-positive 0 min eig 1.74e-02 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.936
+P r0.05_3 Q_base0: sigma 0.48281 weighted 0.46334 uncorrected 0.48714 c 1.0071 non-positive 7 min eig -9.13e-02 patch 8.6e-09 n 5000 | ranks of bad [0.0008 0.002  0.0064 0.0102 0.0136] share of squared error in lowest 1% of s 0.061 (3426s)
+Q r0.05_3 P_base0: sigma 0.48483 weighted 0.48475 uncorrected 0.49143 c 1.0124 non-positive 7 min eig -1.35e-01 patch 1.1e-08 n 5000 | ranks of bad [0.0006 0.0018 0.0028 0.0048 0.0066] share of squared error in lowest 1% of s 0.052
+Q r0.05_3 Q_base0: sigma 0.03359 weighted 0.05200 uncorrected 0.03095 c 1.0107 non-positive 0 min eig 1.65e-02 patch 8.9e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.978 (3437s)
+fresh P r0.1_2: 5000 points, kappa 0.0008556 (3469s)
+fresh Q r0.1_2: 5000 points, kappa 0.0007175 (3526s)
+fresh P r0.1_3: 5000 points, kappa 0.0008406 (3607s)
+fresh Q r0.1_3: 5000 points, kappa 0.0007440 (3615s)
+
+### Q_S0_r0.2_0 training points 75000; params 21025 final 0.021197885274887085 
+  seconds:held-out sigma 0:0.5267 17:0.4176 36:0.2089 57:0.1628 79:0.1341 99:0.1067 120:0.0670 140:0.0700 161:0.0493 181:0.0544 201:0.0354 222:0.0323 243:0.0291 264:0.0288 284:0.0283 305:0.0267 326:0.0261 345:0.0251 366:0.0242 387:0.0233 408:0.0227 429:0.0222 448:0.0217 469:0.0208 491:0.0204 513:0.0204 534:0.0205 555:0.0206 577:0.0206 598:0.0207 619:0.0207 638:0.0208 659:0.0209 680:0.0210 701:0.0211 722:0.0211 742:0.0211 762:0.0212 (3634s)
+
+### P_S0_r0.2_0 training points 75000; params 21025 final 0.018892528489232063 
+  seconds:held-out sigma 0:0.5400 16:0.2684 33:0.2017 52:0.1587 68:0.1122 85:0.0969 104:0.0762 121:0.0783 138:0.0774 157:0.0644 174:0.0651 193:0.0463 212:0.0376 230:0.0335 248:0.0345 266:0.0316 285:0.0302 304:0.0286 322:0.0276 341:0.0266 359:0.0258 378:0.0252 397:0.0247 415:0.0243 432:0.0235 451:0.0230 469:0.0227 488:0.0225 505:0.0219 524:0.0216 542:0.0213 559:0.0207 578:0.0203 596:0.0201 614:0.0199 633:0.0198 651:0.0197 670:0.0196 687:0.0194 705:0.0193 724:0.0192 742:0.0191 760:0.0189 (3652s)
+P r0.1_2 P_base0: sigma 0.05362 weighted 0.06571 uncorrected 0.05438 c 1.0071 non-positive 0 min eig 5.18e-03 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.173
+P r0.1_2 Q_base0: sigma 0.47840 weighted 0.45496 uncorrected 0.47927 c 1.0015 non-positive 5 min eig -6.45e-02 patch 8.7e-09 n 5000 | ranks of bad [0.0004 0.0034 0.0046 0.0062 0.01  ] share of squared error in lowest 1% of s 0.061 (3709s)
+Q r0.1_2 P_base0: sigma 0.49512 weighted 0.49141 uncorrected 0.49847 c 1.0058 non-positive 17 min eig -2.67e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0008 0.001 ] share of squared error in lowest 1% of s 0.064
+Q r0.1_2 Q_base0: sigma 0.05371 weighted 0.07759 uncorrected 0.05375 c 1.0207 non-positive 0 min eig 1.66e-02 patch 9.1e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.351 (3762s)
+P r0.1_3 P_base0: sigma 0.06431 weighted 0.08165 uncorrected 0.06717 c 1.0148 non-positive 0 min eig 2.21e-02 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.884
+P r0.1_3 Q_base0: sigma 0.49243 weighted 0.47058 uncorrected 0.49657 c 1.0066 non-positive 9 min eig -6.03e-02 patch 8.6e-09 n 5000 | ranks of bad [0.0008 0.0012 0.002  0.005  0.0076] share of squared error in lowest 1% of s 0.064 (3855s)
+Q r0.1_3 P_base0: sigma 0.48300 weighted 0.48221 uncorrected 0.49459 c 1.0214 non-positive 6 min eig -4.67e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0006 0.0008 0.0012 0.0014] share of squared error in lowest 1% of s 0.055
+Q r0.1_3 Q_base0: sigma 0.05033 weighted 0.06115 uncorrected 0.05033 c 1.0006 non-positive 0 min eig 1.60e-02 patch 8.7e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.402 (3861s)
+fresh P r0.2_2: 5000 points, kappa 0.0008418 (3896s)
+fresh Q r0.2_2: 5000 points, kappa 0.0007155 (3947s)
+fresh P r0.2_3: 5000 points, kappa 0.0008232 (4031s)
+fresh Q r0.2_3: 5000 points, kappa 0.0007562 (4041s)
+P r0.2_2 P_base0: sigma 0.10411 weighted 0.13100 uncorrected 0.10834 c 1.0221 non-positive 1 min eig -5.45e-03 patch 1.1e-08 n 5000 | ranks of bad [0.] share of squared error in lowest 1% of s 0.156
+P r0.2_2 Q_base0: sigma 0.47662 weighted 0.45015 uncorrected 0.48470 c 1.0135 non-positive 4 min eig -2.56e-01 patch 8.8e-09 n 5000 | ranks of bad [0.0004 0.0006 0.0076 0.0214] share of squared error in lowest 1% of s 0.065 (4110s)
+Q r0.2_2 P_base0: sigma 0.49986 weighted 0.49020 uncorrected 0.49862 c 0.9978 non-positive 8 min eig -4.29e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0002 0.0006 0.0016 0.0046] share of squared error in lowest 1% of s 0.059
+Q r0.2_2 Q_base0: sigma 0.09369 weighted 0.11294 uncorrected 0.09398 c 1.0022 non-positive 0 min eig 2.19e-02 patch 8.9e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.174 (4150s)
+P r0.2_3 P_base0: sigma 0.12057 weighted 0.14296 uncorrected 0.12440 c 1.0126 non-positive 0 min eig 7.49e-03 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.229
+P r0.2_3 Q_base0: sigma 0.50652 weighted 0.48578 uncorrected 0.50880 c 1.0034 non-positive 8 min eig -3.80e-01 patch 8.8e-09 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0022 0.009 ] share of squared error in lowest 1% of s 0.084 (4240s)
+Q r0.2_3 P_base0: sigma 0.47327 weighted 0.46728 uncorrected 0.47220 c 0.9980 non-positive 10 min eig -5.36e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0006 0.001 ] share of squared error in lowest 1% of s 0.068
+Q r0.2_3 Q_base0: sigma 0.09537 weighted 0.11969 uncorrected 0.09562 c 1.0041 non-positive 1 min eig -6.25e-02 patch 8.7e-09 n 5000 | ranks of bad [0.0002] share of squared error in lowest 1% of s 0.793 (4253s)
+fresh P r0.4_2: 5000 points, kappa 0.0008495 (4287s)
+fresh Q r0.4_2: 5000 points, kappa 0.0007041 (4334s)
+fresh P r0.4_3: 5000 points, kappa 0.0008083 (4424s)
+fresh Q r0.4_3: 5000 points, kappa 0.0007815 (4432s)
+
+### Q_X0_r0.2_0 training points 75000; params 21025 final 0.01946987956762314 
+  seconds:held-out sigma 0:0.5013 17:0.2005 35:0.0779 53:0.0594 71:0.0483 91:0.0357 112:0.0329 131:0.0320 152:0.0300 173:0.0291 193:0.0282 214:0.0265 235:0.0258 255:0.0250 276:0.0236 296:0.0231 318:0.0224 339:0.0220 358:0.0214 380:0.0208 401:0.0205 423:0.0204 445:0.0203 466:0.0202 489:0.0202 510:0.0202 529:0.0200 551:0.0200 572:0.0199 593:0.0199 614:0.0199 634:0.0197 655:0.0197 676:0.0196 696:0.0196 717:0.0196 737:0.0195 758:0.0195 (4488s)
+P r0.4_2 P_base0: sigma 0.18742 weighted 0.21775 uncorrected 0.18963 c 1.0096 non-positive 0 min eig 2.14e-02 patch 1.1e-08 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.055
+P r0.4_2 Q_base0: sigma 0.47204 weighted 0.44763 uncorrected 0.47639 c 1.0076 non-positive 5 min eig -7.66e-02 patch 8.7e-09 n 5000 | ranks of bad [0.0006 0.0012 0.002  0.0032 0.0158] share of squared error in lowest 1% of s 0.062 (4505s)
+
+### P_X0_r0.2_0 training points 75000; params 21025 final 0.018086716532707214 
+  seconds:held-out sigma 0:0.4716 16:0.2220 33:0.0933 49:0.0737 66:0.0550 83:0.0509 101:0.0395 120:0.0344 138:0.0330 156:0.0329 174:0.0311 193:0.0302 211:0.0293 229:0.0284 247:0.0268 265:0.0252 284:0.0235 302:0.0224 321:0.0217 339:0.0214 356:0.0207 375:0.0202 393:0.0200 412:0.0198 430:0.0197 448:0.0196 466:0.0193 484:0.0191 503:0.0190 521:0.0189 539:0.0189 558:0.0188 576:0.0188 594:0.0187 612:0.0186 630:0.0185 649:0.0185 666:0.0184 684:0.0183 703:0.0182 722:0.0181 741:0.0181 760:0.0181 (4516s)
+Q r0.4_2 P_base0: sigma 0.48825 weighted 0.47482 uncorrected 0.48504 c 0.9944 non-positive 10 min eig -1.01e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.001  0.0016 0.002  0.0026] share of squared error in lowest 1% of s 0.065
+Q r0.4_2 Q_base0: sigma 0.17663 weighted 0.20302 uncorrected 0.18062 c 1.0152 non-positive 0 min eig 1.81e-02 patch 8.7e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.060 (4554s)
+P r0.4_3 P_base0: sigma 0.21335 weighted 0.25822 uncorrected 0.22385 c 1.0296 non-positive 1 min eig -3.56e-03 patch 1.1e-08 n 5000 | ranks of bad [0.0006] share of squared error in lowest 1% of s 0.330
+P r0.4_3 Q_base0: sigma 0.52824 weighted 0.50468 uncorrected 0.52905 c 1.0012 non-positive 13 min eig -1.54e-01 patch 8.7e-09 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0006 0.0008] share of squared error in lowest 1% of s 0.083 (4669s)
+Q r0.4_3 P_base0: sigma 0.46102 weighted 0.45830 uncorrected 0.45990 c 0.9978 non-positive 15 min eig -1.63e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0002 0.0004 0.0006 0.0008] share of squared error in lowest 1% of s 0.069
+Q r0.4_3 Q_base0: sigma 0.17154 weighted 0.19663 uncorrected 0.17134 c 0.9988 non-positive 0 min eig 2.32e-02 patch 8.8e-09 n 5000 | ranks of bad [] share of squared error in lowest 1% of s 0.277 (4676s)
+fresh P r0.8_2: 5000 points, kappa 0.0008333 (4714s)
+fresh Q r0.8_2: 5000 points, kappa 0.0007136 (4763s)
+fresh P r0.8_3: 5000 points, kappa 0.0008425 (4851s)
+fresh Q r0.8_3: 5000 points, kappa 0.0008003 (4855s)
+P r0.8_2 P_base0: sigma 0.31448 weighted 0.33770 uncorrected 0.31516 c 1.0017 non-positive 1 min eig -2.58e-01 patch 1.1e-08 n 5000 | ranks of bad [0.] share of squared error in lowest 1% of s 0.064
+P r0.8_2 Q_base0: sigma 0.46208 weighted 0.43989 uncorrected 0.46408 c 1.0037 non-positive 3 min eig -3.18e-01 patch 8.9e-09 n 5000 | ranks of bad [0.     0.0018 0.0574] share of squared error in lowest 1% of s 0.067 (4924s)
+Q r0.8_2 P_base0: sigma 0.50717 weighted 0.49707 uncorrected 0.51131 c 1.0068 non-positive 9 min eig -1.11e-01 patch 1.1e-08 n 5000 | ranks of bad [0.0002 0.0006 0.0024 0.0032 0.004 ] share of squared error in lowest 1% of s 0.061
+Q r0.8_2 Q_base0: sigma 0.29127 weighted 0.31501 uncorrected 0.29870 c 1.0179 non-positive 1 min eig -4.30e-02 patch 8.7e-09 n 5000 | ranks of bad [0.0018] share of squared error in lowest 1% of s 0.098 (4955s)
+P r0.8_3 P_base0: sigma 0.33977 weighted 0.35911 uncorrected 0.34187 c 1.0043 non-positive 3 min eig -3.77e-02 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0016 0.0052] share of squared error in lowest 1% of s 0.059
+P r0.8_3 Q_base0: sigma 0.52040 weighted 0.50064 uncorrected 0.52048 c 1.0001 non-positive 14 min eig -1.25e-01 patch 8.8e-09 n 5000 | ranks of bad [0.     0.0008 0.0014 0.0034 0.0036] share of squared error in lowest 1% of s 0.067 (5010s)
+Q r0.8_3 P_base0: sigma 0.47691 weighted 0.47288 uncorrected 0.48042 c 1.0066 non-positive 5 min eig -1.98e-01 patch 1.1e-08 n 5000 | ranks of bad [0.     0.0004 0.0006 0.0034 0.0422] share of squared error in lowest 1% of s 0.073
+Q r0.8_3 Q_base0: sigma 0.28077 weighted 0.30794 uncorrected 0.28302 c 1.0066 non-positive 1 min eig -9.16e-03 patch 8.8e-09 n 5000 | ranks of bad [0.0032] share of squared error in lowest 1% of s 0.060 (5017s)
+
+### Q_V1_r0.2_0 training points 75000; params 21025 final 0.018499862402677536 
+  seconds:held-out sigma 0:0.1075 21:0.0334 44:0.0262 63:0.0252 81:0.0236 102:0.0222 125:0.0215 146:0.0204 166:0.0197 187:0.0193 209:0.0192 230:0.0191 251:0.0191 272:0.0190 293:0.0190 313:0.0189 334:0.0188 355:0.0188 376:0.0188 398:0.0188 417:0.0187 439:0.0187 460:0.0187 481:0.0187 502:0.0187 523:0.0187 543:0.0186 564:0.0186 585:0.0186 606:0.0186 627:0.0186 647:0.0186 668:0.0185 689:0.0185 710:0.0185 731:0.0185 750:0.0185 (5343s)
+
+### P_V1_r0.2_0 training points 75000; params 21025 final 0.017081186175346375 
+  seconds:held-out sigma 0:0.1072 18:0.0361 36:0.0305 54:0.0293 71:0.0283 88:0.0256 107:0.0237 128:0.0227 146:0.0225 163:0.0223 180:0.0218 199:0.0212 217:0.0207 236:0.0204 253:0.0198 272:0.0193 290:0.0190 309:0.0189 327:0.0187 346:0.0187 363:0.0185 381:0.0183 400:0.0182 418:0.0182 437:0.0181 454:0.0180 473:0.0179 491:0.0178 509:0.0177 528:0.0177 545:0.0176 564:0.0176 582:0.0175 601:0.0174 619:0.0174 637:0.0174 655:0.0173 673:0.0172 691:0.0172 710:0.0172 728:0.0172 745:0.0171 764:0.0171 (5387s)
+
+### Q_S1_r0.2_0 training points 75000; params 21025 final 0.018480349332094193 
+  seconds:held-out sigma 0:0.5017 18:0.4106 36:0.2035 55:0.1668 77:0.1054 97:0.0707 118:0.0587 137:0.0549 158:0.0452 177:0.0441 198:0.0370 220:0.0351 239:0.0343 260:0.0313 279:0.0312 300:0.0288 321:0.0282 342:0.0278 362:0.0279 383:0.0269 404:0.0266 425:0.0263 444:0.0265 466:0.0258 487:0.0252 507:0.0254 528:0.0235 549:0.0223 570:0.0214 591:0.0207 612:0.0202 632:0.0196 653:0.0191 674:0.0188 696:0.0187 717:0.0186 738:0.0185 760:0.0185 (6160s)
+
+### P_S1_r0.2_0 training points 75000; params 21025 final 0.01770790107548237 
+  seconds:held-out sigma 0:0.5122 16:0.2536 34:0.2170 52:0.1652 69:0.1537 87:0.1181 105:0.1137 124:0.0768 141:0.1011 158:0.0761 177:0.0606 195:0.0536 213:0.0396 232:0.0376 249:0.0362 267:0.0333 286:0.0312 303:0.0313 321:0.0299 340:0.0293 358:0.0289 377:0.0286 395:0.0282 412:0.0275 431:0.0261 449:0.0250 468:0.0241 485:0.0232 503:0.0211 522:0.0201 540:0.0195 559:0.0192 577:0.0191 595:0.0189 613:0.0186 631:0.0184 649:0.0182 668:0.0181 686:0.0180 705:0.0180 723:0.0179 740:0.0178 759:0.0177 (6202s)
+
+### Q_V0_r0.2_1 training points 75000; params 21025 final 0.014407619833946228 
+  seconds:held-out sigma 0:0.1145 18:0.0372 36:0.0293 55:0.0278 74:0.0270 93:0.0266 114:0.0257 134:0.0257 156:0.0232 177:0.0219 197:0.0195 220:0.0169 239:0.0162 260:0.0158 282:0.0155 302:0.0153 324:0.0152 345:0.0151 364:0.0149 385:0.0148 406:0.0147 426:0.0147 447:0.0147 468:0.0147 489:0.0146 509:0.0146 531:0.0146 552:0.0146 573:0.0145 595:0.0145 614:0.0145 635:0.0145 656:0.0145 677:0.0145 698:0.0144 717:0.0144 738:0.0144 760:0.0144 (6989s)
+
+### P_V0_r0.2_1 training points 75000; params 21025 final 0.01923348195850849 
+  seconds:held-out sigma 0:0.1068 16:0.0378 33:0.0331 50:0.0313 71:0.0297 88:0.0281 105:0.0259 124:0.0245 142:0.0237 159:0.0225 178:0.0218 195:0.0209 213:0.0204 233:0.0204 251:0.0203 268:0.0202 287:0.0201 305:0.0201 324:0.0200 341:0.0199 359:0.0198 379:0.0198 396:0.0197 415:0.0197 432:0.0196 452:0.0196 469:0.0196 487:0.0195 506:0.0195 524:0.0195 543:0.0195 560:0.0194 580:0.0194 598:0.0194 616:0.0194 635:0.0194 652:0.0193 671:0.0193 689:0.0193 708:0.0193 726:0.0192 745:0.0192 763:0.0192 (7041s)
+
+### Q_S0_r0.2_1 training points 75000; params 21025 final 0.01677967607975006 
+  seconds:held-out sigma 0:0.4922 18:0.3089 36:0.2129 54:0.1533 74:0.1022 95:0.0722 116:0.0607 135:0.0551 156:0.0462 176:0.0424 196:0.0376 217:0.0360 236:0.0361 257:0.0331 278:0.0318 297:0.0318 318:0.0296 339:0.0288 358:0.0295 379:0.0276 400:0.0262 421:0.0253 442:0.0241 461:0.0228 483:0.0206 504:0.0198 525:0.0194 546:0.0192 566:0.0187 586:0.0183 608:0.0181 629:0.0180 648:0.0177 669:0.0175 690:0.0173 711:0.0172 731:0.0170 752:0.0168 (7816s)
+
+### P_S0_r0.2_1 training points 75000; params 21025 final 0.02072807587683201 
+  seconds:held-out sigma 0:0.5431 16:0.2343 33:0.1934 52:0.1402 70:0.1199 87:0.1158 106:0.0858 123:0.0724 142:0.0637 159:0.0572 178:0.0498 195:0.0466 214:0.0393 232:0.0379 250:0.0383 268:0.0373 287:0.0353 305:0.0343 322:0.0333 342:0.0309 359:0.0288 379:0.0272 397:0.0266 415:0.0255 433:0.0246 450:0.0235 469:0.0226 488:0.0225 505:0.0222 524:0.0219 542:0.0218 560:0.0216 579:0.0216 597:0.0215 615:0.0213 633:0.0212 651:0.0211 670:0.0210 688:0.0210 707:0.0210 724:0.0209 742:0.0208 761:0.0207 (7874s)
+
+### Q_X0_r0.2_1 training points 75000; params 21025 final 0.01650632545351982 
+  seconds:held-out sigma 0:0.5011 18:0.1900 36:0.0830 54:0.0581 73:0.0499 94:0.0367 113:0.0352 134:0.0306 155:0.0302 176:0.0298 195:0.0297 217:0.0283 238:0.0271 258:0.0258 279:0.0247 299:0.0233 321:0.0221 340:0.0211 361:0.0195 382:0.0187 403:0.0183 425:0.0180 446:0.0178 467:0.0177 488:0.0176 509:0.0175 529:0.0173 551:0.0172 572:0.0171 593:0.0171 614:0.0170 635:0.0170 655:0.0169 676:0.0168 697:0.0167 719:0.0167 739:0.0166 761:0.0165 (8650s)
+
+### P_X0_r0.2_1 training points 75000; params 21025 final 0.020930536091327667 
+  seconds:held-out sigma 0:0.4829 16:0.2364 33:0.1018 50:0.0696 67:0.0579 85:0.0448 104:0.0400 123:0.0388 141:0.0365 161:0.0354 182:0.0343 203:0.0332 221:0.0311 241:0.0288 261:0.0275 283:0.0267 303:0.0262 323:0.0259 341:0.0250 360:0.0243 379:0.0239 398:0.0236 416:0.0234 435:0.0232 454:0.0231 471:0.0228 490:0.0226 509:0.0225 527:0.0224 546:0.0223 563:0.0220 581:0.0219 600:0.0218 618:0.0217 637:0.0216 654:0.0215 672:0.0214 691:0.0213 709:0.0212 728:0.0212 745:0.0210 763:0.0209 (8712s)
+
+### Q_V1_r0.2_1 training points 75000; params 21025 final 0.015069887973368168 
+  seconds:held-out sigma 0:0.1141 18:0.0375 36:0.0306 55:0.0284 73:0.0271 92:0.0267 113:0.0250 134:0.0237 156:0.0223 178:0.0209 198:0.0194 219:0.0184 238:0.0179 259:0.0170 282:0.0169 302:0.0166 322:0.0164 344:0.0163 365:0.0162 386:0.0162 407:0.0161 427:0.0160 449:0.0159 471:0.0158 492:0.0158 512:0.0156 534:0.0156 556:0.0155 577:0.0155 599:0.0154 620:0.0154 641:0.0153 663:0.0153 684:0.0152 705:0.0152 727:0.0152 746:0.0151 767:0.0151 (9492s)
+Q r0.2_0: fresh points also in training 0
+Q r0.2_0 Q_V0_r0.2_0: sigma 0.01490 weighted 0.01890 uncorrected 0.01503 c 1.0028 non-positive 2 min eig -4.81e-02 patch 1.0e-08 n 50000 | ranks of bad [0.0002 0.0003] share of squared error in lowest 1% of s 0.917
+Q r0.2_0 Q_V1_r0.2_0: sigma 0.01573 weighted 0.01912 uncorrected 0.01601 c 1.0037 non-positive 1 min eig -8.47e-02 patch 1.0e-08 n 50000 | ranks of bad [0.0003] share of squared error in lowest 1% of s 0.855
+Q r0.2_0 Q_S0_r0.2_0: sigma 0.01695 weighted 0.02419 uncorrected 0.01673 c 1.0092 non-positive 0 min eig 4.32e-03 patch 8.1e-09 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.991
+Q r0.2_0 Q_S1_r0.2_0: sigma 0.01645 weighted 0.02205 uncorrected 0.01671 c 1.0086 non-positive 0 min eig 7.04e-03 patch 9.3e-09 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.977
+Q r0.2_0 Q_X0_r0.2_0: sigma 0.01590 weighted 0.01950 uncorrected 0.01613 c 1.0038 non-positive 0 min eig 1.51e-02 patch 1.4e-08 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.864 (9545s)
+
+### P_V1_r0.2_1 training points 75000; params 21025 final 0.02067580446600914 
+  seconds:held-out sigma 0:0.1087 16:0.0365 33:0.0311 51:0.0304 71:0.0294 88:0.0281 105:0.0260 123:0.0246 141:0.0239 160:0.0234 178:0.0231 196:0.0229 214:0.0228 233:0.0227 251:0.0227 268:0.0225 287:0.0223 305:0.0222 324:0.0222 342:0.0221 359:0.0220 378:0.0219 396:0.0218 415:0.0218 432:0.0216 450:0.0215 469:0.0215 487:0.0214 505:0.0214 523:0.0213 541:0.0212 559:0.0212 578:0.0211 596:0.0211 613:0.0210 632:0.0209 650:0.0209 668:0.0209 687:0.0208 704:0.0208 722:0.0207 741:0.0207 759:0.0207 (9546s)
+P r0.2_0: fresh points also in training 0
+P r0.2_0 P_V0_r0.2_0: sigma 0.05243 weighted 0.10127 uncorrected 0.01870 c 1.0553 non-positive 4 min eig -1.29e-02 patch 1.3e-08 n 50000 | ranks of bad [0.0007 0.0018 0.0106 0.0175] share of squared error in lowest 1% of s 0.999
+P r0.2_0 P_V1_r0.2_0: sigma 0.01626 weighted 0.02562 uncorrected 0.01636 c 1.0019 non-positive 4 min eig -1.90e-01 patch 1.2e-08 n 50000 | ranks of bad [0.     0.0093 0.0105 0.0195] share of squared error in lowest 1% of s 0.879
+P r0.2_0 P_S0_r0.2_0: sigma 0.01955 weighted 0.02687 uncorrected 0.01954 c 1.0113 non-positive 0 min eig 6.21e-03 patch 7.9e-09 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.937
+P r0.2_0 P_S1_r0.2_0: sigma 0.02157 weighted 0.03621 uncorrected 0.01866 c 1.0188 non-positive 0 min eig 4.73e-03 patch 1.0e-08 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.986
+P r0.2_0 P_X0_r0.2_0: sigma 0.01942 weighted 0.03052 uncorrected 0.01827 c 1.0133 non-positive 1 min eig -9.33e-03 patch 1.2e-08 n 50000 | ranks of bad [0.0001] share of squared error in lowest 1% of s 0.995 (9612s)
+
+### Q_S1_r0.2_1 training points 75000; params 21025 final 0.01687789335846901 
+  seconds:held-out sigma 0:0.4670 18:0.3351 36:0.3143 54:0.1986 73:0.1369 92:0.1593 113:0.0983 134:0.0900 153:0.0655 174:0.0533 195:0.0364 216:0.0311 237:0.0302 257:0.0308 278:0.0292 299:0.0285 320:0.0281 340:0.0282 361:0.0271 381:0.0263 401:0.0255 423:0.0230 444:0.0222 464:0.0213 485:0.0201 506:0.0194 528:0.0190 547:0.0184 568:0.0180 589:0.0176 610:0.0174 631:0.0173 652:0.0172 673:0.0172 694:0.0171 714:0.0170 736:0.0169 756:0.0169 (10317s)
+
+### P_S1_r0.2_1 training points 75000; params 21025 final 0.019784631207585335 
+  seconds:held-out sigma 0:0.5157 16:0.3444 33:0.2615 50:0.2449 67:0.1776 86:0.1318 103:0.1203 122:0.0783 140:0.0568 159:0.0436 177:0.0419 195:0.0419 213:0.0386 232:0.0371 249:0.0385 267:0.0361 285:0.0353 303:0.0359 321:0.0346 339:0.0336 358:0.0324 375:0.0312 393:0.0285 412:0.0267 430:0.0252 449:0.0240 467:0.0233 485:0.0228 504:0.0225 522:0.0223 540:0.0219 558:0.0215 576:0.0213 595:0.0211 613:0.0210 632:0.0209 649:0.0206 667:0.0204 686:0.0203 704:0.0202 723:0.0201 740:0.0199 758:0.0198 (10369s)
+
+### Q_V0_r0.8_0 training points 75000; params 21025 final 0.020839432254433632 
+  seconds:held-out sigma 0:0.3040 18:0.1110 36:0.0572 55:0.0458 74:0.0426 93:0.0447 114:0.0336 135:0.0334 155:0.0329 176:0.0318 197:0.0314 216:0.0317 237:0.0305 258:0.0302 280:0.0299 303:0.0294 323:0.0285 346:0.0278 367:0.0273 386:0.0266 406:0.0249 430:0.0237 450:0.0232 471:0.0230 491:0.0224 513:0.0222 532:0.0219 553:0.0217 574:0.0216 595:0.0214 617:0.0214 639:0.0213 659:0.0212 681:0.0211 702:0.0210 724:0.0209 746:0.0209 767:0.0208 (11151s)
+
+### P_V0_r0.8_0 training points 75000; params 21025 final 0.022149112075567245 
+  seconds:held-out sigma 0:0.2956 16:0.1054 33:0.0547 50:0.0479 67:0.0420 84:0.0413 102:0.0368 121:0.0362 138:0.0366 156:0.0347 174:0.0344 191:0.0341 210:0.0338 228:0.0335 247:0.0332 265:0.0328 283:0.0324 301:0.0308 321:0.0293 339:0.0283 358:0.0275 376:0.0268 394:0.0263 413:0.0259 430:0.0252 448:0.0245 467:0.0241 485:0.0238 504:0.0237 522:0.0235 541:0.0234 558:0.0232 577:0.0230 595:0.0229 613:0.0228 632:0.0227 650:0.0227 668:0.0225 686:0.0224 704:0.0223 723:0.0223 741:0.0223 759:0.0221 (11201s)
+
+### Q_S0_r0.8_0 training points 75000; params 21025 final 0.0213239174336195 
+  seconds:held-out sigma 0:0.5006 18:0.3241 36:0.1840 54:0.1445 73:0.1356 93:0.0952 113:0.0977 135:0.0587 155:0.0460 176:0.0401 197:0.0383 217:0.0384 238:0.0358 259:0.0349 278:0.0356 299:0.0336 319:0.0328 339:0.0329 360:0.0314 381:0.0312 400:0.0311 421:0.0307 442:0.0307 463:0.0306 482:0.0304 503:0.0301 523:0.0299 545:0.0297 565:0.0294 586:0.0290 606:0.0284 627:0.0277 648:0.0267 669:0.0255 691:0.0245 712:0.0238 731:0.0225 752:0.0213 (11978s)
+
+### P_S0_r0.8_0 training points 75000; params 21025 final 0.026737812906503677 
+  seconds:held-out sigma 0:0.5079 16:0.2972 33:0.1831 51:0.1449 67:0.1182 86:0.0820 104:0.0642 122:0.0574 140:0.0557 158:0.0490 175:0.0492 194:0.0430 212:0.0420 229:0.0422 248:0.0399 266:0.0392 283:0.0401 301:0.0380 319:0.0377 337:0.0362 355:0.0360 374:0.0359 391:0.0356 411:0.0352 431:0.0351 452:0.0352 472:0.0356 492:0.0350 512:0.0348 532:0.0346 551:0.0351 571:0.0343 591:0.0335 610:0.0324 630:0.0309 649:0.0291 669:0.0281 688:0.0277 707:0.0274 726:0.0273 743:0.0269 763:0.0267 (12040s)
+
+### Q_X0_r0.8_0 training points 75000; params 21025 final 0.02042754553258419 
+  seconds:held-out sigma 0:0.5004 18:0.1836 36:0.0836 55:0.0636 74:0.0484 94:0.0473 116:0.0349 137:0.0339 158:0.0336 177:0.0321 198:0.0322 219:0.0323 239:0.0323 260:0.0318 281:0.0315 301:0.0317 322:0.0312 344:0.0307 366:0.0304 386:0.0305 407:0.0297 428:0.0293 449:0.0288 470:0.0282 491:0.0272 511:0.0255 536:0.0246 556:0.0239 576:0.0228 599:0.0222 621:0.0219 641:0.0215 662:0.0210 685:0.0209 704:0.0207 725:0.0206 747:0.0205 768:0.0204 (12820s)
+
+### P_X0_r0.8_0 training points 75000; params 21025 final 0.023151163011789322 
+  seconds:held-out sigma 0:0.4678 16:0.2006 33:0.0954 50:0.0730 67:0.0560 85:0.0417 103:0.0424 121:0.0388 140:0.0373 157:0.0375 175:0.0361 194:0.0356 211:0.0358 230:0.0347 248:0.0345 265:0.0349 284:0.0343 302:0.0340 321:0.0336 339:0.0332 358:0.0327 376:0.0319 395:0.0308 413:0.0296 430:0.0278 450:0.0265 469:0.0259 487:0.0256 505:0.0253 524:0.0251 542:0.0250 560:0.0247 578:0.0244 596:0.0242 615:0.0241 633:0.0240 651:0.0237 669:0.0236 687:0.0234 706:0.0233 724:0.0232 743:0.0232 761:0.0232 (12875s)
+
+### Q_V1_r0.8_0 training points 75000; params 21025 final 0.022368673235177994 
+  seconds:held-out sigma 0:0.3036 18:0.1104 36:0.0582 54:0.0461 73:0.0424 92:0.0398 113:0.0356 134:0.0334 154:0.0334 175:0.0318 196:0.0317 215:0.0316 236:0.0306 257:0.0303 280:0.0297 301:0.0291 322:0.0286 342:0.0278 363:0.0267 384:0.0257 405:0.0251 427:0.0247 448:0.0245 469:0.0243 488:0.0238 511:0.0237 530:0.0234 551:0.0232 572:0.0231 593:0.0230 614:0.0229 635:0.0229 655:0.0227 675:0.0226 696:0.0225 717:0.0224 738:0.0224 759:0.0224 (13653s)
+
+### P_V1_r0.8_0 training points 75000; params 21025 final 0.021358061581850052 
+  seconds:held-out sigma 0:0.2942 16:0.0969 33:0.0543 50:0.0462 67:0.0416 86:0.0395 103:0.0402 122:0.0362 139:0.0366 158:0.0348 176:0.0344 195:0.0341 212:0.0348 230:0.0334 248:0.0330 265:0.0332 284:0.0319 302:0.0313 321:0.0303 339:0.0289 357:0.0271 377:0.0262 396:0.0258 414:0.0255 431:0.0249 450:0.0244 468:0.0241 487:0.0238 504:0.0233 522:0.0229 541:0.0227 559:0.0225 578:0.0224 596:0.0223 613:0.0221 631:0.0219 650:0.0218 668:0.0217 687:0.0217 705:0.0216 722:0.0215 741:0.0214 759:0.0214 (13709s)
+Q r0.2_1: fresh points also in training 0
+Q r0.2_1 Q_V0_r0.2_1: sigma 0.01423 weighted 0.01972 uncorrected 0.01443 c 1.0017 non-positive 4 min eig -5.58e-02 patch 1.2e-08 n 50000 | ranks of bad [0.0001 0.0001 0.0004 0.0006] share of squared error in lowest 1% of s 0.978
+Q r0.2_1 Q_V1_r0.2_1: sigma 0.01633 weighted 0.02550 uncorrected 0.01553 c 1.0096 non-positive 2 min eig -1.85e-02 patch 1.2e-08 n 50000 | ranks of bad [0.0006 0.0014] share of squared error in lowest 1% of s 0.995
+Q r0.2_1 Q_S0_r0.2_1: sigma 0.02127 weighted 0.03728 uncorrected 0.01787 c 1.0182 non-positive 4 min eig -5.06e-02 patch 8.4e-09 n 50000 | ranks of bad [0.0004 0.0006 0.0007 0.0014] share of squared error in lowest 1% of s 0.999
+Q r0.2_1 Q_S1_r0.2_1: sigma 0.01683 weighted 0.02221 uncorrected 0.01699 c 1.0084 non-positive 0 min eig 1.16e-02 patch 9.0e-09 n 50000 | ranks of bad [] share of squared error in lowest 1% of s 0.977
+Q r0.2_1 Q_X0_r0.2_1: sigma 0.01637 weighted 0.02243 uncorrected 0.01673 c 1.0045 non-positive 4 min eig -6.73e-02 patch 1.3e-08 n 50000 | ranks of bad [0.0001 0.0001 0.0006 0.0007] share of squared error in lowest 1% of s 0.976 (13788s)
+P r0.2_1: fresh points also in training 0
+P r0.2_1 P_V0_r0.2_1: sigma 0.01912 weighted 0.02410 uncorrected 0.01965 c 1.0044 non-positive 3 min eig -1.19e-01 patch 1.1e-08 n 50000 | ranks of bad [0.0004 0.0007 0.0009] share of squared error in lowest 1% of s 0.915
+P r0.2_1 P_V1_r0.2_1: sigma 0.02097 weighted 0.02644 uncorrected 0.02168 c 1.0052 non-positive 5 min eig -6.41e-02 patch 9.5e-09 n 50000 | ranks of bad [0.     0.0004 0.0007 0.0009 0.0011] share of squared error in lowest 1% of s 0.902
+P r0.2_1 P_S0_r0.2_1: sigma 0.02015 weighted 0.02519 uncorrected 0.02073 c 1.0048 non-positive 2 min eig -1.12e-01 patch 8.2e-09 n 50000 | ranks of bad [0.0004 0.0007] share of squared error in lowest 1% of s 0.961
+P r0.2_1 P_S1_r0.2_1: sigma 0.03134 weighted 0.05843 uncorrected 0.02088 c 1.0315 non-positive 2 min eig -4.79e-02 patch 9.7e-09 n 50000 | ranks of bad [0.     0.0007] share of squared error in lowest 1% of s 0.999
+P r0.2_1 P_X0_r0.2_1: sigma 0.03473 weighted 0.06328 uncorrected 0.02297 c 1.0348 non-positive 2 min eig -1.31e-02 patch 1.0e-08 n 50000 | ranks of bad [0.     0.0008] share of squared error in lowest 1% of s 0.999 (13794s)
+
+### Q_S1_r0.8_0 training points 75000; params 21025 final 0.02795463241636753 
+  seconds:held-out sigma 0:0.4762 19:0.2777 37:0.2096 56:0.1276 75:0.1231 95:0.0996 114:0.0813 135:0.0618 156:0.0516 176:0.0527 197:0.0409 216:0.0445 236:0.0361 258:0.0354 277:0.0349 298:0.0330 319:0.0329 338:0.0330 360:0.0325 381:0.0319 402:0.0318 422:0.0322 443:0.0316 464:0.0314 485:0.0313 505:0.0317 526:0.0314 546:0.0311 567:0.0310 587:0.0314 608:0.0310 629:0.0308 650:0.0306 670:0.0307 691:0.0302 712:0.0295 734:0.0287 756:0.0280 (14482s)
+
+### P_S1_r0.8_0 training points 75000; params 21025 final 0.028572876006364822 
+  seconds:held-out sigma 0:0.4816 16:0.2028 33:0.2235 51:0.1981 68:0.1165 86:0.1012 104:0.0687 122:0.0735 140:0.0516 157:0.0556 176:0.0428 193:0.0462 211:0.0429 230:0.0400 247:0.0403 265:0.0377 283:0.0368 302:0.0364 319:0.0368 337:0.0359 355:0.0357 373:0.0359 391:0.0354 409:0.0353 428:0.0352 445:0.0353 463:0.0349 481:0.0349 498:0.0349 517:0.0346 535:0.0343 554:0.0339 572:0.0334 591:0.0327 609:0.0319 629:0.0311 647:0.0306 666:0.0302 684:0.0299 703:0.0297 720:0.0292 739:0.0289 757:0.0286 (14537s)
+Q r0.8_0: fresh points also in training 0
+Q r0.8_0 Q_V0_r0.8_0: sigma 0.02015 weighted 0.02894 uncorrected 0.02161 c 1.0162 non-positive 3 min eig -9.27e-02 patch 1.1e-08 n 50000 | ranks of bad [0.0001 0.0131 0.03  ] share of squared error in lowest 1% of s 0.995
+Q r0.8_0 Q_V1_r0.8_0: sigma 0.01993 weighted 0.02582 uncorrected 0.02177 c 1.0069 non-positive 6 min eig -1.39e-01 patch 1.2e-08 n 50000 | ranks of bad [0.0001 0.0001 0.0014 0.0131 0.0219] share of squared error in lowest 1% of s 0.976
+Q r0.8_0 Q_S0_r0.8_0: sigma 0.01953 weighted 0.02358 uncorrected 0.02157 c 1.0157 non-positive 1 min eig -1.77e-03 patch 9.3e-09 n 50000 | ranks of bad [0.0004] share of squared error in lowest 1% of s 0.955
+Q r0.8_0 Q_S1_r0.8_0: sigma 0.02195 weighted 0.02371 uncorrected 0.02803 c 1.0236 non-positive 1 min eig -5.50e-03 patch 1.0e-08 n 50000 | ranks of bad [0.0004] share of squared error in lowest 1% of s 0.729
+Q r0.8_0 Q_X0_r0.8_0: sigma 0.01865 weighted 0.02283 uncorrected 0.02042 c 1.0126 non-positive 1 min eig -1.08e-01 patch 1.5e-08 n 50000 | ranks of bad [0.0004] share of squared error in lowest 1% of s 0.928 (16869s)
+P r0.8_0: fresh points also in training 0
+P r0.8_0 P_V0_r0.8_0: sigma 0.04298 weighted 0.07776 uncorrected 0.02535 c 1.0505 non-positive 3 min eig -1.71e-02 patch 1.4e-08 n 50000 | ranks of bad [0.0002 0.002  0.0132] share of squared error in lowest 1% of s 1.000
+P r0.8_0 P_V1_r0.8_0: sigma 0.02831 weighted 0.04452 uncorrected 0.02390 c 1.0274 non-positive 5 min eig -1.80e-02 patch 1.2e-08 n 50000 | ranks of bad [0.0002 0.0022 0.0186 0.0192 0.0405] share of squared error in lowest 1% of s 0.999
+P r0.8_0 P_S0_r0.8_0: sigma 0.02499 weighted 0.03842 uncorrected 0.02783 c 1.0233 non-positive 2 min eig -9.12e-02 patch 9.3e-09 n 50000 | ranks of bad [0.     0.0002] share of squared error in lowest 1% of s 0.997
+P r0.8_0 P_S1_r0.8_0: sigma 0.02493 weighted 0.03383 uncorrected 0.02865 c 1.0240 non-positive 3 min eig -2.92e-02 patch 1.0e-08 n 50000 | ranks of bad [0.     0.0002 0.0002] share of squared error in lowest 1% of s 0.988
+P r0.8_0 P_X0_r0.8_0: sigma 0.02274 weighted 0.03169 uncorrected 0.02490 c 1.0205 non-positive 2 min eig -4.02e-02 patch 1.2e-08 n 50000 | ranks of bad [0.0002 0.0002] share of squared error in lowest 1% of s 0.997 (16931s)
+SUMMARY held-out {'P_base0': 0.028981976211071014, 'Q_base0': 0.014885888434946537, 'Q_base1': 0.015852870419621468, 'P_base1': 0.028158245608210564, 'Q_V0_r0.2_0': 0.017636431381106377, 'P_V0_r0.2_0': 0.016348958015441895, 'Q_S0_r0.2_0': 0.021197885274887085, 'P_S0_r0.2_0': 0.018892528489232063, 'Q_X0_r0.2_0': 0.01946987956762314, 'P_X0_r0.2_0': 0.018086716532707214, 'Q_V1_r0.2_0': 0.018499862402677536, 'P_V1_r0.2_0': 0.017081186175346375, 'Q_S1_r0.2_0': 0.018480349332094193, 'P_S1_r0.2_0': 0.01770790107548237, 'Q_V0_r0.2_1': 0.014407619833946228, 'P_V0_r0.2_1': 0.01923348195850849, 'Q_S0_r0.2_1': 0.01677967607975006, 'P_S0_r0.2_1': 0.02072807587683201, 'Q_X0_r0.2_1': 0.01650632545351982, 'P_X0_r0.2_1': 0.020930536091327667, 'Q_V1_r0.2_1': 0.015069887973368168, 'P_V1_r0.2_1': 0.02067580446600914, 'Q_S1_r0.2_1': 0.01687789335846901, 'P_S1_r0.2_1': 0.019784631207585335, 'Q_V0_r0.8_0': 0.020839432254433632, 'P_V0_r0.8_0': 0.022149112075567245, 'Q_S0_r0.8_0': 0.0213239174336195, 'P_S0_r0.8_0': 0.026737812906503677, 'Q_X0_r0.8_0': 0.02042754553258419, 'P_X0_r0.8_0': 0.023151163011789322, 'Q_V1_r0.8_0': 0.022368673235177994, 'P_V1_r0.8_0': 0.021358061581850052, 'Q_S1_r0.8_0': 0.02795463241636753, 'P_S1_r0.8_0': 0.028572876006364822}
+DONE (16931s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 315872 bytes to __results__.html

@@ -100,6 +100,10 @@ A natural worry about Sections 2–3 is that some perturbed shapes are hard not 
 
 ![Degeneration check: score vs random bicubics, and score vs σ](figures/fig5_degeneration.png)
 
+### 5. Does it hold on a second family?
+
+Partly (Dec 2026). On the (2,4) hypersurface in ℙ¹ × ℙ³, with two villages and the newer small network (not the setup of Sections 1–4): zero-shot error again rises smoothly with distance, and a village start reaches scratch's final accuracy in about a third of the time (median of 8 pairs at ε = 0.2). It does not give a clearly better final answer. Accuracy is worse than on the bicubic (σ ≈ 0.015 and 0.027), and every village run at ε = 0.2 has a few points in 50 000 where the metric is not positive, so these metrics are not ready for physics. See [`family24/RESULTS.md`](family24/RESULTS.md).
+
 ---
 
 ## What this means
@@ -112,7 +116,7 @@ A natural worry about Sections 2–3 is that some perturbed shapes are hard not 
 
 ## Limitations
 
-- One family (bicubic), one village studied to convergence (A), two shapes per radius. Village D replicates the fixed-budget results only.
+- Sections 1–4 cover one family (bicubic), one village studied to convergence (A), two shapes per radius. Village D replicates the fixed-budget results only.
 - The village boundary is bracketed (between ε = 0.2 and 0.8), not located.
 - "Recipe distance" is Euclidean on normalised coefficients modulo phase; it is not a moduli-space metric and is not invariant under the full symmetry group of the ambient space. Of the 100 coefficient directions, 16 are PGL(3)×PGL(3) reparametrisations and one is overall scale, so ε overstates the distance moved in the 83-dimensional complex-structure moduli space.
 - The degeneration proxy (Section 4) sees only sampled points; a singular locus with a very small basin could be missed by the percentile statistic, though the minimum-gradient statistic never collapsed either.
@@ -139,7 +143,7 @@ Environment: cymetric from GitHub in a Python 3.11 venv with CUDA 11 pip wheels 
 
 ## Next
 
-- Replicate Sections 2–3 on a second family (quintic or a CICY) to check the village picture isn't bicubic-specific.
+- Bring the second family to the bicubic's accuracy, and repair its rare points where the metric is not positive (see Section 5).
 - Locate the village boundary (ε = 0.3, 0.4, 0.5, 0.6 to convergence).
 - Report distances in the Weil–Petersson metric on complex-structure moduli space rather than in coefficient space, so "village radius" is a statement about the geometry rather than the parametrisation.
 - Downstream: Yukawa couplings / mass ratios on a three-generation ℤ₃×ℤ₃ quotient of the bicubic, where the metric's accuracy actually cashes out.
