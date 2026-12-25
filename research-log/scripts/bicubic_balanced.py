@@ -61,7 +61,7 @@ if __name__ == '__main__':
     print(f'k={K} N={NK}  base: sigma_FS={sigma(bva):.4f} sigma_bal={sigma(bva, A0):.4f} iters={it0}', flush=True)
     rows = []
     for e in EPS:
-        for j in range(NPER):
+        for j in ([int(x) for x in ARGS['reps'].split(',')] if 'reps' in ARGS else range(NPER)):
             c = S.recipe(1000 + 10 * j + int(100 * e), c0, e)
             tr, va = data(c, NTR, 300 + len(rows)), data(c, NVA, 600 + len(rows))
             Ac, itc = solve(tr, np.eye(NK)); Aw, itw = solve(tr, A0)

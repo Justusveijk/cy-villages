@@ -23,8 +23,10 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   needs ~10-1000 villages; the (2,11) bicubic quotient ~10^4-10^11. See 2026-12-22/LOG.md.
 - [done 23 Dec] **Bicubic CPU sampler**, validated (intersection-number test + two samplers agree).
 - [done 24 Dec] **Balanced metrics on the bicubic:** penalty steepens with k toward the network curve.
-- [next] **Radius vs sigma target:** for k=1,2,3 find eps where penalty = 1.5; fit radius vs sigma and
-  compare with the networks' point. Then lopsidedness on the bicubic, then the Z3xZ3 family.
+- [done 25 Dec] **Radius vs sigma:** classical radius ~ sigma^1.7-1.9; networks ~3x above the trend.
+- [next] **Fair comparison:** fit the classical metric to points pooled from 12 village shapes (as the
+  specialists were trained) and redo the radius. If the 3x gap closes, it was the training set, not
+  the network. Then lopsidedness on the bicubic, then the Z3xZ3 family.
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.
