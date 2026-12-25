@@ -84,7 +84,7 @@ def bundle(S, P, H, ridge=1e-9):                             # beta coefficients
     K = np.array([L2, L5, LH]).T.astype(float)
     def f(c):
         G, d = metric(P, H[c], c); M = Minv(P, G, c); v, dv, _, _ = S.eval(P, c)
-        W = np.linalg.cholesky(M + 1e-14*np.eye(4)); dv = np.stack(dv, 0)      # A = sum d M_ji d_i f dbar_j f
+        W = np.linalg.cholesky(M + 1e-12*np.trace(M, axis1=1, axis2=2).real[:, None, None]*np.eye(4)); dv = np.stack(dv, 0)      # A = sum d M_ji d_i f dbar_j f
         E = np.einsum('nja,jnk->ank', W.conj(), dv.conj())*np.sqrt(d)[None, :, None]; E = E.reshape(-1, v.shape[1])
         s = np.einsum('nii->ni', M).real@K; return (E.real.T@E.real + E.imag.T@E.imag), -(v*d[:, None]).T@s, (s*d[:, None]).sum(0)
     A, b, chk = pmap(f, P); return np.linalg.solve(A + ridge*np.trace(A)/S.n*np.eye(S.n), b), chk
