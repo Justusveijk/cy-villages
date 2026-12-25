@@ -1,0 +1,616 @@
+$ nvidia-smi -L; pip install -q uv; unset UV_SYSTEM_PYTHON UV_PYTHON UV_PROJECT_ENVIRONMENT; uv venv /kaggle/cy311 --python 3.11 --python-preference only-managed -q && uv venv /kaggle/jx --python 3.11 --python-preference only-managed -q && uv pip install --python /kaggle/cy311/bin/python -q "git+https
+GPU 0: Tesla T4 (UUID: GPU-28c698b6-543d-179c-a588-d71269bd481d)
+GPU 1: Tesla T4 (UUID: GPU-8060715f-fc8f-89bc-47fb-5e4be41a6a5e)
+[0, 86s]
+$ /kaggle/jx/bin/python -c 'import jax; print(jax.devices()); assert jax.devices()[0].platform == "gpu"'
+[CudaDevice(id=0), CudaDevice(id=1)]
+[0, 92s]
+A r0.8_0 old specialist, no training: sigma 0.38711491227149963 trans 0.0011750198900699615 kappa 0.0009215412 6
+A r0.2_1 old specialist, no training: sigma 0.12852312624454498 trans 0.0011462988331913948 kappa 0.00092727295 6
+A r0.2_0 old specialist, no training: sigma 0.12501466274261475 trans 0.00116990867536515 kappa 0.0009081834 6
+A r0_0 old specialist, no training: sigma 0.035842522978782654 trans 0.0011670547537505627 kappa 0.0009208368 6
+B r0_0 old specialist, no training: sigma 0.04154213145375252 trans 0.0011587163899093866 kappa 0.000953456 6
+B r0.2_0 old specialist, no training: sigma 0.12358631193637848 trans 0.0011425507254898548 kappa 0.0009581583 6
+B r0.8_0 old specialist, no training: sigma 0.38270556926727295 trans 0.001191976829431951 kappa 0.000967159 6
+B r0.2_1 old specialist, no training: sigma 0.1162753775715828 trans 0.001143064466305077 kappa 0.00092493015 6
+C r0.2_0 old specialist, no training: sigma 0.11584966629743576 trans 0.0011080971453338861 kappa 0.0010013976 6
+C r0_0 old specialist, no training: sigma 0.03399735689163208 trans 0.0011220937594771385 kappa 0.0009835239 6
+C r0.8_0 old specialist, no training: sigma 0.3643660247325897 trans 0.0011324197985231876 kappa 0.0010094746 6
+C r0.2_1 old specialist, no training: sigma 0.12598635256290436 trans 0.0011119319824501872 kappa 0.0010088107 6
+D r0_0 old specialist, no training: sigma 0.035103317350149155 trans 0.0011027101427316666 kappa 0.001100551 6
+D r0.2_0 old specialist, no training: sigma 0.11021988838911057 trans 0.001089534955099225 kappa 0.0011313559 6
+D r0.2_1 old specialist, no training: sigma 0.11736804246902466 trans 0.0010986485285684466 kappa 0.0010774833 6
+D r0.8_0 old specialist, no training: sigma 0.31163689494132996 trans 0.0010799404699355364 kappa 0.0011441613 6
+sampled 2179s
+
+### B_base_0 (2664s)
+params 20545  start sigma 0.5287
+   1   10.1s sigma 0.3931 batchL 0.571815->0.290885 damp 1.3e-03
+   2   19.4s sigma 0.2623 batchL 0.290885->0.112850 damp 4.4e-04
+   5   49.9s sigma 0.1547 batchL 0.048602->0.037937 damp 6.6e-05
+  10  112.5s sigma 0.0697 batchL 0.008810->0.007037 damp 1.7e-05
+  20  244.7s sigma 0.0322 batchL 0.000819->0.000735 damp 4.8e-06
+  30  377.7s sigma 0.0272 batchL 0.000372->0.000341 damp 1.3e-06
+final 456.8321259021759 0.02565361186861992
+
+### A_base_0 (2665s)
+params 20545  start sigma 0.5112
+   1   10.5s sigma 0.3903 batchL 0.524677->0.270546 damp 1.3e-03
+   2   20.2s sigma 0.2593 batchL 0.270546->0.104901 damp 4.4e-04
+   5   51.7s sigma 0.1387 batchL 0.078454->0.030103 damp 6.6e-05
+  10  110.3s sigma 0.0602 batchL 0.005531->0.004618 damp 1.7e-05
+  20  229.5s sigma 0.0315 batchL 0.000792->0.000711 damp 4.8e-06
+  30  347.0s sigma 0.0255 batchL 0.000311->0.000293 damp 1.3e-06
+final 456.2149074077606 0.023350004106760025
+
+### A_r0.2_0_village_0 (2944s)
+params 20545  start sigma 0.1266
+   1   12.1s sigma 0.0372 batchL 0.028758->0.002332 damp 3.3e-04
+   2   24.4s sigma 0.0286 batchL 0.002332->0.001152 damp 1.1e-04
+   5   57.7s sigma 0.0228 batchL 0.000656->0.000521 damp 4.1e-06
+  10  118.5s sigma 0.0209 batchL 0.000273->0.000249 damp 1.1e-06
+  20  237.3s sigma 0.0204 batchL 0.000176->0.000173 damp 1.2e-06
+final 249.36031126976013 0.020373189821839333
+
+### B_r0.2_0_village_0 (2946s)
+params 20545  start sigma 0.1214
+   1   13.1s sigma 0.0357 batchL 0.025968->0.002201 damp 3.3e-04
+   2   26.4s sigma 0.0285 batchL 0.002201->0.001160 damp 1.1e-04
+   5   63.0s sigma 0.0234 batchL 0.000676->0.000548 damp 4.1e-06
+  10  129.1s sigma 0.0216 batchL 0.000329->0.000288 damp 1.1e-06
+final 249.25166273117065 0.020694399252533913
+
+### A_r0.2_0_scratch_0 (3462s)
+params 20545  start sigma 0.5130
+   1   13.2s sigma 0.3944 batchL 0.504907->0.272950 damp 1.3e-03
+   2   25.4s sigma 0.2794 batchL 0.272950->0.119707 damp 4.4e-04
+   5   59.9s sigma 0.1557 batchL 0.072750->0.039279 damp 6.6e-05
+  10  117.2s sigma 0.0715 batchL 0.008585->0.007238 damp 4.3e-06
+  20  235.5s sigma 0.0282 batchL 0.000595->0.000563 damp 1.2e-06
+  30  357.6s sigma 0.0240 batchL 0.000289->0.000273 damp 1.3e-06
+  40  477.6s sigma 0.0223 batchL 0.000190->0.000186 damp 1.5e-06
+final 488.3116240501404 0.02217170037329197
+
+### B_r0.2_0_scratch_0 (3466s)
+params 20545  start sigma 0.5012
+   1   13.0s sigma 0.4755 batchL 0.503793->0.407494 damp 3.3e-04
+   2   26.1s sigma 0.3378 batchL 0.407494->0.187794 damp 1.1e-04
+   5   64.2s sigma 0.1743 batchL 0.126320->0.053791 damp 1.6e-05
+  10  130.2s sigma 0.0532 batchL 0.006687->0.003477 damp 4.3e-06
+  20  263.2s sigma 0.0273 batchL 0.000491->0.000422 damp 1.2e-06
+  30  397.3s sigma 0.0245 batchL 0.000257->0.000249 damp 1.3e-06
+final 490.030695438385 0.023370709270238876
+
+### A_r0.2_1_village_0 (3741s)
+params 20545  start sigma 0.1249
+   1   12.0s sigma 0.0366 batchL 0.027115->0.002190 damp 3.3e-04
+   2   24.3s sigma 0.0286 batchL 0.002190->0.001108 damp 1.1e-04
+   5   57.5s sigma 0.0232 batchL 0.000632->0.000506 damp 4.1e-06
+  10  117.9s sigma 0.0209 batchL 0.000266->0.000246 damp 1.1e-06
+  20  239.2s sigma 0.0203 batchL 0.000179->0.000175 damp 1.2e-06
+final 251.4679090976715 0.020298311486840248
+
+### B_r0.2_1_village_0 (3745s)
+params 20545  start sigma 0.1116
+   1   13.1s sigma 0.0362 batchL 0.023641->0.002173 damp 3.3e-04
+   2   26.3s sigma 0.0288 batchL 0.002173->0.001139 damp 1.1e-04
+   5   63.1s sigma 0.0232 batchL 0.000659->0.000527 damp 4.1e-06
+  10  128.9s sigma 0.0216 batchL 0.000309->0.000274 damp 1.1e-06
+final 248.31512236595154 0.020989907905459404
+
+### A_r0.2_1_scratch_0 (4255s)
+params 20545  start sigma 0.5098
+   1   12.4s sigma 0.3884 batchL 0.540258->0.270784 damp 1.3e-03
+   2   24.6s sigma 0.2500 batchL 0.270784->0.099258 damp 4.4e-04
+   5   59.5s sigma 0.1446 batchL 0.037130->0.033171 damp 6.6e-05
+  10  117.1s sigma 0.0553 batchL 0.005435->0.004011 damp 1.7e-05
+  20  235.8s sigma 0.0292 batchL 0.000664->0.000601 damp 4.8e-06
+  30  355.7s sigma 0.0238 batchL 0.000278->0.000263 damp 1.3e-06
+  40  474.9s sigma 0.0221 batchL 0.000182->0.000179 damp 1.5e-06
+final 486.5258717536926 0.022002631798386574
+
+### B_r0.2_1_scratch_0 (4265s)
+params 20545  start sigma 0.5137
+   1   13.1s sigma 0.5135 batchL 0.543805->0.518267 damp 3.3e-04
+   2   26.0s sigma 0.3123 batchL 0.518266->0.166587 damp 1.1e-04
+   5   63.9s sigma 0.1560 batchL 0.093304->0.039054 damp 1.6e-05
+  10  129.8s sigma 0.0518 batchL 0.006455->0.003428 damp 4.3e-06
+  20  262.3s sigma 0.0275 batchL 0.000517->0.000491 damp 1.2e-06
+  30  396.4s sigma 0.0237 batchL 0.000252->0.000244 damp 1.3e-06
+final 489.60941648483276 0.02256140112876892
+
+### A_r0.8_0_village_0 (4532s)
+params 20545  start sigma 0.4096
+   1   12.0s sigma 0.1528 batchL 0.324759->0.043686 damp 3.3e-04
+   2   24.1s sigma 0.0814 batchL 0.043686->0.010296 damp 1.1e-04
+   5   57.6s sigma 0.0429 batchL 0.003354->0.002358 damp 4.1e-06
+  10  116.4s sigma 0.0285 batchL 0.000692->0.000689 damp 1.1e-06
+  20  236.8s sigma 0.0231 batchL 0.000276->0.000261 damp 1.2e-06
+final 249.44760656356812 0.022958723828196526
+
+### B_r0.8_0_village_0 (4543s)
+params 20545  start sigma 0.3974
+   1   13.0s sigma 0.1556 batchL 0.313728->0.046036 damp 3.3e-04
+   2   25.8s sigma 0.0814 batchL 0.046036->0.010124 damp 1.1e-04
+   5   62.7s sigma 0.0480 batchL 0.003673->0.003319 damp 4.1e-06
+  10  129.9s sigma 0.0268 batchL 0.000550->0.000509 damp 4.3e-06
+final 248.2857804298401 0.022545356303453445
+
+### A_r0.8_0_scratch_0 (5049s)
+params 20545  start sigma 0.4722
+   1   11.0s sigma 0.4513 batchL 0.422052->0.421006 damp 3.3e-04
+   2   23.3s sigma 0.3330 batchL 0.421006->0.204125 damp 1.1e-04
+   5   58.7s sigma 0.1901 batchL 0.123929->0.060394 damp 1.6e-05
+  10  115.8s sigma 0.0794 batchL 0.011048->0.009469 damp 1.1e-06
+  20  236.9s sigma 0.0262 batchL 0.000442->0.000391 damp 1.2e-06
+  30  356.9s sigma 0.0236 batchL 0.000233->0.000228 damp 1.3e-06
+  40  477.8s sigma 0.0225 batchL 0.000180->0.000178 damp 1.5e-06
+final 489.76999855041504 0.022450368851423264
+
+### B_r0.8_0_scratch_0 (5062s)
+params 20545  start sigma 0.4284
+   1   13.0s sigma 0.3631 batchL 0.382647->0.232777 damp 3.3e-04
+   2   25.8s sigma 0.3281 batchL 0.232777->0.178452 damp 1.1e-04
+   5   63.8s sigma 0.1598 batchL 0.095012->0.040592 damp 1.6e-05
+  10  129.7s sigma 0.0439 batchL 0.006333->0.002268 damp 4.3e-06
+  20  262.2s sigma 0.0256 batchL 0.000415->0.000363 damp 1.2e-06
+  30  395.6s sigma 0.0222 batchL 0.000209->0.000204 damp 3.3e-07
+final 490.0651316642761 0.021331319585442543
+
+### A_base_1 (5529s)
+params 20545  start sigma 0.5126
+   1   11.0s sigma 0.4656 batchL 0.529918->0.400963 damp 3.3e-04
+   2   23.2s sigma 0.3187 batchL 0.400963->0.172127 damp 1.1e-04
+   5   57.5s sigma 0.1635 batchL 0.096508->0.042084 damp 1.6e-05
+  10  117.3s sigma 0.0492 batchL 0.003213->0.002776 damp 4.3e-06
+  20  235.4s sigma 0.0286 batchL 0.000567->0.000467 damp 1.2e-06
+  30  355.6s sigma 0.0248 batchL 0.000247->0.000240 damp 3.3e-07
+final 451.766560792923 0.023497924208641052
+
+### B_base_1 (5555s)
+params 20545  start sigma 0.5294
+   1   13.0s sigma 0.4355 batchL 0.575786->0.362322 damp 3.3e-04
+   2   26.0s sigma 0.3282 batchL 0.362322->0.185223 damp 1.1e-04
+   5   64.1s sigma 0.1586 batchL 0.083552->0.038937 damp 1.6e-05
+  10  130.0s sigma 0.0502 batchL 0.003246->0.002961 damp 4.3e-06
+  20  262.3s sigma 0.0291 batchL 0.000567->0.000472 damp 1.2e-06
+  30  396.1s sigma 0.0258 batchL 0.000273->0.000265 damp 1.3e-06
+final 463.2337567806244 0.025117071345448494
+
+### A_r0.2_0_village_1 (5807s)
+params 20545  start sigma 0.1261
+   1   11.9s sigma 0.0377 batchL 0.029024->0.002422 damp 3.3e-04
+   2   24.1s sigma 0.0287 batchL 0.002422->0.001199 damp 1.1e-04
+   5   57.9s sigma 0.0232 batchL 0.000680->0.000549 damp 4.1e-06
+  10  117.7s sigma 0.0209 batchL 0.000288->0.000264 damp 1.1e-06
+  20  239.2s sigma 0.0206 batchL 0.000191->0.000187 damp 1.2e-06
+final 251.47286653518677 0.020578254014253616
+
+### B_r0.2_0_village_1 (5832s)
+params 20545  start sigma 0.1214
+   1   12.7s sigma 0.0371 batchL 0.026099->0.002295 damp 3.3e-04
+   2   25.5s sigma 0.0282 batchL 0.002295->0.001170 damp 1.1e-04
+   5   62.7s sigma 0.0229 batchL 0.000678->0.000552 damp 4.1e-06
+  10  128.6s sigma 0.0208 batchL 0.000348->0.000296 damp 1.1e-06
+final 248.97199773788452 0.019817611202597618
+
+### A_r0.2_0_scratch_1 (6322s)
+params 20545  start sigma 0.5146
+   1   11.2s sigma 0.4693 batchL 0.509458->0.430875 damp 3.3e-04
+   2   23.3s sigma 0.3831 batchL 0.430875->0.260755 damp 1.1e-04
+   5   58.4s sigma 0.1699 batchL 0.058924->0.047022 damp 1.6e-05
+  10  117.9s sigma 0.0473 batchL 0.003672->0.002675 damp 1.7e-05
+  20  235.6s sigma 0.0306 batchL 0.000688->0.000666 damp 1.2e-06
+  30  355.5s sigma 0.0251 batchL 0.000310->0.000295 damp 1.3e-06
+  40  476.3s sigma 0.0228 batchL 0.000198->0.000195 damp 1.5e-06
+final 487.75725388526917 0.02261231653392315
+
+### B_r0.2_0_scratch_1 (6352s)
+params 20545  start sigma 0.5025
+   1   12.9s sigma 0.4851 batchL 0.509323->0.506101 damp 3.3e-04
+   2   25.8s sigma 0.3243 batchL 0.506101->0.190013 damp 1.1e-04
+   5   64.3s sigma 0.1377 batchL 0.085887->0.030143 damp 1.6e-05
+  10  130.2s sigma 0.0454 batchL 0.002689->0.002594 damp 4.3e-06
+  20  263.4s sigma 0.0264 batchL 0.000544->0.000449 damp 1.2e-06
+  30  396.5s sigma 0.0230 batchL 0.000240->0.000240 damp 3.3e-07
+final 490.78975796699524 0.021692177280783653
+
+### A_r0.2_1_village_1 (6597s)
+params 20545  start sigma 0.1246
+   1   11.9s sigma 0.0378 batchL 0.027333->0.002275 damp 3.3e-04
+   2   24.0s sigma 0.0293 batchL 0.002275->0.001140 damp 1.1e-04
+   5   58.3s sigma 0.0238 batchL 0.000656->0.000528 damp 4.1e-06
+  10  116.3s sigma 0.0214 batchL 0.000285->0.000263 damp 1.1e-06
+  20  237.1s sigma 0.0207 batchL 0.000186->0.000183 damp 1.2e-06
+final 249.06144762039185 0.020685138180851936
+
+### B_r0.2_1_village_1 (6628s)
+params 20545  start sigma 0.1120
+   1   12.8s sigma 0.0360 batchL 0.023706->0.002159 damp 3.3e-04
+   2   25.5s sigma 0.0283 batchL 0.002159->0.001116 damp 1.1e-04
+   5   62.8s sigma 0.0232 batchL 0.000658->0.000533 damp 4.1e-06
+  10  128.5s sigma 0.0213 batchL 0.000294->0.000269 damp 1.1e-06
+final 248.84016966819763 0.020587993785738945
+
+### A_r0.2_1_scratch_1 (7114s)
+params 20545  start sigma 0.5116
+   1   11.9s sigma 0.4406 batchL 0.545982->0.373405 damp 3.3e-04
+   2   24.2s sigma 0.3171 batchL 0.373405->0.173107 damp 1.1e-04
+   5   60.5s sigma 0.1136 batchL 0.039140->0.020497 damp 6.6e-05
+  10  120.1s sigma 0.0474 batchL 0.004567->0.002802 damp 1.7e-05
+  20  239.2s sigma 0.0300 batchL 0.000677->0.000626 damp 4.8e-06
+  30  357.7s sigma 0.0246 batchL 0.000278->0.000265 damp 1.3e-06
+  40  479.1s sigma 0.0228 batchL 0.000183->0.000181 damp 1.5e-06
+final 490.1819837093353 0.022704577073454857
+
+### B_r0.2_1_scratch_1 (7147s)
+params 20545  start sigma 0.5148
+   1   12.8s sigma 0.4524 batchL 0.547953->0.479889 damp 3.3e-04
+   2   25.6s sigma 0.3162 batchL 0.479889->0.171136 damp 1.1e-04
+   5   64.0s sigma 0.1560 batchL 0.110246->0.036966 damp 1.6e-05
+  10  131.2s sigma 0.0441 batchL 0.002784->0.002205 damp 1.7e-05
+  20  262.8s sigma 0.0286 batchL 0.000597->0.000582 damp 1.2e-06
+  30  397.3s sigma 0.0243 batchL 0.000295->0.000281 damp 1.3e-06
+final 490.528338432312 0.022579777985811234
+
+### A_r0.8_0_village_1 (7390s)
+params 20545  start sigma 0.4102
+   1   11.9s sigma 0.1607 batchL 0.328390->0.045450 damp 3.3e-04
+   2   23.8s sigma 0.0867 batchL 0.045450->0.011757 damp 1.1e-04
+   5   58.0s sigma 0.0467 batchL 0.003583->0.002922 damp 4.1e-06
+  10  118.8s sigma 0.0278 batchL 0.000652->0.000598 damp 4.3e-06
+  20  236.9s sigma 0.0235 batchL 0.000281->0.000268 damp 1.2e-06
+final 249.72646760940552 0.0233777929097414
+
+### B_r0.8_0_village_1 (7424s)
+params 20545  start sigma 0.3992
+   1   12.8s sigma 0.1592 batchL 0.315294->0.047455 damp 3.3e-04
+   2   25.6s sigma 0.0852 batchL 0.047455->0.010944 damp 1.1e-04
+   5   63.0s sigma 0.0461 batchL 0.003671->0.002874 damp 4.1e-06
+  10  128.9s sigma 0.0266 batchL 0.000574->0.000538 damp 1.1e-06
+final 249.16590189933777 0.02252507396042347
+
+### A_r0.8_0_scratch_1 (7905s)
+params 20545  start sigma 0.4735
+   1   11.7s sigma 0.3995 batchL 0.425120->0.305823 damp 3.3e-04
+   2   23.6s sigma 0.3212 batchL 0.305823->0.187035 damp 1.1e-04
+   5   58.9s sigma 0.1741 batchL 0.141655->0.050121 damp 1.6e-05
+  10  117.8s sigma 0.0440 batchL 0.003234->0.002305 damp 1.7e-05
+  20  235.6s sigma 0.0271 batchL 0.000536->0.000506 damp 1.2e-06
+  30  356.6s sigma 0.0237 batchL 0.000260->0.000258 damp 3.3e-07
+  40  478.6s sigma 0.0223 batchL 0.000177->0.000175 damp 1.5e-06
+final 489.66630506515503 0.022158034145832062
+
+### B_r0.8_0_scratch_1 (7943s)
+params 20545  start sigma 0.4305
+   1   12.8s sigma 0.3695 batchL 0.390406->0.240443 damp 3.3e-04
+   2   25.6s sigma 0.2856 batchL 0.240443->0.137582 damp 1.1e-04
+   5   65.3s sigma 0.1422 batchL 0.036875->0.032427 damp 6.6e-05
+  10  131.1s sigma 0.0529 batchL 0.006699->0.003647 damp 1.7e-05
+  20  263.8s sigma 0.0288 batchL 0.000655->0.000613 damp 4.8e-06
+  30  397.0s sigma 0.0239 batchL 0.000302->0.000288 damp 1.3e-06
+final 490.75264382362366 0.021824989467859268
+
+### C_base_0 (8388s)
+params 20545  start sigma 0.5064
+   1   12.4s sigma 0.3740 batchL 0.487646->0.240033 damp 1.3e-03
+   2   24.4s sigma 0.3440 batchL 0.240033->0.203032 damp 4.4e-04
+   5   59.4s sigma 0.1509 batchL 0.090418->0.035281 damp 6.6e-05
+  10  119.2s sigma 0.0582 batchL 0.005254->0.004489 damp 1.7e-05
+  20  239.2s sigma 0.0305 batchL 0.000759->0.000687 damp 4.8e-06
+  30  359.8s sigma 0.0243 batchL 0.000313->0.000292 damp 1.3e-06
+final 456.48194575309753 0.022535841912031174
+
+### D_base_0 (8421s)
+params 20545  start sigma 0.4995
+   1   12.8s sigma 0.3667 batchL 0.495752->0.223826 damp 3.3e-04
+   2   25.7s sigma 0.2812 batchL 0.223825->0.124499 damp 1.1e-04
+   5   65.3s sigma 0.1238 batchL 0.040579->0.024821 damp 6.6e-05
+  10  131.0s sigma 0.0546 batchL 0.005358->0.003562 damp 1.7e-05
+  20  262.2s sigma 0.0310 batchL 0.000682->0.000666 damp 1.2e-06
+  30  396.7s sigma 0.0268 batchL 0.000310->0.000299 damp 1.3e-06
+final 450.3868405818939 0.026339324191212654
+
+### C_r0.2_0_village_0 (8663s)
+params 20545  start sigma 0.1132
+   1   10.9s sigma 0.0332 batchL 0.021143->0.001750 damp 3.3e-04
+   2   23.0s sigma 0.0259 batchL 0.001750->0.000951 damp 1.1e-04
+   5   56.7s sigma 0.0220 batchL 0.000578->0.000473 damp 4.1e-06
+  10  115.0s sigma 0.0207 batchL 0.000296->0.000261 damp 1.1e-06
+  20  237.1s sigma 0.0203 batchL 0.000192->0.000187 damp 1.2e-06
+final 249.03985619544983 0.020271893590688705
+
+### D_r0.2_0_village_0 (8698s)
+params 20545  start sigma 0.1073
+   1   12.7s sigma 0.0343 batchL 0.019788->0.001851 damp 3.3e-04
+   2   25.6s sigma 0.0285 batchL 0.001851->0.001081 damp 1.1e-04
+   5   63.1s sigma 0.0246 batchL 0.000685->0.000570 damp 4.1e-06
+  10  128.7s sigma 0.0237 batchL 0.000336->0.000304 damp 1.1e-06
+final 248.70832514762878 0.023445336148142815
+
+### C_r0.2_0_scratch_0 (9177s)
+params 20545  start sigma 0.5350
+   1   10.9s sigma 0.4542 batchL 0.528876->0.379294 damp 3.3e-04
+   2   22.9s sigma 0.3562 batchL 0.379294->0.221297 damp 1.1e-04
+   5   57.8s sigma 0.1633 batchL 0.074906->0.041019 damp 1.6e-05
+  10  116.9s sigma 0.0442 batchL 0.006443->0.002270 damp 4.3e-06
+  20  234.7s sigma 0.0255 batchL 0.000379->0.000346 damp 1.2e-06
+  30  357.3s sigma 0.0226 batchL 0.000201->0.000197 damp 1.3e-06
+  40  477.7s sigma 0.0218 batchL 0.000161->0.000159 damp 1.5e-06
+final 488.48510813713074 0.021776467561721802
+
+### D_r0.2_0_scratch_0 (9216s)
+params 20545  start sigma 0.4534
+   1   12.8s sigma 0.3607 batchL 0.460322->0.235904 damp 3.3e-04
+   2   25.7s sigma 0.3112 batchL 0.235904->0.155476 damp 1.1e-04
+   5   65.3s sigma 0.1165 batchL 0.048624->0.022015 damp 6.6e-05
+  10  131.1s sigma 0.0511 batchL 0.004696->0.003163 damp 1.7e-05
+  20  262.9s sigma 0.0305 batchL 0.000666->0.000658 damp 1.2e-06
+  30  396.2s sigma 0.0258 batchL 0.000297->0.000291 damp 3.3e-07
+final 490.44325137138367 0.024684982374310493
+
+### C_r0.2_1_village_0 (9450s)
+params 20545  start sigma 0.1257
+   1   10.9s sigma 0.0347 batchL 0.028344->0.001967 damp 3.3e-04
+   2   22.9s sigma 0.0262 batchL 0.001967->0.000934 damp 1.1e-04
+   5   56.9s sigma 0.0217 batchL 0.000557->0.000460 damp 4.1e-06
+  10  115.6s sigma 0.0202 batchL 0.000283->0.000253 damp 1.1e-06
+  20  234.5s sigma 0.0194 batchL 0.000184->0.000179 damp 1.2e-06
+final 247.2218406200409 0.019334344193339348
+
+### D_r0.2_1_village_0 (9493s)
+params 20545  start sigma 0.1149
+   1   12.8s sigma 0.0346 batchL 0.022804->0.001831 damp 3.3e-04
+   2   25.9s sigma 0.0279 batchL 0.001831->0.001057 damp 1.1e-04
+   5   63.2s sigma 0.0238 batchL 0.000660->0.000548 damp 4.1e-06
+  10  128.9s sigma 0.0228 batchL 0.000312->0.000290 damp 1.1e-06
+final 249.22022199630737 0.02221933752298355
+
+### C_r0.2_1_scratch_0 (9962s)
+params 20545  start sigma 0.4775
+   1   12.4s sigma 0.3601 batchL 0.406770->0.208927 damp 1.3e-03
+   2   24.4s sigma 0.2880 batchL 0.208927->0.129775 damp 4.4e-04
+   5   59.2s sigma 0.1611 batchL 0.053819->0.040590 damp 6.6e-05
+  10  115.9s sigma 0.0620 batchL 0.005461->0.005166 damp 4.3e-06
+  20  234.6s sigma 0.0272 batchL 0.000557->0.000536 damp 1.2e-06
+  30  354.4s sigma 0.0225 batchL 0.000253->0.000241 damp 1.3e-06
+  40  474.7s sigma 0.0211 batchL 0.000180->0.000177 damp 1.5e-06
+final 486.5895698070526 0.021100157871842384
+
+### D_r0.2_1_scratch_0 (10012s)
+params 20545  start sigma 0.5045
+   1   12.7s sigma 0.4443 batchL 0.528587->0.354173 damp 3.3e-04
+   2   25.7s sigma 0.2778 batchL 0.354173->0.140632 damp 1.1e-04
+   5   65.5s sigma 0.1089 batchL 0.044353->0.018312 damp 6.6e-05
+  10  131.3s sigma 0.0461 batchL 0.003829->0.002666 damp 1.7e-05
+  20  262.7s sigma 0.0293 batchL 0.000647->0.000622 damp 1.2e-06
+  30  397.0s sigma 0.0248 batchL 0.000279->0.000267 damp 1.3e-06
+final 490.52334213256836 0.023350657895207405
+
+### C_r0.8_0_village_0 (10235s)
+params 20545  start sigma 0.3729
+   1   10.9s sigma 0.1478 batchL 0.258398->0.036186 damp 3.3e-04
+   2   23.1s sigma 0.0735 batchL 0.036186->0.008336 damp 1.1e-04
+   5   56.0s sigma 0.0446 batchL 0.002693->0.002492 damp 4.1e-06
+  10  116.6s sigma 0.0278 batchL 0.000652->0.000587 damp 4.3e-06
+  20  234.2s sigma 0.0233 batchL 0.000299->0.000285 damp 1.2e-06
+final 246.30905866622925 0.02308681607246399
+
+### D_r0.8_0_village_0 (10289s)
+params 20545  start sigma 0.3250
+   1   12.8s sigma 0.1264 batchL 0.227031->0.031023 damp 3.3e-04
+   2   25.9s sigma 0.0702 batchL 0.031023->0.007590 damp 1.1e-04
+   5   63.2s sigma 0.0407 batchL 0.002597->0.001918 damp 4.1e-06
+  10  128.9s sigma 0.0284 batchL 0.000605->0.000580 damp 1.1e-06
+final 249.34740447998047 0.02444358542561531
+
+### C_r0.8_0_scratch_0 (10750s)
+params 20545  start sigma 0.5502
+   1   10.9s sigma 0.4288 batchL 0.595514->0.317074 damp 3.3e-04
+   2   23.0s sigma 0.2884 batchL 0.317073->0.142052 damp 1.1e-04
+   5   59.8s sigma 0.1267 batchL 0.043605->0.024674 damp 6.6e-05
+  10  117.6s sigma 0.0500 batchL 0.004298->0.002953 damp 1.7e-05
+  20  237.8s sigma 0.0300 batchL 0.000653->0.000613 damp 4.8e-06
+  30  359.1s sigma 0.0250 batchL 0.000294->0.000281 damp 1.3e-06
+  40  477.9s sigma 0.0231 batchL 0.000191->0.000187 damp 3.7e-07
+final 489.603280544281 0.022942252457141876
+
+### D_r0.8_0_scratch_0 (10807s)
+params 20545  start sigma 0.4348
+   1   12.7s sigma 0.4115 batchL 0.376783->0.327955 damp 3.3e-04
+   2   25.9s sigma 0.3261 batchL 0.327955->0.192920 damp 1.1e-04
+   5   64.4s sigma 0.1687 batchL 0.106741->0.047776 damp 1.6e-05
+  10  130.2s sigma 0.0462 batchL 0.005572->0.002503 damp 4.3e-06
+  20  262.7s sigma 0.0282 batchL 0.000538->0.000476 damp 1.2e-06
+  30  396.1s sigma 0.0251 batchL 0.000255->0.000255 damp 3.3e-07
+final 490.6667470932007 0.024442726746201515
+
+### C_base_1 (11229s)
+params 20545  start sigma 0.5090
+   1   11.0s sigma 0.4113 batchL 0.492560->0.311632 damp 3.3e-04
+   2   23.0s sigma 0.3380 batchL 0.311632->0.192872 damp 1.1e-04
+   5   58.1s sigma 0.1509 batchL 0.081635->0.037537 damp 1.6e-05
+  10  119.1s sigma 0.0519 batchL 0.004510->0.003308 damp 1.7e-05
+  20  236.5s sigma 0.0282 batchL 0.000583->0.000478 damp 1.2e-06
+  30  355.1s sigma 0.0244 batchL 0.000272->0.000270 damp 3.3e-07
+final 452.10704231262207 0.02249891310930252
+
+### D_base_1 (11286s)
+params 20545  start sigma 0.4990
+   1   14.1s sigma 0.4393 batchL 0.494637->0.338942 damp 1.3e-03
+   2   27.3s sigma 0.3042 batchL 0.338942->0.147452 damp 4.4e-04
+   5   65.6s sigma 0.1402 batchL 0.070238->0.031989 damp 6.6e-05
+  10  131.4s sigma 0.0572 batchL 0.005404->0.004375 damp 1.7e-05
+  20  264.2s sigma 0.0321 batchL 0.000853->0.000774 damp 4.8e-06
+  30  397.8s sigma 0.0261 batchL 0.000340->0.000321 damp 1.3e-06
+final 451.3764588832855 0.025286151096224785
+
+### C_r0.2_0_village_1 (11503s)
+params 20545  start sigma 0.1130
+   1   10.9s sigma 0.0325 batchL 0.021270->0.001785 damp 3.3e-04
+   2   22.7s sigma 0.0259 batchL 0.001785->0.000997 damp 1.1e-04
+   5   57.1s sigma 0.0216 batchL 0.000598->0.000486 damp 4.1e-06
+  10  117.2s sigma 0.0204 batchL 0.000274->0.000256 damp 1.1e-06
+  20  237.1s sigma 0.0198 batchL 0.000181->0.000180 damp 1.2e-06
+final 248.2027382850647 0.019773418083786964
+
+### D_r0.2_0_village_1 (11563s)
+params 20545  start sigma 0.1074
+   1   12.9s sigma 0.0345 batchL 0.019796->0.001783 damp 3.3e-04
+   2   26.0s sigma 0.0282 batchL 0.001783->0.001035 damp 1.1e-04
+   5   63.2s sigma 0.0241 batchL 0.000654->0.000543 damp 4.1e-06
+  10  129.1s sigma 0.0230 batchL 0.000350->0.000309 damp 1.1e-06
+final 249.33223176002502 0.022464321926236153
+
+### C_r0.2_0_scratch_1 (12015s)
+params 20545  start sigma 0.5378
+   1   10.9s sigma 0.4771 batchL 0.535141->0.397462 damp 3.3e-04
+   2   23.1s sigma 0.3876 batchL 0.397462->0.285563 damp 1.1e-04
+   5   56.8s sigma 0.2486 batchL 0.114228->0.106403 damp 4.1e-06
+  10  115.2s sigma 0.0440 batchL 0.004701->0.002209 damp 4.3e-06
+  20  234.4s sigma 0.0276 batchL 0.000546->0.000457 damp 1.2e-06
+  30  353.2s sigma 0.0243 batchL 0.000260->0.000259 damp 3.3e-07
+  40  473.6s sigma 0.0223 batchL 0.000178->0.000174 damp 3.7e-07
+final 486.39474868774414 0.022219976410269737
+
+### D_r0.2_0_scratch_1 (12081s)
+params 20545  start sigma 0.4529
+   1   12.9s sigma 0.4443 batchL 0.460097->0.427644 damp 3.3e-04
+   2   25.9s sigma 0.3212 batchL 0.427644->0.183392 damp 1.1e-04
+   5   63.0s sigma 0.2328 batchL 0.104749->0.091446 damp 4.1e-06
+  10  130.1s sigma 0.0429 batchL 0.003940->0.001937 damp 4.3e-06
+  20  262.9s sigma 0.0279 batchL 0.000478->0.000414 damp 1.2e-06
+  30  395.9s sigma 0.0256 batchL 0.000265->0.000242 damp 3.3e-07
+final 490.3101212978363 0.024973683059215546
+
+### C_r0.2_1_village_1 (12288s)
+params 20545  start sigma 0.1259
+   1   11.0s sigma 0.0360 batchL 0.028267->0.001988 damp 3.3e-04
+   2   23.2s sigma 0.0270 batchL 0.001988->0.000968 damp 1.1e-04
+   5   57.2s sigma 0.0218 batchL 0.000571->0.000463 damp 4.1e-06
+  10  115.5s sigma 0.0199 batchL 0.000242->0.000230 damp 1.1e-06
+  20  236.6s sigma 0.0195 batchL 0.000162->0.000160 damp 1.2e-06
+final 247.8144030570984 0.01940465159714222
+
+### D_r0.2_1_village_1 (12357s)
+params 20545  start sigma 0.1144
+   1   12.9s sigma 0.0333 batchL 0.022769->0.001756 damp 3.3e-04
+   2   25.8s sigma 0.0270 batchL 0.001756->0.001000 damp 1.1e-04
+   5   62.9s sigma 0.0234 batchL 0.000627->0.000521 damp 4.1e-06
+  10  128.7s sigma 0.0222 batchL 0.000303->0.000281 damp 1.1e-06
+final 248.6226396560669 0.021304603666067123
+
+### C_r0.2_1_scratch_1 (12803s)
+params 20545  start sigma 0.4805
+   1   11.3s sigma 0.4445 batchL 0.411544->0.336323 damp 3.3e-04
+   2   23.4s sigma 0.2999 batchL 0.336323->0.149156 damp 1.1e-04
+   5   59.6s sigma 0.1081 batchL 0.037561->0.016977 damp 6.6e-05
+  10  117.2s sigma 0.0514 batchL 0.003878->0.003446 damp 4.3e-06
+  20  239.0s sigma 0.0284 batchL 0.000560->0.000530 damp 4.8e-06
+  30  357.9s sigma 0.0237 batchL 0.000268->0.000257 damp 1.3e-06
+  40  476.4s sigma 0.0222 batchL 0.000179->0.000175 damp 3.7e-07
+final 488.7065818309784 0.02202889882028103
+
+### D_r0.2_1_scratch_1 (12874s)
+params 20545  start sigma 0.5042
+   1   14.2s sigma 0.4512 batchL 0.529080->0.376016 damp 1.3e-03
+   2   27.1s sigma 0.3275 batchL 0.376016->0.177517 damp 4.4e-04
+   5   65.4s sigma 0.1592 batchL 0.084901->0.041180 damp 6.6e-05
+  10  131.2s sigma 0.0510 batchL 0.006995->0.003472 damp 1.7e-05
+  20  263.5s sigma 0.0301 batchL 0.000764->0.000691 damp 4.8e-06
+  30  396.2s sigma 0.0244 batchL 0.000302->0.000285 damp 1.3e-06
+final 489.2995853424072 0.02305721677839756
+
+### C_r0.8_0_village_1 (13070s)
+params 20545  start sigma 0.3736
+   1   11.4s sigma 0.1524 batchL 0.260350->0.039052 damp 3.3e-04
+   2   23.5s sigma 0.0800 batchL 0.039052->0.009263 damp 1.1e-04
+   5   57.1s sigma 0.0442 batchL 0.003054->0.002310 damp 4.1e-06
+  10  118.2s sigma 0.0280 batchL 0.000635->0.000592 damp 1.1e-06
+  20  240.7s sigma 0.0230 batchL 0.000254->0.000245 damp 1.2e-06
+final 240.72603678703308 0.022972209379076958
+
+### D_r0.8_0_village_1 (13151s)
+params 20545  start sigma 0.3247
+   1   12.9s sigma 0.1257 batchL 0.227711->0.029612 damp 3.3e-04
+   2   26.0s sigma 0.0705 batchL 0.029612->0.007447 damp 1.1e-04
+   5   63.0s sigma 0.0423 batchL 0.002789->0.002112 damp 4.1e-06
+  10  128.9s sigma 0.0278 batchL 0.000550->0.000516 damp 1.1e-06
+final 249.0893805027008 0.024134553968906403
+
+### C_r0.8_0_scratch_1 (13584s)
+params 20545  start sigma 0.5533
+   1   12.7s sigma 0.5441 batchL 0.604674->0.585282 damp 1.3e-03
+   2   24.7s sigma 0.3719 batchL 0.585283->0.242858 damp 4.4e-04
+   5   59.1s sigma 0.1615 batchL 0.098082->0.042530 damp 6.6e-05
+  10  118.2s sigma 0.0647 batchL 0.009650->0.005385 damp 1.7e-05
+  20  238.2s sigma 0.0326 batchL 0.000799->0.000727 damp 4.8e-06
+  30  356.3s sigma 0.0261 batchL 0.000330->0.000314 damp 1.3e-06
+  40  475.1s sigma 0.0240 batchL 0.000207->0.000203 damp 3.7e-07
+final 487.88813400268555 0.023935234174132347
+
+### D_r0.8_0_scratch_1 (13669s)
+params 20545  start sigma 0.4351
+   1   14.3s sigma 0.3924 batchL 0.379283->0.286128 damp 1.3e-03
+   2   27.2s sigma 0.3209 batchL 0.286128->0.169403 damp 4.4e-04
+   5   65.4s sigma 0.1403 batchL 0.069066->0.031519 damp 6.6e-05
+  10  131.2s sigma 0.0626 batchL 0.007121->0.005524 damp 1.7e-05
+  20  263.6s sigma 0.0315 batchL 0.000858->0.000767 damp 4.8e-06
+  30  396.4s sigma 0.0259 batchL 0.000329->0.000313 damp 1.3e-06
+final 489.73766899108887 0.02416706085205078
+SUMMARY {'B_base_0': 0.02565361186861992, 'A_base_0': 0.023350004106760025, 'A_r0.2_0_village_0': 0.020373189821839333, 'B_r0.2_0_village_0': 0.020694399252533913, 'A_r0.2_0_scratch_0': 0.02217170037329197, 'B_r0.2_0_scratch_0': 0.023370709270238876, 'A_r0.2_1_village_0': 0.020298311486840248, 'B_r0.2_1_village_0': 0.020989907905459404, 'A_r0.2_1_scratch_0': 0.022002631798386574, 'B_r0.2_1_scratch_0': 0.02256140112876892, 'A_r0.8_0_village_0': 0.022958723828196526, 'B_r0.8_0_village_0': 0.022545356303453445, 'A_r0.8_0_scratch_0': 0.022450368851423264, 'B_r0.8_0_scratch_0': 0.021331319585442543, 'A_base_1': 0.023497924208641052, 'B_base_1': 0.025117071345448494, 'A_r0.2_0_village_1': 0.020578254014253616, 'B_r0.2_0_village_1': 0.019817611202597618, 'A_r0.2_0_scratch_1': 0.02261231653392315, 'B_r0.2_0_scratch_1': 0.021692177280783653, 'A_r0.2_1_village_1': 0.020685138180851936, 'B_r0.2_1_village_1': 0.020587993785738945, 'A_r0.2_1_scratch_1': 0.022704577073454857, 'B_r0.2_1_scratch_1': 0.022579777985811234, 'A_r0.8_0_village_1': 0.0233777929097414, 'B_r0.8_0_village_1': 0.02252507396042347, 'A_r0.8_0_scratch_1': 0.022158034145832062, 'B_r0.8_0_scratch_1': 0.021824989467859268, 'C_base_0': 0.022535841912031174, 'D_base_0': 0.026339324191212654, 'C_r0.2_0_village_0': 0.020271893590688705, 'D_r0.2_0_village_0': 0.023445336148142815, 'C_r0.2_0_scratch_0': 0.021776467561721802, 'D_r0.2_0_scratch_0': 0.024684982374310493, 'C_r0.2_1_village_0': 0.019334344193339348, 'D_r0.2_1_village_0': 0.02221933752298355, 'C_r0.2_1_scratch_0': 0.021100157871842384, 'D_r0.2_1_scratch_0': 0.023350657895207405, 'C_r0.8_0_village_0': 0.02308681607246399, 'D_r0.8_0_village_0': 0.02444358542561531, 'C_r0.8_0_scratch_0': 0.022942252457141876, 'D_r0.8_0_scratch_0': 0.024442726746201515, 'C_base_1': 0.02249891310930252, 'D_base_1': 0.025286151096224785, 'C_r0.2_0_village_1': 0.019773418083786964, 'D_r0.2_0_village_1': 0.022464321926236153, 'C_r0.2_0_scratch_1': 0.022219976410269737, 'D_r0.2_0_scratch_1': 0.024973683059215546, 'C_r0.2_1_village_1': 0.01940465159714222, 'D_r0.2_1_village_1': 0.021304603666067123, 'C_r0.2_1_scratch_1': 0.02202889882028103, 'D_r0.2_1_scratch_1': 0.02305721677839756, 'C_r0.8_0_village_1': 0.022972209379076958, 'D_r0.8_0_village_1': 0.024134553968906403, 'C_r0.8_0_scratch_1': 0.023935234174132347, 'D_r0.8_0_scratch_1': 0.02416706085205078} 13669s
+saved sigma 0.020694399252533913
+B r0.2_0 held-out: sigma 0.02069  weighted 0.02371  patch loss 1.26e-08  smallest eigenvalue 2.27e-02  points 5000
+overlap with training points: 0
+B r0.2_0 fresh: sigma 0.02154  weighted 0.02478  patch loss 1.28e-08  smallest eigenvalue 2.77e-02  points 10000
+saved sigma 0.022958723828196526
+A r0.8_0 held-out: sigma 0.02296  weighted 0.02670  patch loss 1.54e-08  smallest eigenvalue 2.59e-02  points 5000
+overlap with training points: 0
+A r0.8_0 fresh: sigma 0.02309  weighted 0.02799  patch loss 1.54e-08  smallest eigenvalue 2.45e-02  points 10000
+saved sigma 0.020298311486840248
+A r0.2_1 held-out: sigma 0.02030  weighted 0.02505  patch loss 1.50e-08  smallest eigenvalue 2.77e-02  points 5000
+overlap with training points: 0
+A r0.2_1 fresh: sigma 0.02111  weighted 0.02486  patch loss 1.51e-08  smallest eigenvalue 2.24e-02  points 10000
+saved sigma 0.020373189821839333
+A r0.2_0 held-out: sigma 0.02037  weighted 0.02431  patch loss 1.54e-08  smallest eigenvalue 2.71e-02  points 5000
+overlap with training points: 0
+A r0.2_0 fresh: sigma 0.02123  weighted 0.02603  patch loss 1.54e-08  smallest eigenvalue 2.35e-02  points 10000
+saved sigma 0.020989907905459404
+B r0.2_1 held-out: sigma 0.02099  weighted 0.02467  patch loss 1.26e-08  smallest eigenvalue 2.56e-02  points 5000
+overlap with training points: 0
+B r0.2_1 fresh: sigma 0.02131  weighted 0.02458  patch loss 1.28e-08  smallest eigenvalue 2.40e-02  points 10000
+saved sigma 0.020271893590688705
+C r0.2_0 held-out: sigma 0.02027  weighted 0.02355  patch loss 1.38e-08  smallest eigenvalue 2.74e-02  points 5000
+overlap with training points: 0
+C r0.2_0 fresh: sigma 0.02069  weighted 0.02425  patch loss 1.41e-08  smallest eigenvalue 2.51e-02  points 10000
+saved sigma 0.022545356303453445
+B r0.8_0 held-out: sigma 0.02255  weighted 0.02558  patch loss 1.36e-08  smallest eigenvalue 2.44e-02  points 5000
+overlap with training points: 0
+B r0.8_0 fresh: sigma 0.02251  weighted 0.02578  patch loss 1.38e-08  smallest eigenvalue 2.78e-02  points 10000
+saved sigma 0.019334344193339348
+C r0.2_1 held-out: sigma 0.01933  weighted 0.02253  patch loss 1.43e-08  smallest eigenvalue 2.77e-02  points 5000
+overlap with training points: 0
+C r0.2_1 fresh: sigma 0.02005  weighted 0.02320  patch loss 1.44e-08  smallest eigenvalue 2.67e-02  points 10000
+saved sigma 0.02308681607246399
+C r0.8_0 held-out: sigma 0.02309  weighted 0.02774  patch loss 1.49e-08  smallest eigenvalue 2.80e-02  points 5000
+overlap with training points: 0
+C r0.8_0 fresh: sigma 0.02330  weighted 0.02798  patch loss 1.49e-08  smallest eigenvalue 2.44e-02  points 10000
+saved sigma 0.02444358542561531
+D r0.8_0 held-out: sigma 0.02444  weighted 0.02902  patch loss 1.43e-08  smallest eigenvalue 3.17e-02  points 5000
+overlap with training points: 0
+D r0.8_0 fresh: sigma 0.02422  weighted 0.02784  patch loss 1.44e-08  smallest eigenvalue 2.72e-02  points 10000
+saved sigma 0.02221933752298355
+D r0.2_1 held-out: sigma 0.02222  weighted 0.02536  patch loss 1.55e-08  smallest eigenvalue 2.87e-02  points 5000
+overlap with training points: 0
+D r0.2_1 fresh: sigma 0.02281  weighted 0.02671  patch loss 1.55e-08  smallest eigenvalue 2.76e-02  points 10000
+saved sigma 0.023445336148142815
+D r0.2_0 held-out: sigma 0.02345  weighted 0.02662  patch loss 1.45e-08  smallest eigenvalue 2.97e-02  points 5000
+overlap with training points: 0
+D r0.2_0 fresh: sigma 0.02359  weighted 0.02754  patch loss 1.45e-08  smallest eigenvalue 2.78e-02  points 10000
+DONE 14644s
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 295686 bytes to __results__.html

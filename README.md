@@ -10,7 +10,7 @@ Justus van Eijk · Numina Labs · September 2026 · MIT
 
 Training a neural Calabi–Yau metric (cymetric, PhiFS ansatz) on a *neighbourhood* of similar shapes gives you a "village specialist" that transfers to unseen shapes nearby:
 
-- **Inside the village (ε ≈ 0.2):** one epoch of fine-tuning from the specialist reaches the accuracy that training from scratch reaches after ~185 epochs. At convergence, the warm-started network is still **1.4× better** (σ ≈ 0.039 vs 0.055) — scratch does not catch up.
+- **Inside the village (ε ≈ 0.2):** one epoch of fine-tuning from the specialist reaches the accuracy that training from scratch reaches after ~185 epochs. At convergence, the warm-started network is still **1.4× better** (σ ≈ 0.039 vs 0.055) — scratch does not catch up *with this network and optimiser* (see the correction in Section 3).
 - **At the village edge (ε ≈ 0.8):** warm-start and scratch converge to the same σ ≈ 0.05; warm-start just gets there 2–3× sooner.
 - **The edge is a slope, not a cliff.** Zero-shot accuracy degrades smoothly with recipe distance, and warm-start beats an equal-budget scratch run at every radius we tested.
 - **One network for the whole space does not work** at this scale: a shared generalist stalls at σ ≈ 0.45 whether initialised randomly or from a specialist. "Best-of-specialists" plus a router is the generalist.
@@ -81,6 +81,8 @@ This was the obvious objection to Section 2, so we ran it. Every arm trained wit
 | ε=0.8, #1 | 0.053 (176) | 0.051 (170) | 0.050 (194) |
 
 **Inside the village (ε = 0.2), scratch does not catch up.** It plateaus at σ ≈ 0.055 after ~185 epochs. The warm-started network plateaus at σ ≈ 0.039 after 40–70 epochs — a better solution, not merely a faster one. Warm-start at *epoch 1* (σ = 0.053–0.055) already matches scratch's fully converged value.
+
+**A correction (Dec 2026).** This gap belongs mostly to the setup, not to the shapes. With a smaller network whose inputs are patch-invariant, trained with Gauss-Newton, scratch reaches σ ≈ 0.022–0.024 in 8 minutes on a T4 and the village start σ ≈ 0.020–0.022 in 4 minutes (ε = 0.2, villages A–D, two shapes and two seeds each). The village start is still 8.5% lower on average, but it mainly saves time. See [`optimizer/RESULTS.md`](optimizer/RESULTS.md).
 
 **At the edge (ε = 0.8), it's a tie.** All arms converge to σ ≈ 0.05–0.057, within shape-to-shape noise (scratch alone spans 0.053–0.057 across the four shapes). Warm-start still reaches any given σ 2–3× sooner, but the quality advantage is gone. Somewhere between ε = 0.2 and 0.8 the village stops giving a better answer and only gives a faster one.
 

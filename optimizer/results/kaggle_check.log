@@ -1,0 +1,180 @@
+$ nvidia-smi -L; pip install -q uv; unset UV_SYSTEM_PYTHON UV_PYTHON UV_PROJECT_ENVIRONMENT; uv venv /kaggle/cy311 --python 3.11 --python-preference only-managed -q && uv venv /kaggle/jx --python 3.11 --python-preference only-managed -q && uv pip install --python /kaggle/cy311/bin/python -q "git+https
+GPU 0: Tesla T4 (UUID: GPU-1a78853d-94e7-589c-a540-eea7bf04221b)
+GPU 1: Tesla T4 (UUID: GPU-61d30473-d64b-10ed-4698-7239db59b22c)
+[0, 105s]
+$ /kaggle/jx/bin/python -c 'import jax; print(jax.devices()); assert jax.devices()[0].platform == "gpu"'
+[CudaDevice(id=0), CudaDevice(id=1)]
+[0, 109s]
+$ cd /kaggle/working/work; SHAPE=r0_0 OUT=base.npz REPO=/kaggle/working/repo CUDA_VISIBLE_DEVICES= /kaggle/cy311/bin/python /kaggle/working/repo/optimizer/prepare.py > base.log 2>&1 & SHAPE=r0.2_0 OUT=r02_0.npz REPO=/kaggle/working/repo CUDA_VISIBLE_DEVICES= /kaggle/cy311/bin/python /kaggle/working/re
+sigma 0.036172136664390564 trans 0.0011722808703780174 kappa 0.0009214186 6
+sigma 0.1256110668182373 trans 0.0011783231748268008 kappa 0.0009069813 6
+2
+[0, 398s]
+
+### base (1368s)
+params 20545  start sigma 0.5149
+   1   10.5s sigma 0.3867 batchL 0.524507->0.272053 damp 1.3e-03
+   2   20.1s sigma 0.2595 batchL 0.272053->0.106298 damp 4.4e-04
+   5   52.1s sigma 0.1389 batchL 0.079765->0.030084 damp 6.6e-05
+  10  117.4s sigma 0.0693 batchL 0.011798->0.006397 damp 1.7e-05
+  20  240.6s sigma 0.0295 batchL 0.000599->0.000572 damp 1.2e-06
+  30  360.5s sigma 0.0246 batchL 0.000262->0.000260 damp 3.3e-07
+  40  481.7s sigma 0.0227 batchL 0.000169->0.000165 damp 3.7e-07
+  50  603.8s sigma 0.0220 batchL 0.000141->0.000139 damp 4.1e-07
+final 603.8482501506805 0.022042730823159218
+
+
+### village (1368s)
+params 20545  start sigma 0.1267
+   1   12.0s sigma 0.0378 batchL 0.028586->0.002352 damp 3.3e-04
+   2   24.7s sigma 0.0282 batchL 0.002352->0.001128 damp 1.1e-04
+   5   62.2s sigma 0.0223 batchL 0.000629->0.000498 damp 4.1e-06
+  10  122.5s sigma 0.0200 batchL 0.000256->0.000235 damp 1.1e-06
+  20  245.5s sigma 0.0195 batchL 0.000171->0.000168 damp 1.2e-06
+final 307.93239402770996 0.019365159794688225
+
+
+### adam (1368s)
+3640  460.8s sigma 0.0308
+3660  463.3s sigma 0.0305
+3680  465.8s sigma 0.0306
+3700  468.4s sigma 0.0304
+3720  470.9s sigma 0.0305
+3740  473.4s sigma 0.0307
+3760  475.9s sigma 0.0306
+3780  478.4s sigma 0.0304
+3800  480.9s sigma 0.0302
+3820  483.4s sigma 0.0303
+3840  485.9s sigma 0.0304
+3860  488.4s sigma 0.0301
+3880  491.0s sigma 0.0303
+3900  493.5s sigma 0.0302
+3920  496.0s sigma 0.0302
+3940  498.5s sigma 0.0302
+3960  501.0s sigma 0.0303
+3980  503.5s sigma 0.0301
+4000  506.0s sigma 0.0300
+4020  508.6s sigma 0.0300
+4040  511.1s sigma 0.0302
+4060  513.6s sigma 0.0300
+4080  516.1s sigma 0.0301
+4100  518.6s sigma 0.0300
+4120  521.1s sigma 0.0300
+4140  523.6s sigma 0.0300
+4160  526.1s sigma 0.0300
+4180  528.7s sigma 0.0300
+4200  531.2s sigma 0.0300
+4220  533.7s sigma 0.0300
+4240  536.2s sigma 0.0300
+4260  538.7s sigma 0.0300
+4280  541.2s sigma 0.0300
+4300  543.7s sigma 0.0299
+4320  546.3s sigma 0.0299
+4340  548.8s sigma 0.0299
+4360  551.3s sigma 0.0299
+4380  553.8s sigma 0.0299
+4400  556.3s sigma 0.0298
+4420  558.8s sigma 0.0298
+4440  561.3s sigma 0.0299
+4460  563.9s sigma 0.0299
+4480  566.4s sigma 0.0298
+4500  568.9s sigma 0.0298
+4520  571.4s sigma 0.0298
+4540  573.9s sigma 0.0298
+4560  576.4s sigma 0.0298
+4580  579.0s sigma 0.0298
+4600  581.5s sigma 0.0298
+4620  584.0s sigma 0.0298
+4640  586.5s sigma 0.0298
+4660  589.0s sigma 0.0298
+4680  591.5s sigma 0.0298
+4700  594.0s sigma 0.0298
+4720  596.6s sigma 0.0298
+4740  599.1s sigma 0.0298
+final 600.092366695404 0.029826635494828224
+
+
+### adam_village (1368s)
+20  159.6s sigma 0.0323
+1240  162.2s sigma 0.0294
+1260  164.7s sigma 0.0279
+1280  167.2s sigma 0.0271
+1300  169.7s sigma 0.0285
+1320  172.2s sigma 0.0269
+1340  174.8s sigma 0.0279
+1360  177.3s sigma 0.0298
+1380  179.8s sigma 0.0263
+1400  182.3s sigma 0.0275
+1420  184.9s sigma 0.0267
+1440  187.4s sigma 0.0261
+1460  189.9s sigma 0.0264
+1480  192.4s sigma 0.0269
+1500  195.0s sigma 0.0267
+1520  197.5s sigma 0.0274
+1540  200.0s sigma 0.0259
+1560  202.5s sigma 0.0264
+1580  205.1s sigma 0.0261
+1600  207.6s sigma 0.0253
+1620  210.1s sigma 0.0257
+1640  212.6s sigma 0.0260
+1660  215.2s sigma 0.0257
+1680  217.7s sigma 0.0265
+1700  220.2s sigma 0.0258
+1720  222.7s sigma 0.0250
+1740  225.3s sigma 0.0265
+1760  227.8s sigma 0.0247
+1780  230.3s sigma 0.0247
+1800  232.9s sigma 0.0249
+1820  235.4s sigma 0.0250
+1840  237.9s sigma 0.0249
+1860  240.4s sigma 0.0246
+1880  243.0s sigma 0.0245
+1900  245.5s sigma 0.0245
+1920  248.0s sigma 0.0246
+1940  250.5s sigma 0.0243
+1960  253.1s sigma 0.0243
+1980  255.6s sigma 0.0243
+2000  258.1s sigma 0.0246
+2020  260.7s sigma 0.0242
+2040  263.2s sigma 0.0244
+2060  265.7s sigma 0.0243
+2080  268.2s sigma 0.0242
+2100  270.8s sigma 0.0241
+2120  273.3s sigma 0.0242
+2140  275.8s sigma 0.0241
+2160  278.3s sigma 0.0240
+2180  280.9s sigma 0.0240
+2200  283.4s sigma 0.0240
+2220  285.9s sigma 0.0240
+2240  288.5s sigma 0.0240
+2260  291.0s sigma 0.0240
+2280  293.5s sigma 0.0240
+2300  296.0s sigma 0.0240
+2320  298.6s sigma 0.0240
+final 300.08973360061646 0.023996202275156975
+
+SUMMARY {'base': 0.022042730823159218, 'village': 0.019365159794688225, 'adam': 0.029826635494828224, 'adam_village': 0.023996202275156975}
+$ cd /kaggle/working/work; REPO=/kaggle/working/repo SHAPE=r0.2_0 W=runs/village.npz CUDA_VISIBLE_DEVICES= /kaggle/cy311/bin/python /kaggle/working/repo/optimizer/rescore.py 2>&1 | grep -E "sigma|overlap|Error"
+saved sigma 0.019365159794688225
+r0.2_0 held-out: sigma 0.01937  weighted 0.02278  patch loss 1.58e-08  smallest eigenvalue 2.70e-02  points 5000
+overlap with training points: 0
+r0.2_0 fresh: sigma 0.02050  weighted 0.02611  patch loss 1.57e-08  smallest eigenvalue 2.42e-02  points 10000
+[0, 1527s]
+$ cd /kaggle/working/work; REPO=/kaggle/working/repo SHAPE=r0.2_0 W=runs/adam.npz CUDA_VISIBLE_DEVICES= /kaggle/cy311/bin/python /kaggle/working/repo/optimizer/rescore.py 2>&1 | grep -E "sigma|overlap|Error"
+saved sigma 0.029826635494828224
+r0.2_0 held-out: sigma 0.02983  weighted 0.03463  patch loss 5.21e-09  smallest eigenvalue 2.66e-02  points 5000
+overlap with training points: 0
+r0.2_0 fresh: sigma 0.03044  weighted 0.03737  patch loss 5.24e-09  smallest eigenvalue 2.39e-02  points 10000
+[0, 1622s]
+$ cd /kaggle/working/work; REPO=/kaggle/working/repo SHAPE=r0.2_0 W=runs/adam_village.npz CUDA_VISIBLE_DEVICES= /kaggle/cy311/bin/python /kaggle/working/repo/optimizer/rescore.py 2>&1 | grep -E "sigma|overlap|Error"
+saved sigma 0.023996202275156975
+r0.2_0 held-out: sigma 0.02400  weighted 0.02824  patch loss 1.16e-08  smallest eigenvalue 2.69e-02  points 5000
+overlap with training points: 0
+r0.2_0 fresh: sigma 0.02561  weighted 0.03113  patch loss 1.18e-08  smallest eigenvalue 2.36e-02  points 10000
+[0, 1717s]
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 286937 bytes to __results__.html
