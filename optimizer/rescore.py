@@ -4,7 +4,7 @@ import sys, os; sys.argv = ['x', '--base=' + os.environ.get('BASE', 'A')]; sys.p
 import numpy as np, tensorflow as tf, convergence as C
 from cymetric.pointgen.pointgen_cicy import CICYPointGenerator
 name = os.environ['SHAPE']; eps, i = map(float, name[1:].split('_')); b = C.recipe(C.BASE_SEED); c = b if eps == 0 else C.recipe(500+10*C.BASE_SEED+int(i), b, eps)
-s = C.make_shape(name, c); NETS = []
+s = C.make_shape(name, c); c0 = c; NETS = []
 for q in os.environ['W'].split(','):
     Z = np.load(q); th, sizes = Z['th'], list(Z['sizes']); P, k = [], 0   # same order as jax's ravel: (W, b) per layer
     for m, n in zip(sizes, sizes[1:]): P.append((th[k:k+m*n].reshape(m, n), th[k+m*n:k+m*n+n])); k += m*n + n
@@ -43,10 +43,14 @@ def report(tag, X, y):
     c = np.sum(w*r)/w.sum(); rc = np.abs(1 - r/c)     # the volume is topological, so the weighted mean ratio should be 1; c measures the error in kappa
     print(f'{C.BASE} {name} {tag}: kappa-corrected sigma {rc.mean():.5f} weighted {np.sum(w*rc)/w.sum():.5f} c {c:.5f} |',
           f' sigma {np.abs(1-r).mean():.5f}  weighted {np.sum(w*np.abs(1-r))/w.sum():.5f}  patch loss {t:.2e}  smallest eigenvalue {ev.min():.2e}  points {len(X)}', flush=True)
+    bad = np.where(ev.min(1) <= 0)[0]                 # rank in |dp|^2 (0 = most singular) of the points where the metric is not positive
+    sys.path.insert(0, os.environ['REPO'] + '/singular'); from focus import grad2
+    q = grad2(X, c0).argsort().argsort()/len(X); print(f'{C.BASE} {name} {tag}: non-positive points {len(bad)}, ranks in s {np.round(np.sort(q[bad])[:10], 4)}, share of the squared error in the lowest 1% of s {np.sum((w*rc**2)[q < .01])/np.sum(w*rc**2):.3f}', flush=True)
 print('saved sigma', float(Z['sigma'])); report('held-out', s['d']['X_val'], s['d']['y_val'])
 d = f'fresh_{C.BASE}_{name}'                              # new points, never seen in training
 if not os.path.exists(f'{d}/dataset.npz'):
     pg = CICYPointGenerator([C.MONOMIALS], [c], C.KMODULI, C.AMBIENT, verbose=0); np.random.seed(int(os.environ.get('PSEED', 777))); pg.prepare_dataset(int(os.environ.get('NFRESH', 10000)), d)
 q = np.load(f'{d}/dataset.npz'); X = np.concatenate([q['X_train'], q['X_val']]); y = np.concatenate([q['y_train'], q['y_val']])
-print('overlap with training points:', len(set(map(bytes, X[:, :4].round(6))) & set(map(bytes, s['d']['X_train'][:, :4].round(6)))))
+key = lambda q: set(map(bytes, q[:, :4].astype('f4').round(4)))     # extra points are stored in single precision
+print('overlap with training points:', len(key(X) & key(np.concatenate([s['d']['X_train']] + [np.load(e)['X_train'] for e in os.environ.get('EXTRA', '').split(',') if e]))))
 report('fresh', X, y)
