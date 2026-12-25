@@ -30,3 +30,9 @@ pre-registered): radii 0.77 / 0.27 / 0.13, slope 1.86 over three points, predict
 
 ## Limits
 Two (or three) points for the slope; one base; 1-2 shapes per eps; method and normalisation differ.
+
+## Added after the run
+Another thread's new network setup (PR 5, 24 Dec) reaches sigma 0.020-0.024 in all four villages.
+The classical trend predicts a radius of roughly 0.008-0.013 at that accuracy (threshold 1.5). Its
+measured zero-shot radius would be a direct test of the sigma^1.8 trend and of the "networks keep ~3x
+more radius" reading. Not measured here.
