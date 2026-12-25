@@ -24,7 +24,7 @@ Worst change over the 12 possible masses, compared with the finest metric on the
 At sigma about 0.02 every mass is within 0.25% of the finest value, well inside the 1% limit. The largest sigma that kept all masses within 1% was 0.083 on both volume choices
 (0.095 if the volume is taken from the metric). A second set of points gives the same picture (results/tables.txt).
 
-Not solving the bundle metric's partner step, the harmonic forms, costs far more: with the finest metric but the unsolved reference forms, the masses come out 20 to 40% too low.
+Skipping the harmonic forms costs far more: with the finest metric but the unsolved reference forms, the masses come out 20 to 40% too low.
 
 ## Checks
 1. **Published masses: FAILED.** For the lopsided polynomial (III.9) of arXiv 2402.01615 the paper has two masses with ratio about 0.56. Here every pair with the same Higgs has ratio 0.88 or higher.
@@ -57,4 +57,4 @@ One model, two shapes. Only masses, which are averages over the whole shape; a q
 The metric fits use smooth functions, plus two small networks as a different kind of error. One polynomial fit per setting.
 
 ## Runs
-28 mass runs including convergence tests, all in results/masses.jsonl except four early ones at lower settings; one run was repeated after a rounding failure in solve.py was fixed.
+25 mass runs in results/masses.jsonl, 2 without solved forms in results/noforms_*.json, and about 10 short set-up and convergence runs that were not kept. One run stopped on a rounding error in solve.py and was repeated after the fix.
