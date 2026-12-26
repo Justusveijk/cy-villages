@@ -104,6 +104,8 @@ A natural worry about Sections 2–3 is that some perturbed shapes are hard not 
 
 Partly (Dec 2026). On the (2,4) hypersurface in ℙ¹ × ℙ³, with two villages and the newer small network (not the setup of Sections 1–4): zero-shot error again rises smoothly with distance, and a village start reaches scratch's final accuracy in about a third of the time (median of 8 pairs at ε = 0.2). It does not give a clearly better final answer. Accuracy is worse than on the bicubic (σ ≈ 0.015 and 0.027), and every village run at ε = 0.2 has a few points in 50 000 where the metric is not positive, so these metrics are not ready for physics. See [`family24/RESULTS.md`](family24/RESULTS.md).
 
+Training points spread deep into the near-singular region remove the broken points: none in 2 million new points per network, against 93 to 178 with the old recipe. σ is then 0.019 and 0.023, still above the bicubic. Part of the error comes from the volume constant κ, which is 2 to 3.5% too low on this family in all runs so far. Correcting it in one small test network cut the mean error by a fifth. See [`family24/RESULTS2.md`](family24/RESULTS2.md).
+
 ---
 
 ## What this means
@@ -143,7 +145,7 @@ Environment: cymetric from GitHub in a Python 3.11 venv with CUDA 11 pip wheels 
 
 ## Next
 
-- Bring the second family to the bicubic's accuracy, and repair its rare points where the metric is not positive (see Section 5).
+- Train the second family again with the corrected volume constant and the repair points together (see Section 5).
 - Locate the village boundary (ε = 0.3, 0.4, 0.5, 0.6 to convergence).
 - Report distances in the Weil–Petersson metric on complex-structure moduli space rather than in coefficient space, so "village radius" is a statement about the geometry rather than the parametrisation.
 - Downstream: Yukawa couplings / mass ratios on a three-generation ℤ₃×ℤ₃ quotient of the bicubic, where the metric's accuracy actually cashes out.
