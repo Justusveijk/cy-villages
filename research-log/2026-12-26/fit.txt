@@ -1,0 +1,1 @@
+pooled iters 13; on base: sigma pooled 0.1143, single 0.1176
