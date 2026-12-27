@@ -1,0 +1,154 @@
+yau:
+  type: article
+  title: {value: "On the Ricci curvature of a compact Kähler manifold and the complex Monge–Ampère equation, I", verbatim: true}
+  author: ["Yau, S.-T."]
+  date: 1978
+  page-range: 339-411
+  parent: {type: periodical, title: "Communications on Pure and Applied Mathematics", volume: 31}
+ks:
+  type: article
+  title: {value: "Complete classification of reflexive polyhedra in four dimensions", verbatim: true}
+  author: ["Kreuzer, M.", "Skarke, H."]
+  date: 2000
+  url: https://arxiv.org/abs/hep-th/0002240
+  parent: {type: periodical, title: "arXiv:hep‑th/0002240"}
+donaldson:
+  type: article
+  title: {value: "Some numerical results in complex differential geometry", verbatim: true}
+  author: ["Donaldson, S. K."]
+  date: 2005
+  url: https://arxiv.org/abs/math/0512625
+  parent: {type: periodical, title: "arXiv:math/0512625"}
+dklr:
+  type: article
+  title: {value: "Numerical Calabi–Yau metrics", verbatim: true}
+  author: ["Douglas, M. R.", "Karp, R. L.", "Lukic, S.", "Reinbacher, R."]
+  date: 2006
+  url: https://arxiv.org/abs/hep-th/0612075
+  parent: {type: periodical, title: "arXiv:hep‑th/0612075"}
+headrick:
+  type: article
+  title: {value: "Energy functionals for Calabi–Yau metrics", verbatim: true}
+  author: ["Headrick, M.", "Nassar, A."]
+  date: 2009
+  url: https://arxiv.org/abs/0908.2635
+  parent: {type: periodical, title: "arXiv:0908.2635"}
+kl:
+  type: article
+  title: {value: "Numerical Weil–Petersson metrics on moduli spaces of Calabi–Yau manifolds", verbatim: true}
+  author: ["Keller, J.", "Lukic, S."]
+  date: 2009
+  url: https://arxiv.org/abs/0907.1387
+  parent: {type: periodical, title: "arXiv:0907.1387"}
+ashmore:
+  type: article
+  title: {value: "Machine learning Calabi–Yau metrics", verbatim: true}
+  author: ["Ashmore, A.", "He, Y.-H.", "Ovrut, B."]
+  date: 2019
+  url: https://arxiv.org/abs/1910.08605
+  parent: {type: periodical, title: "arXiv:1910.08605"}
+ash:
+  type: article
+  title: {value: "On warm-starting neural network training", verbatim: true}
+  author: ["Ash, J. T.", "Adams, R. P."]
+  date: 2020
+  url: https://arxiv.org/abs/1910.08475
+  parent: {type: periodical, title: "arXiv:1910.08475"}
+anderson:
+  type: article
+  title: {value: "Moduli-dependent Calabi–Yau and SU(3)-structure metrics from machine learning", verbatim: true}
+  author: ["Anderson, L. B.", "Gerdes, M.", "Gray, J.", "Krippendorf, S.", "Raghuram, N.", "Ruehle, F."]
+  date: 2020
+  url: https://arxiv.org/abs/2012.04656
+  parent: {type: periodical, title: "arXiv:2012.04656"}
+dlq:
+  type: article
+  title: {value: "Numerical Calabi–Yau metrics from holomorphic networks", verbatim: true}
+  author: ["Douglas, M. R.", "Lakshminarasimhan, S.", "Qi, Y."]
+  date: 2020
+  url: https://arxiv.org/abs/2012.04797
+  parent: {type: periodical, title: "arXiv:2012.04797"}
+jejjala:
+  type: article
+  title: {value: "Neural network approximations for Calabi–Yau metrics", verbatim: true}
+  author: ["Jejjala, V.", "Mayorga Peña, D. K.", "Mishra, C."]
+  date: 2020
+  url: https://arxiv.org/abs/2012.15821
+  parent: {type: periodical, title: "arXiv:2012.15821"}
+cymetric1:
+  type: article
+  title: {value: "Learning size and shape of Calabi–Yau spaces", verbatim: true}
+  author: ["Larfors, M.", "Lukas, A.", "Ruehle, F.", "Schneider, R."]
+  date: 2021
+  url: https://arxiv.org/abs/2111.01436
+  parent: {type: periodical, title: "arXiv:2111.01436"}
+cymetric2:
+  type: article
+  title: {value: "Numerical metrics for complete intersection and Kreuzer–Skarke Calabi–Yau manifolds", verbatim: true}
+  author: ["Larfors, M.", "Lukas, A.", "Ruehle, F.", "Schneider, R."]
+  date: 2022
+  url: https://arxiv.org/abs/2205.13408
+  parent: {type: periodical, title: "arXiv:2205.13408"}
+cyjax:
+  type: article
+  title: {value: "CYJAX: A package for Calabi–Yau metrics with JAX", verbatim: true}
+  author: ["Gerdes, M.", "Krippendorf, S."]
+  date: 2022
+  url: https://arxiv.org/abs/2211.12520
+  parent: {type: periodical, title: "arXiv:2211.12520"}
+cymyc:
+  type: article
+  title: {value: "cymyc: Calabi–Yau metrics, Yukawas, and curvature", verbatim: true}
+  author: ["Berglund, P.", "Butbaia, G.", "Hübsch, T.", "Jejjala, V.", "Mishra, C.", "Mayorga Peña, D.", "Tan, J."]
+  date: 2024
+  url: https://arxiv.org/abs/2410.19728
+  parent: {type: periodical, title: "arXiv:2410.19728"}
+leelukas:
+  type: article
+  title: {value: "Approximate Ricci-flat metrics for Calabi–Yau manifolds", verbatim: true}
+  author: ["Lee, S.-J.", "Lukas, A."]
+  date: 2025
+  url: https://arxiv.org/abs/2506.15766
+  parent: {type: periodical, title: "arXiv:2506.15766"}
+cln:
+  type: article
+  title: {value: "Calabi–Yau metrics with Kähler moduli dependence", verbatim: true}
+  author: ["Constantin, A.", "Lukas, A.", "Nutricati, L. A."]
+  date: 2026
+  url: https://arxiv.org/abs/2603.12384
+  parent: {type: periodical, title: "arXiv:2603.12384"}
+clln:
+  type: article
+  title: {value: "Calabi–Yau metrics with full moduli dependence", verbatim: true}
+  author: ["Constantin, A.", "Lee, S.-J.", "Lukas, A.", "Nutricati, L. A."]
+  date: 2026
+  url: https://arxiv.org/abs/2606.28487
+  parent: {type: periodical, title: "arXiv:2606.28487"}
+triad:
+  type: article
+  title: {value: "Triadophilia: A special corner in the landscape", verbatim: true}
+  author: ["Candelas, P.", "de la Ossa, X.", "He, Y.-H.", "Szendroi, B."]
+  date: 2007
+  url: https://arxiv.org/abs/0706.3134
+  parent: {type: periodical, title: "arXiv:0706.3134"}
+cd:
+  type: article
+  title: {value: "New Calabi–Yau manifolds with small Hodge numbers", verbatim: true}
+  author: ["Candelas, P.", "Davies, R."]
+  date: 2008
+  url: https://arxiv.org/abs/0809.4681
+  parent: {type: periodical, title: "arXiv:0809.4681"}
+quark:
+  type: article
+  title: {value: "Computation of quark masses from string theory", verbatim: true}
+  author: ["Constantin, A.", "Fraser-Taliente, K.", "Harvey, T. R.", "Lukas, A.", "Ovrut, B."]
+  date: 2024
+  url: https://arxiv.org/abs/2402.01615
+  parent: {type: periodical, title: "arXiv:2402.01615"}
+chervonyi:
+  type: article
+  title: {value: "From top to bottom: Quark mass hierarchies in heterotic string theory", verbatim: true}
+  author: ["Chervonyi, Y.", "Ruehle, F.", "Tomasev, N."]
+  date: 2026
+  url: https://arxiv.org/abs/2611.21751
+  parent: {type: periodical, title: "arXiv:2611.21751"}
