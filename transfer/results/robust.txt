@@ -1,0 +1,7 @@
+level 1.1 x scratch final: 36 transfers that start above the level, R = 0.75 d^1.03 (+- 0.03)
+level 1.3 x scratch final: 36 transfers that start above the level, R = 0.68 d^1.12 (+- 0.04)
+level 1.6 x scratch final: 36 transfers that start above the level, R = 0.59 d^1.07 (+- 0.03)
+level 2.5 x scratch final: 36 transfers that start above the level, R = 0.58 d^1.36 (+- 0.04)
+exponent without one pair: {'AB': 1.03, 'AC': 1.01, 'AD': 1.01, 'BC': 1.04, 'BD': 1.06, 'CD': 1.01}
+direction runs, log(measured/predicted) from the d curve: RMS 0.54 {('A', 'stiffest'): 0.2, ('A', 'random0'): 0.37, ('B', 'stiffest'): 0.66, ('A', 'softest'): -0.66, ('B', 'softest'): -0.69, ('B', 'random0'): 0.24, ('C', 'stiffest'): 0.58, ('C', 'softest'): -0.8, ('C', 'random0'): 0.32}
+direction runs, log(measured/predicted) from the ruler curve: RMS 0.54 {('A', 'stiffest'): -0.91, ('A', 'random0'): 0.13, ('B', 'stiffest'): -0.32, ('A', 'softest'): 0.75, ('B', 'softest'): 0.71, ('B', 'random0'): 0.1, ('C', 'stiffest'): -0.45, ('C', 'softest'): 0.6, ('C', 'random0'): 0.18}
