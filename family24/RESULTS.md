@@ -1,6 +1,6 @@
 INCONCLUSIVE (partial by the plan: the village speed-up and the gentle fading with distance hold on the second family; the training recipe does not fully carry over)
 
-*Correction, 26 Dec 2026: the volume constant kappa used in all these runs is 2 to 3.5% too low, and the Fubini-Study check below could not see it. See `RESULTS2.md`, and `RESULTS3.md` for the accuracy with the right constant. The numbers are left as they were.*
+*Correction, 26 Dec 2026: the volume constant kappa used in all these runs is 2 to 3.5% too low, and the Fubini-Study check below could not see it. See `RESULTS2.md`, and `RESULTS3.md` and `RESULTS4.md` for the accuracy and the village comparisons with the right constant. The numbers are left as they were.*
 
 # Villages on the (2,4) family in P1 x P3
 

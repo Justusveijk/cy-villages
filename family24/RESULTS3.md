@@ -36,4 +36,4 @@ No fresh point is among the training points.
 - Two villages, two shapes each, distance 0.2 only. The two seeds share the same points, and arm F has one seed.
 - No non-positive point among 2 million is not a proof of positivity.
 - The weighted score and c use cymetric's sampling weights, which do not match its sampling on this family (RESULTS2.md).
-- The village comparisons in RESULTS.md (speed-up, slope, own against other village) were made with the old constant and have not been repeated.
+- The village comparisons in RESULTS.md (speed-up, slope, own against other village) were made with the old constant. They were repeated afterwards at distance 0.2, see `RESULTS4.md`.

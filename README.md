@@ -102,9 +102,14 @@ A natural worry about Sections 2–3 is that some perturbed shapes are hard not 
 
 ### 5. Does it hold on a second family?
 
-Partly (Dec 2026). On the (2,4) hypersurface in ℙ¹ × ℙ³, with two villages and the newer small network (not the setup of Sections 1–4): zero-shot error again rises smoothly with distance, and a village start reaches scratch's final accuracy in about a third of the time (median of 8 pairs at ε = 0.2). It does not give a clearly better final answer. In that first run accuracy was worse than on the bicubic (σ ≈ 0.015 and 0.027), and every village run at ε = 0.2 had a few points in 50 000 where the metric was not positive. See [`family24/RESULTS.md`](family24/RESULTS.md).
+Yes, in time saved, not in a better final answer (Dec 2026). On the (2,4) hypersurface in ℙ¹ × ℙ³, with two villages and the newer small network (not the setup of Sections 1–4), at ε = 0.2:
 
-Both problems came mainly from the volume constant κ, which cymetric's sampling puts 2 to 3.5% too low on this family (by less than 1% on the bicubic). With the right constant and extra training points deep in the near-singular region, σ is 0.015 and 0.014 at ε = 0.2, and no point where the metric is not positive was found among 2 million per network. The comparisons between village and scratch starts above were made with the old constant and have not been repeated. See [`family24/RESULTS2.md`](family24/RESULTS2.md) and [`family24/RESULTS3.md`](family24/RESULTS3.md).
+- Zero-shot error rises smoothly with distance, and the own village is about five times better than the other one.
+- A village start reaches scratch's final accuracy in a median 19% of the time (at most half in 7 of 8 pairs). Starting from the *other* village does not give this.
+- The final answer is 7% better than scratch on average, below the 10% limit set beforehand.
+- σ is 0.015 and 0.014, and no point where the metric is not positive was found among 2 million per network.
+
+One pitfall: cymetric's sampling puts the volume constant κ 2 to 3.5% too low on this family (by less than 1% on the bicubic). Our first runs used that value; it raised the error and left points where the metric was not positive. The numbers above use an independent value (`family24/kappa24.py`) and extra training points deep in the near-singular region. See [`RESULTS4.md`](family24/RESULTS4.md) (comparisons), [`RESULTS3.md`](family24/RESULTS3.md) (accuracy), [`RESULTS2.md`](family24/RESULTS2.md) (κ) and [`RESULTS.md`](family24/RESULTS.md) (first run).
 
 ---
 
@@ -145,7 +150,6 @@ Environment: cymetric from GitHub in a Python 3.11 venv with CUDA 11 pip wheels 
 
 ## Next
 
-- Repeat the village against scratch comparison on the second family with the corrected volume constant (see Section 5).
 - Locate the village boundary (ε = 0.3, 0.4, 0.5, 0.6 to convergence).
 - Report distances in the Weil–Petersson metric on complex-structure moduli space rather than in coefficient space, so "village radius" is a statement about the geometry rather than the parametrisation.
 - Downstream: Yukawa couplings / mass ratios on a three-generation ℤ₃×ℤ₃ quotient of the bicubic, where the metric's accuracy actually cashes out.
