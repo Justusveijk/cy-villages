@@ -1,0 +1,24 @@
+A null: scale 1.4e-07 phase 6.2e-08 of an average direction
+A spectrum set 1: dimension 70.3 of 166, cost stiffest/softest 10.12, 10th/90th percentile 3.90
+A spectrum set 2: dimension 70.2 of 166, cost stiffest/softest 10.03, 10th/90th percentile 3.84
+A spectrum random fields: dimension 164.6 of 166, cost stiffest/softest 1.19, 10th/90th percentile 1.13
+A softest and stiffest of set 1, cost in set 2: 0.21823881329958975 2.140103628042089
+A eigenvalues set 1: 4.758 3.871 3.352 3.209 2.987 2.863 2.673 2.577 2.36 2.138 1.906 1.723 1.686 1.629 1.61 1.549 1.535 1.498 1.43 1.404 1.333 1.32 1.278 1.256 1.232 1.199 1.16 1.155 1.127 1.098 1.08 1.049 1.023 0.9899 0.9694 0.9442 0.9387 0.9286 0.9006 0.8706 0.8487 0.8366 0.7983 0.7921 0.7693 0.7587 0.753 0.7243 0.7222 0.6875 0.6675 0.6629 0.6551 0.6432 0.6406 0.617 0.5997 0.5863 0.5827 0.5754 0.5629 0.5501 0.5361 0.5225 0.5115 0.5101 0.499 0.4853 0.4771 0.472 0.4689 0.4557 0.4509 0.4421 0.4358 0.4274 0.423 0.4187 0.4086 0.4031 0.4006 0.3848 0.3796 0.3735 0.3725 0.3596 0.3516 0.3469 0.3415 0.3375 0.3311 0.3216 0.3161 0.312 0.3096 0.3024 0.2981 0.2901 0.2838 0.275 0.2705 0.2682 0.2643 0.262 0.2548 0.2433 0.2392 0.2353 0.2321 0.2294 0.2291 0.2258 0.2235 0.2156 0.2152 0.21 0.2067 0.2023 0.1998 0.1948 0.1934 0.1897 0.186 0.1805 0.1797 0.178 0.1735 0.1697 0.1681 0.1648 0.1588 0.1581 0.1507 0.1498 0.1455 0.1425 0.1395 0.1373 0.1312 0.1268 0.1256 0.1213 0.1193 0.1167 0.1146 0.1121 0.1066 0.1018 0.1008 0.09854 0.09377 0.09346 0.09282 0.09019 0.08446 0.08344 0.07986 0.07751 0.07297 0.07257 0.0684 0.06518 0.06365 0.05976 0.0566 0.04644
+A if the best coordinates are chosen for every neighbour: dimension 77.0, stiffest/softest 10.26, mean cost ratio to fixed coordinates 0.902
+A 200 random directions: cost 0.655 to 0.988, median 0.790
+A towards B: cost 0.932, percentile among random 99
+A towards C: cost 0.854, percentile among random 90
+A towards D: cost 0.787, percentile among random 48
+A centre, fresh points: sigma 0.0452 rms 0.0601
+A stiffest eps 0.05: sigma 0.0824 0.0834 cost 0.1012 linear 0.1070 ratio 0.946
+A stiffest eps 0.2: sigma 0.2422 0.1768 cost 0.3059 linear 0.4280 ratio 0.715
+A softest eps 0.05: sigma 0.0460 0.0459 cost 0.0087 linear 0.0109 ratio 0.801
+A softest eps 0.2: sigma 0.0569 0.0555 cost 0.0420 linear 0.0436 ratio 0.962
+A random0 eps 0.05: sigma 0.0587 0.0578 cost 0.0481 linear 0.0485 ratio 0.992
+A random0 eps 0.2: sigma 0.1490 0.1414 cost 0.1852 linear 0.1939 ratio 0.955
+A random1 eps 0.05: sigma 0.0550 0.0548 cost 0.0405 linear 0.0410 ratio 0.988
+A random1 eps 0.2: sigma 0.1286 0.1296 cost 0.1597 linear 0.1642 ratio 0.973
+A random2 eps 0.05: sigma 0.0546 0.0542 cost 0.0383 linear 0.0405 ratio 0.945
+A random2 eps 0.2: sigma 0.1278 0.1235 cost 0.1544 linear 0.1619 ratio 0.954
+A random3 eps 0.05: sigma 0.0558 0.0554 cost 0.0412 linear 0.0421 ratio 0.978
+A random3 eps 0.2: sigma 0.1350 0.1334 cost 0.1650 linear 0.1686 ratio 0.979
