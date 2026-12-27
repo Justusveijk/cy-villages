@@ -22,8 +22,8 @@ No fresh point is among the training points.
 | | old constant, F | old constant, T | new constant, F | new constant, T |
 |---|---|---|---|---|
 | sigma, uncorrected | 0.0178 | 0.0286 | 0.0118 | 0.0140 |
-| sigma, kappa-corrected | 0.0238 | 0.0208 | 0.0118 | 0.0139 |
-| weighted by volume | 0.0398 | 0.0216 | 0.0134 | 0.0147 |
+| sigma, kappa-corrected | 0.0238 | 0.0208 | 0.0118 | 0.0140 |
+| weighted by volume | 0.0398 | 0.0216 | 0.0134 | 0.0148 |
 | non-positive points in 4 x 2 million | 539 | 0 | 3 | 0 |
 | largest error | 959 | 0.40 | 1.02 | 0.28 |
 
