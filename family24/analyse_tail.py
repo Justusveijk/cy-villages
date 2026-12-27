@@ -1,4 +1,4 @@
-# Every number of RESULTS2.md, from results/kaggle_tail.log. Usage: python analyse_tail.py results/kaggle_tail.log
+# Every number of RESULTS2.md and RESULTS3.md. Usage: python analyse_tail.py results/kaggle_tail.log (or kaggle_both.log)
 import re, sys
 L = open(sys.argv[1]).read(); m = lambda q: sum(q)/len(q)
 S = {t: [float(x) for x in r] for t, *r in re.findall(r'^[PQ] \S+ ([PQ]_\S+): sigma (\S+) weighted (\S+) uncorrected (\S+) c (\S+) non-positive (\d+)', L, re.M)}

@@ -58,7 +58,7 @@ The rest may come from how it picks one root per line; that is not tested. The b
 | mean error | 0.0325 | 0.0256 |
 
 The limit for "supported" was a tenth of the old count; it is 21%, so partial. The 16 left all lie in the lowest 0.02% of |dp|^2, where the current recipe has almost no points. That fits two causes, the constant and the missing points, but it is one shape and one seed.
-Not tested: the corrected constant together with the repair points, at full size. That is the next step.
+Not tested: the corrected constant together with the repair points, at full size. That was done next, see `RESULTS3.md`.
 
 ## Limits
 - No non-positive point in 2 million is not a proof of positivity.
