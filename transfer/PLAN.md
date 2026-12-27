@@ -11,7 +11,7 @@ This covers every direction, where the classical test sampled 60. Coordinate cha
 **Checks that must pass, or Part 1 is INCONCLUSIVE:**
 - Null: overall scale and phase must cost nothing (below 1% of an average direction, in RMS).
 - G from two separate point sets: spread (below) agrees within 10%.
-- The linear formula must predict the measured error on freshly sampled shapes at eps 0.05 within 15%, for the stiffest, softest and random directions.
+- The linear formula must predict the measured cost on freshly sampled shapes (40,000 points) within 15% at eps 0.05 for the stiffest and the average random direction, and within 25% at eps 0.2 for the softest. (At eps 0.05 the softest cost is smaller than the noise on the centre's own error.)
 - Reference for a round village: G of the same size built from random fields with the same number of points has a spread near 1.
 
 **Measured result.** Fresh shapes at eps 0.2 along the stiffest, the softest and 4 random directions, both signs. "Cost" is RMS error minus the centre's own, in quadrature.
@@ -33,7 +33,7 @@ That gives 36 transfers at distances of about 0.13 to 1.25.
 A village run stops when it reaches the level, or after 40 steps (then R is a lower limit and is entered as if reached at 40; the number of such cases is reported).
 **Curve.** Fits of log R against distance d: (a) constant, the null; (b) power law R = a d^p; (c) saturating R = Rinf (1 - exp(-d/d0)). Scored by leaving out one village pair at a time.
 - *One curve works* if the best of (b), (c) predicts left-out pairs with an RMS error in log R of at most 0.25 and explains at least half of the variance left by (a).
-- *Slope, not cliff*: no jump between neighbouring distance bins larger than half of the full range of log R.
+- *Slope, not cliff*: between neighbouring distance bins (edges 0.2, 0.5, 0.8, 1.1) log R rises by at most 1.5 times the rise in log d, the limit used in `family24/PLAN5.md`; a cliff is above 2.
 - Secondary, reported whatever comes out: the same fits with the village's own ruler, the distance sqrt(d^T G d), instead of the plain distance.
 **Null tests.** 6 shapes (the 10% ones) also start from a third, unrelated village: R must be larger than from the near village in all 6. Shuffled distances (1,000 times) must fit worse than the real ones, p < 0.01.
 **Noise.** The six 30% shapes get a second scratch run with another random start; the spread of its step count is the error bar on R.
@@ -46,3 +46,7 @@ Pilot on CPU first with a smaller 48x3 network (villages A and B, Part 1 only) t
 ## Known limits
 Straight-line distance between unit coefficient vectors, up to phase; not a geometric distance. One seed for most runs. Sigma is the plain average over sampled points.
 The final quality of village and scratch runs is not compared here, because village runs stop early.
+
+## Changes before any measurement
+Two limits were rewritten after dry runs on made-up curves and untrained networks, before any real data existed: the slope test (the first version failed even on a perfectly smooth
+made-up curve) and the noise-limited part of the linear check. The dry run also showed that the analysis recovers a planted curve: R = 0.8 (1 - exp(-d/0.4)) with 10% noise came back as 0.77 and 0.36.
