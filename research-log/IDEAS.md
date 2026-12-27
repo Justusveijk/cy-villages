@@ -27,7 +27,8 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 26 Dec] **Fair comparison:** pooled village fit widens the classical radius only 1.03x; the
   networks' advantage is not the training set.
 - [next, GPU] Zero-shot radius of the new network setup (sigma 0.02) vs the classical sigma^1.8 trend.
-- [next, CPU] Lopsidedness on the bicubic itself, then the Z3xZ3-invariant family (action from 0809.4681).
+- [done 27 Dec] **Lopsidedness on the bicubic:** PR 21 of 60, ~6x spread; random moves near the stiff end.
+- [next, CPU] The Z3xZ3-invariant bicubic family (action from 0809.4681): read the action, sample it, repeat.
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.

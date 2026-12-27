@@ -4,7 +4,7 @@ os.environ.setdefault('OMP_NUM_THREADS', '1')
 _a = sys.argv[1:]; sys.argv = [sys.argv[0], '--k=2']
 import bicubic_balanced as B, bicubic_sampler as S
 from multiprocessing import Pool
-WD = '../2026-12-27/cache'; NTR, EPS0, ND = 60000, 0.15, 60
+NTR = int(os.environ.get('NTR', 60000)); EPS0, ND = 0.15, 60; WD = '../2026-12-27/cache' + ('' if NTR == 60000 else f'_n{NTR}'); os.makedirs(WD, exist_ok=True)
 c0 = S.recipe(0); MONL = [tuple(m) for m in S.MON.tolist()]
 
 def gauge_basis(c):
