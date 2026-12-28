@@ -19,7 +19,7 @@ m2/m1, second-heaviest over heaviest family. Errors are Monte Carlo errors; they
 - Village against scratch: within 1% in all six pairs. Over all ten ratios the largest difference is 1.4%.
 - Both within 1% of exact: only for village 1. So the verdict is not "agree"; nor is it "disagree", since village and scratch do not differ by 1%.
 - The untrained metric misses by 12%, 25% and 18%, so the ratio does feel the metric (check 5).
-- After 4 steps the village start is within 0.5 to 1% of its own final value at distance 0.2. Scratch needs 8 to 16 steps or more for that.
+- At distance 0.2 the village start is within 0.1 to 0.9% of its own final value after 4 steps. Scratch is still 1 to 5% away after 8 steps and within 0.6% after 16.
 
 ## Why both miss on one shape (`tail.py`, looked at afterwards)
 All trained metrics have an average error sigma of about 0.02, also on the bad shape, so sigma does not warn. The error sits where the shape is almost singular (|dp|^2 small):
