@@ -1,0 +1,4 @@
+bicubic (2,83)                       real dims 166 | r=0.2: iso 10^140.3, lopsided 10^44.8-10^86.4 | r=0.4: iso 10^90.3, lopsided 10^28.8-10^36.4
+Z3 quotient (2,29)                   real dims  58 | r=0.2: iso 10^49.0, lopsided 10^15.2-10^29.9 | r=0.4: iso 10^31.6, lopsided 10^9.8-10^12.5
+Z3xZ3 quotient (2,11)                real dims  22 | r=0.2: iso 10^18.6, lopsided 10^5.9-10^11.4 | r=0.4: iso 10^12.0, lopsided 10^3.8-10^4.8
+split-bicubic Z3xZ3 quotient (3,3)   real dims   6 | r=0.2: iso 10^5.1, lopsided 10^1.7-10^3.2 | r=0.4: iso 10^3.3, lopsided 10^1.1-10^1.4

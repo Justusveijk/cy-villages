@@ -1,0 +1,3 @@
+eps 0.1: own 0.1117  single-shape penalty 1.183  pooled penalty 1.156
+eps 0.15: own 0.1202  single-shape penalty 1.322  pooled penalty 1.323
+eps 0.2: own 0.1140  single-shape penalty 1.692  pooled penalty 1.621

@@ -1,0 +1,15 @@
+c0/s11: response 0.417  PR 19.0
+c0/s12: response 0.416  PR 19.3
+c1/s11: response 0.438  PR 17.9
+c2/s11: response 0.384  PR 19.4
+random-subspace overlap: 0.167
+overlap c0/s11 vs c0/s12: 0.990
+overlap c0/s11 vs c1/s11: 0.457
+overlap c0/s11 vs c2/s11: 0.417
+overlap c0/s12 vs c1/s11: 0.456
+overlap c0/s12 vs c2/s11: 0.418
+overlap c1/s11 vs c2/s11: 0.430
+corr of per-direction response size c0/s11 vs c0/s12: 0.993
+corr of per-direction response size c0/s11 vs c1/s11: 0.197
+corr of per-direction response size c0/s11 vs c2/s11: 0.149
+corr of per-direction response size c1/s11 vs c2/s11: 0.288

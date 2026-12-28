@@ -1,0 +1,4 @@
+k=3 N=100  base: sigma_FS=0.4091 sigma_bal=0.1320 iters=2
+{'eps': 0.1, 'rep': 0, 'dist': 0.0989, 'sigma_FS': 0.4123, 'zero_shot': 1.9981, 'sigma_cold': 0.134, 'sigma_warm': 0.1525, 'it_cold': 2, 'it_warm': 2} 50s
+{'eps': 0.2, 'rep': 0, 'dist': 0.1955, 'sigma_FS': 0.4045, 'zero_shot': 1.9977, 'sigma_cold': 0.1368, 'sigma_warm': 0.1707, 'it_cold': 2, 'it_warm': 2} 81s
+{'eps': 0.4, 'rep': 0, 'dist': 0.3761, 'sigma_FS': 0.4085, 'zero_shot': 1.9992, 'sigma_cold': 0.1329, 'sigma_warm': 0.1767, 'it_cold': 2, 'it_warm': 2} 112s

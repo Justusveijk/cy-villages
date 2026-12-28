@@ -1,0 +1,2 @@
+gauge rank 17; response per shape 0.4218; noise per shape [0.1261 0.1173 0.1342 0.1419]
+PR 20.7 n90 31 | Gaussian reference PR 57.4 n90 52

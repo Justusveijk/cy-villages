@@ -1,0 +1,10 @@
+[check] Fermat: sigma_FS=0.3739  sigma_balanced(k=4)=0.1343  iters=8
+base: sigma_FS=0.4146 sigma*=0.1511 iters=12 MC repeats=[0.1511 0.1519 0.155 ]
+{'eps': 0.4, 'rep': 0, 'dist': 0.3834, 'sigma_FS': 0.457, 'zero_shot': 0.2861, 'sigma_cold': 0.1541, 'sigma_warm': 0.1541, 'it_cold': 12, 'it_warm': 12, 'h_gap': 0.0001, 'init_gap': 0.3076} 137s
+{'eps': 0.4, 'rep': 1, 'dist': 0.3845, 'sigma_FS': 0.4567, 'zero_shot': 0.2737, 'sigma_cold': 0.1579, 'sigma_warm': 0.1579, 'it_cold': 13, 'it_warm': 12, 'h_gap': 0.0001, 'init_gap': 0.2936} 181s
+{'eps': 0.4, 'rep': 2, 'dist': 0.3873, 'sigma_FS': 0.4243, 'zero_shot': 0.2506, 'sigma_cold': 0.1553, 'sigma_warm': 0.1553, 'it_cold': 12, 'it_warm': 11, 'h_gap': 0.0001, 'init_gap': 0.257} 223s
+{'eps': 0.8, 'rep': 0, 'dist': 0.6755, 'sigma_FS': 0.3976, 'zero_shot': 0.3337, 'sigma_cold': 0.1463, 'sigma_warm': 0.1463, 'it_cold': 13, 'it_warm': 12, 'h_gap': 0.0, 'init_gap': 0.4108} 267s
+{'eps': 0.8, 'rep': 1, 'dist': 0.6822, 'sigma_FS': 0.4377, 'zero_shot': 0.3929, 'sigma_cold': 0.1557, 'sigma_warm': 0.1557, 'it_cold': 13, 'it_warm': 13, 'h_gap': 0.0, 'init_gap': 0.4791} 313s
+{'eps': 0.8, 'rep': 2, 'dist': 0.6558, 'sigma_FS': 0.4561, 'zero_shot': 0.4316, 'sigma_cold': 0.1535, 'sigma_warm': 0.1535, 'it_cold': 13, 'it_warm': 13, 'h_gap': 0.0, 'init_gap': 0.5129} 359s
+{'eps': 'null', 'rep': 0, 'dist': 0.0982, 'sigma_FS': 0.4176, 'zero_shot': 0.5337, 'sigma_cold': 0.1501, 'sigma_warm': 0.1501, 'it_cold': 12, 'it_warm': 13, 'h_gap': 0.0, 'init_gap': 0.6591} 403s
+wrote ../2026-12-17/donaldson_k4_eps04_08.csv
