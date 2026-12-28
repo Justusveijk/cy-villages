@@ -15,7 +15,9 @@ m2/m1 against the exact value, seeds 0 and 1:
 | village 1, distance 0.2 (0.5332 +- 0.0025) | village | -0.1, -0.2% | -0.1, -0.1% | **0.0, 0.0%** |
 | | scratch | +0.5, +0.3% | -0.2, -0.2% | **0.0, 0.0%** |
 
-The exact values themselves are uncertain by 0.3 to 0.5%, so agreement better than that has no meaning.
+Errors on these differences are 0.02 to 0.12% for S and 0.03 to 0.35% for P (`paired.py`, corrected 28 Dec after review). The exact values themselves are uncertain by 0.3 to 0.5%, but that error cancels here, because the finite-basis correction (`carry`) uses the same exact K. So these columns test the trained metric, not the exact value. At distance 0.5 the misses of S are therefore real, though below 1%.
+
+Without that correction the S ratios are 1.5 to 1.7%, 0.9 to 1.4% and 2.7% from exact on the three shapes in table order. A separate estimate with the true volume in the same basis is off by nearly the same amount (1.6, 0.6 and 2.7%), so most of that is the basis and not the metric.
 
 ## Against the plan
 - **S: repaired.** All 12 networks are within 1% of exact, and village and scratch differ by at most 0.5% in all six pairs. Largest miss over all ten ratios: 1.1%.

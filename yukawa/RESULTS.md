@@ -4,16 +4,16 @@ INCONCLUSIVE (village and scratch agree everywhere; both miss the exact value by
 
 28 Dec 2026. Z3 x Z3 quotient of the bicubic, standard embedding, 11 families. Work by Claude (AI) for Justus van Eijk. Kaggle 2x T4, 2 h 5 min. Plan: `PLAN.md`. Log: `results/kaggle_yukawa.log`.
 
-m2/m1, second-heaviest over heaviest family. Errors are Monte Carlo errors; they include the error on the exact value in the last two columns.
+m2/m1, second-heaviest over heaviest family. Errors are Monte Carlo errors. The last two columns compare on the same calibration, see Limits; the exact value's own error is in the third column.
 
 | target | seed | exact | village / scratch - 1 | village / exact - 1 | scratch / exact - 1 |
 |---|---|---|---|---|---|
-| village 0, distance 0.2 | 0 | 0.6856 +- 0.0020 | +0.20 +- 0.07% | +1.4 +- 0.4% | +1.2 +- 0.4% |
-| | 1 | | +0.29 +- 0.08% | +1.6 +- 0.4% | +1.3 +- 0.4% |
-| village 1, distance 0.2 | 0 | 0.5332 +- 0.0025 | -0.54 +- 0.07% | -0.1 +- 0.5% | +0.5 +- 0.5% |
-| | 1 | | -0.51 +- 0.05% | -0.2 +- 0.5% | +0.3 +- 0.5% |
-| village 0, distance 0.5 | 0 | 0.6398 +- 0.0027 | -0.10 +- 0.07% | **-8.5 +- 0.8%** | **-8.4 +- 0.8%** |
-| | 1 | | +0.16 +- 0.17% | **-9.2 +- 0.8%** | **-9.3 +- 0.9%** |
+| village 0, distance 0.2 | 0 | 0.6856 +- 0.0020 | +0.20 +- 0.07% | +1.4 +- 0.2% | +1.2 +- 0.2% |
+| | 1 | | +0.29 +- 0.08% | +1.6 +- 0.2% | +1.3 +- 0.2% |
+| village 1, distance 0.2 | 0 | 0.5332 +- 0.0025 | -0.54 +- 0.07% | -0.1 +- 0.2% | +0.5 +- 0.2% |
+| | 1 | | -0.51 +- 0.05% | -0.2 +- 0.2% | +0.3 +- 0.2% |
+| village 0, distance 0.5 | 0 | 0.6398 +- 0.0027 | -0.10 +- 0.07% | **-8.5 +- 0.7%** | **-8.4 +- 0.7%** |
+| | 1 | | +0.16 +- 0.17% | **-9.2 +- 0.7%** | **-9.3 +- 0.8%** |
 
 ## Against the plan
 - Village against scratch: within 1% in all six pairs. Over all ten ratios the largest difference is 1.4%.
@@ -44,6 +44,7 @@ A training set of 45,000 points has about 45 points in that region. Repair run: 
 ## Limits
 - A toy: 11 families, no Higgs selection, group E6. No claim about real particles.
 - In this model the metric enters only through its volume, because the rest is topological. A general model has more ways to go wrong.
-- The finite-basis error is divided out with route 3 (`carry`); without that the values move by 0.6 to 2.7%, the same way for village and scratch.
-- Point noise against exact is 0.4 to 0.9%, above the 0.5% the plan asked for in some rows.
+- The finite-basis error is divided out with route 3 (`carry`); without that the values move by 0.6 to 2.7%, the same way for village and scratch. The correction uses the exact K, so "against exact" tests the trained metric's volume and is not an independent check of the exact value. An error in the exact K mostly cancels in those columns (it adds at most 0.02%).
+- Corrected 28 Dec after review: the first version of the last two columns added the exact value's error as if it were independent, which made the errors too large. No central value or verdict changed.
+- Point noise against exact is 0.2 to 0.8%, above the 0.5% the plan asked for in some rows.
 - Literature check by search only (arxiv.org is blocked here): normalised couplings for the quintic, Tian-Yau and other shapes exist (2401.15078, 2407.13836, 2410.19728); none found for this quotient, and none on warm starts.

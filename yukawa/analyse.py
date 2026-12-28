@@ -5,8 +5,8 @@ def carry(Kg, KO, Kx): S = root(KO); I = np.linalg.inv(S); M = I@root(S@Kx@S)@I;
 def table(f):
     D = np.load(f); kr = D['ring']; q = lambda K: (lambda m: m/m[0])(exact.ratios(K, kr)); B = [D['exact_V'], D['exact_A'], D['exact_S'], D['exact_k']]; ke = lambda V, A, S, k: exact.assemble(V, A, S, k)[0]; Kx, Kxe = exact.jack(B, ke); rx, rxe = exact.jack(B, lambda *a: q(ke(*a)))
     out = {'exact': (rx, rxe)}
-    for i, n in enumerate(D['names']):                                             # route 2, with the error that route 3 shows on the same fresh points taken out
-        b = [D[k][i] for k in ('KO', 'Kg', 'VO', 'Vg')]; r2 = lambda KO, Kg, VO, Vg: carry(Kg/Vg, KO/VO, Kx); out[str(n)] = (*exact.jack(b, lambda *a: q(r2(*a))), *exact.jack(b, lambda *a: q(a[1]/a[3])), float(D['sigma'][i]), float(D['mineig'][i]))
+    for i, n in enumerate(D['names']):                                             # route 2, with the error that route 3 shows on the same fresh points taken out. Error: fresh points (e1) and the separate points behind Kx (e2)
+        b = [D[k][i] for k in ('KO', 'Kg', 'VO', 'Vg')]; r2 = lambda KO, Kg, VO, Vg: carry(Kg/Vg, KO/VO, Kx); m = [x.mean(0) for x in b]; r, e1 = exact.jack(b, lambda *a: q(r2(*a))); e2 = exact.jack(B, lambda *a: q(carry(m[1]/m[3], m[0]/m[2], ke(*a))))[1]; out[str(n)] = (r, np.hypot(e1, e2), *exact.jack(b, lambda *a: q(a[1]/a[3])), float(D['sigma'][i]), float(D['mineig'][i]))
     return D, Kx, Kxe, rx, rxe, out
 def report(f):
     D, Kx, Kxe, rx, rxe, o = table(f); q = lambda K: (lambda m: m/m[0])(exact.ratios(K, D['ring'])); Li = np.linalg.inv(np.linalg.cholesky(Kx)); ev = lambda K: np.linalg.eigvalsh(Li@K@Li.conj().T); B = [D['exact_V'], D['exact_k']]; km, ke = exact.jack(B, lambda V, k: k/V); s = np.vdot(D['ring'], km)/np.vdot(D['ring'], D['ring'])
