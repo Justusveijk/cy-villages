@@ -1,0 +1,76 @@
+88 runs; non-positive points in [] smallest eigenvalue 0.0209 ; errors in log: 0
+
+shape | start | distance | own ruler | level | steps scratch | steps start | R | never reached
+dir A stiffest 0.3     A 0.290 nan 0.0248 28.2 7.2 0.256 
+dir A random0 0.3      A 0.290 nan 0.0239 26.7 8.1 0.304 
+dir B stiffest 0.3     B 0.290 nan 0.0235 28.3 11.5 0.405 
+dir A softest 0.3      A 0.290 nan 0.0240 23.8 2.6 0.109 
+dir B softest 0.3      B 0.290 nan 0.0246 26.0 2.7 0.106 
+dir B random0 0.3      B 0.290 nan 0.0246 28.8 7.7 0.266 
+dir C stiffest 0.3     C 0.290 nan 0.0248 27.1 10.2 0.375 
+dir C softest 0.3      C 0.290 nan 0.0236 26.2 2.5 0.094 
+dir C random0 0.3      C 0.290 nan 0.0242 25.7 7.4 0.289 
+pair A D 0.1           A 0.107 0.083 0.0243 26.9 1.7 0.063 
+pair B D 0.1           B 0.107 0.095 0.0245 25.9 2.5 0.098 
+pair A B 0.1           A 0.108 0.098 0.0237 27.3 2.2 0.081 
+pair C B 0.1           C 0.110 0.082 0.0244 25.3 1.9 0.074 
+pair D C 0.1           D 0.110 0.080 0.0238 27.1 1.8 0.066 
+pair C A 0.1           C 0.110 0.085 0.0235 25.6 1.7 0.067 
+pair A D 0.3           A 0.370 0.285 0.0239 27.3 9.8 0.357 
+pair B D 0.3           B 0.376 0.328 0.0232 26.8 10.6 0.394 
+pair A B 0.3           A 0.382 0.341 0.0243 28.8 7.6 0.265 
+pair C B 0.3           C 0.391 0.288 0.0251 24.9 8.2 0.330 
+pair D C 0.3           D 0.395 0.283 0.0241 27.0 7.0 0.257 
+pair C A 0.3           C 0.396 0.299 0.0238 28.0 8.5 0.302 
+pair A D 0.5           A 0.679 0.500 0.0237 25.5 15.2 0.595 
+pair A D 0.5           D 0.679 0.471 0.0237 25.5 13.6 0.533 
+pair B D 0.5           B 0.694 0.578 0.0246 28.9 12.5 0.431 
+pair B D 0.5           D 0.694 0.558 0.0246 28.9 11.0 0.381 
+pair A B 0.5           A 0.709 0.603 0.0259 29.4 14.1 0.479 
+pair A B 0.5           B 0.709 0.530 0.0259 29.4 12.1 0.412 
+pair C B 0.5           C 0.733 0.513 0.0257 26.3 10.8 0.410 
+pair C B 0.5           B 0.733 0.591 0.0257 26.3 12.3 0.467 
+pair D C 0.5           D 0.745 0.504 0.0230 26.5 18.1 0.683 
+pair D C 0.5           C 0.745 0.555 0.0230 26.5 18.7 0.706 
+pair C A 0.5           C 0.748 0.534 0.0237 25.7 15.9 0.618 
+pair C A 0.5           A 0.748 0.597 0.0237 25.7 16.3 0.636 
+pair A D 0.3           D 0.971 0.626 0.0239 27.3 22.2 0.813 
+pair B D 0.3           D 0.993 0.738 0.0232 26.8 20.7 0.771 
+pair A B 0.3           B 1.015 0.699 0.0243 28.8 18.6 0.644 
+pair C B 0.3           B 1.051 0.775 0.0251 24.9 17.6 0.708 
+pair D C 0.3           C 1.070 0.725 0.0241 27.0 18.5 0.683 
+pair C A 0.3           A 1.074 0.780 0.0238 28.0 21.5 0.768 
+pair A D 0.1           D 1.194 0.707 0.0243 26.9 23.3 0.867 
+pair B D 0.1           D 1.218 0.827 0.0245 25.9 25.2 0.973 
+pair A B 0.1           B 1.242 0.778 0.0237 27.3 30.7 1.125 
+pair C B 0.1           B 1.281 0.853 0.0244 25.3 24.3 0.961 
+pair D C 0.1           B 1.298 0.882 0.0238 27.1 29.6 1.093  third village
+pair D C 0.1           C 1.301 0.793 0.0238 27.1 26.3 0.970 
+pair C A 0.1           A 1.306 0.852 0.0235 25.6 26.8 1.047 
+pair B D 0.1           A 1.324 0.914 0.0245 25.9 27.7 1.068  third village
+pair A D 0.1           B 1.325 0.795 0.0243 26.9 28.1 1.044  third village
+pair C B 0.1           D 1.371 0.741 0.0244 25.3 28.9 1.144  third village
+pair A B 0.1           C 1.390 0.785 0.0237 27.3 24.0 0.879  third village
+pair C A 0.1           D 1.391 0.720 0.0235 25.6 28.8 1.123  third village
+
+scratch repeats (steps seed 0, seed 1 to its own level, seed 1 to seed 0 level): [('pair A B 0.3', np.float64(28.8), np.float64(24.6), np.float64(23.5)), ('pair A D 0.3', np.float64(27.3), np.float64(26.5), np.float64(25.5)), ('pair C A 0.3', np.float64(28.0), np.float64(26.1), np.float64(28.8)), ('pair C B 0.3', np.float64(24.9), np.float64(23.7), np.float64(21.2)), ('pair B D 0.3', np.float64(26.8), np.float64(27.0), np.float64(27.3)), ('pair D C 0.3', np.float64(27.0), np.float64(26.5), np.float64(23.8))]
+one-run scatter of log(scratch steps): 0.053
+
+Part 1 training test, steps to level at distance 0.3:
+A {'softest': np.float64(2.6), 'random0': np.float64(8.1), 'stiffest': np.float64(7.2)} R {'softest': np.float64(0.109), 'random0': np.float64(0.304), 'stiffest': np.float64(0.256)}
+B {'softest': np.float64(2.7), 'random0': np.float64(7.7), 'stiffest': np.float64(11.5)} R {'softest': np.float64(0.106), 'random0': np.float64(0.266), 'stiffest': np.float64(0.405)}
+C {'softest': np.float64(2.5), 'random0': np.float64(7.4), 'stiffest': np.float64(10.2)} R {'softest': np.float64(0.094), 'random0': np.float64(0.289), 'stiffest': np.float64(0.375)}
+
+fits against d (36 transfers, 0 never reached): left-out RMS in log R {'constant': np.float64(0.853), 'power law': np.float64(0.174), 'saturating': np.float64(0.17)}
+  power law: parameters [-0.288  1.027] +- [0.035 0.035] left-out variance explained 0.96
+  saturating: parameters [25.48  25.784] +- [17246667.264 17246667.399] left-out variance explained 0.96
+    R = 116315924059.028 (1 - exp(-d/157659346940.363))
+  best saturating; shuffled distances fit as well in 0 of 1000
+  distance bins [0.11 0.38 0.72 1.03 1.26] mean R [0.074 0.314 0.518 0.729 0.987] log slopes [1.14 0.8  0.95 1.52]
+
+fits against ruler (36 transfers, 0 never reached): left-out RMS in log R {'constant': np.float64(0.853), 'power law': np.float64(0.2), 'saturating': np.float64(0.208)}
+  power law: parameters [0.087 1.097] +- [0.05  0.042] left-out variance explained 0.94
+  saturating: parameters [26.607 26.607] +- [16827755.043 16827754.974] left-out variance explained 0.94
+    R = 358991355782.888 (1 - exp(-d/359148499565.140))
+
+third-village null (R near, R third): [('pair A B 0.1', np.float64(0.081), np.float64(0.879)), ('pair C A 0.1', np.float64(0.067), np.float64(1.123)), ('pair A D 0.1', np.float64(0.063), np.float64(1.044)), ('pair C B 0.1', np.float64(0.074), np.float64(1.144)), ('pair B D 0.1', np.float64(0.098), np.float64(1.068)), ('pair D C 0.1', np.float64(0.066), np.float64(1.093))]
