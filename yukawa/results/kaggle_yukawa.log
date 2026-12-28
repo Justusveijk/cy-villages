@@ -1,0 +1,165 @@
+GPU 0: Tesla T4 (UUID: GPU-219b7fc2-5503-4f03-dff7-6cc040092f33)
+GPU 1: Tesla T4 (UUID: GPU-75d88ec1-73b6-88d7-0442-be0323dc6439)
+fbdbc242f1f9f9b11467f9a0f755d06bbbbf8d8c
+[CudaDevice(id=0), CudaDevice(id=1)]
+TRAIN c0 scratch seed 0 seconds 396 curve 0.35494 0.35810 0.22323 0.18262 0.15753 0.12004 0.11168 0.08310 0.06463 0.05726 0.05114 0.04774 0.04175 0.03591 0.03546 0.03119 0.02953 0.02877 0.02790 0.02673 0.02617 0.02547 0.02440 0.02397 0.02358 0.02270 0.02227 0.02203 0.02177 0.02112 0.02086 0.02069 0.02042 0.02004 0.01983 0.01969 0.01959
+TRAIN c1 scratch seed 0 seconds 469 curve 0.40930 0.37123 0.21653 0.19260 0.18295 0.12273 0.10159 0.08782 0.07071 0.06300 0.04837 0.04468 0.03629 0.03290 0.03202 0.02894 0.02750 0.02687 0.02480 0.02399 0.02352 0.02219 0.02162 0.02131 0.02110 0.02081 0.02025 0.01998 0.01958 0.01911 0.01886 0.01870 0.01859 0.01839 0.01820 0.01807 0.01799
+TRAIN c0 scratch seed 1 seconds 388 curve 0.35593 0.35359 0.29494 0.27743 0.22237 0.14537 0.09108 0.08690 0.05606 0.04361 0.04270 0.03669 0.03373 0.03301 0.03005 0.02904 0.02832 0.02664 0.02600 0.02563 0.02497 0.02421 0.02379 0.02332 0.02266 0.02235 0.02183 0.02134 0.02109 0.02093 0.02072 0.02040 0.02021 0.02008 0.01999 0.01979 0.01959
+### train.py c0 gpu 0 exit 0 (884s)
+E1228 00:03:20.129568     500 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN c1 scratch seed 1 seconds 466 curve 0.41103 0.38678 0.24972 0.18274 0.17781 0.11689 0.10290 0.08495 0.08431 0.07199 0.07125 0.05913 0.05260 0.04211 0.03831 0.03587 0.03169 0.02959 0.02740 0.02540 0.02473 0.02402 0.02285 0.02232 0.02209 0.02111 0.02070 0.02047 0.02016 0.01967 0.01947 0.01930 0.01898 0.01865 0.01844 0.01830 0.01821
+### train.py c1 gpu 1 exit 0 (1036s)
+TRAIN c0_0.2 scratch seed 0 seconds 394 curve 0.36020 0.31075 0.20708 0.16595 0.13571 0.12913 0.10685 0.10308 0.07574 0.06022 0.05604 0.04934 0.04837 0.04184 0.03851 0.03756 0.03421 0.03303 0.03210 0.03027 0.02932 0.02873 0.02707 0.02632 0.02588 0.02543 0.02461 0.02423 0.02390 0.02310 0.02272 0.02250 0.02210 0.02175 0.02158 0.02146 0.02116
+TRAIN c1_0.2 scratch seed 0 seconds 474 curve 0.39996 0.40687 0.23732 0.18617 0.16164 0.13973 0.10792 0.09723 0.08798 0.07617 0.06656 0.06336 0.04582 0.03904 0.03579 0.03508 0.03198 0.03085 0.02982 0.02819 0.02730 0.02680 0.02634 0.02512 0.02454 0.02411 0.02305 0.02254 0.02222 0.02176 0.02118 0.02086 0.02067 0.02046 0.02005 0.01984 0.01968
+TRAIN c0_0.2 village seed 0 seconds 386 curve 0.07925 0.02668 0.02358 0.02231 0.02145 0.02069 0.02052 0.01955 0.01940 0.01933 0.01917 0.01900 0.01892 0.01886 0.01882 0.01870 0.01861 0.01855 0.01851 0.01848 0.01837 0.01830 0.01826 0.01822 0.01820 0.01813 0.01809 0.01807 0.01805 0.01804 0.01799 0.01796 0.01794 0.01792 0.01791 0.01787 0.01784
+TRAIN c1_0.2 village seed 0 seconds 466 curve 0.11097 0.03712 0.02837 0.02501 0.02257 0.02100 0.02113 0.01903 0.01860 0.01843 0.01816 0.01779 0.01762 0.01751 0.01744 0.01726 0.01710 0.01701 0.01694 0.01690 0.01679 0.01668 0.01662 0.01658 0.01655 0.01646 0.01639 0.01635 0.01632 0.01630 0.01623 0.01618 0.01615 0.01612 0.01611 0.01605 0.01601
+TRAIN c0_0.2 scratch seed 1 seconds 385 curve 0.36142 0.35975 0.29930 0.25309 0.20044 0.14958 0.10733 0.10576 0.06855 0.05121 0.04751 0.04031 0.03571 0.03443 0.03141 0.03017 0.02967 0.02753 0.02679 0.02610 0.02485 0.02434 0.02406 0.02304 0.02254 0.02225 0.02205 0.02180 0.02139 0.02129 0.02112 0.02105 0.02086 0.02070 0.02060 0.02054 0.02038
+TRAIN c0_0.2 village seed 1 seconds 386 curve 0.07961 0.02715 0.02398 0.02244 0.02149 0.02091 0.02066 0.01977 0.02006 0.01935 0.01915 0.01907 0.01902 0.01893 0.01877 0.01870 0.01865 0.01862 0.01850 0.01843 0.01838 0.01835 0.01832 0.01824 0.01818 0.01813 0.01810 0.01807 0.01801 0.01796 0.01793 0.01791 0.01790 0.01785 0.01782 0.01780 0.01779
+### train.py c0_0.2 gpu 0 exit 0 (2457s)
+TRAIN c1_0.2 scratch seed 1 seconds 467 curve 0.40167 0.37272 0.25489 0.17207 0.13236 0.12234 0.09693 0.08029 0.07085 0.06497 0.06161 0.04776 0.04289 0.04086 0.03621 0.03486 0.03067 0.02926 0.02861 0.02619 0.02536 0.02474 0.02316 0.02254 0.02219 0.02112 0.02065 0.02043 0.01954 0.01919 0.01899 0.01885 0.01858 0.01835 0.01821 0.01812 0.01805
+ring: smallest eigenvalues -1.1e-15 6.9e-04 (one zero expected)
+TRAIN c1_0.2 village seed 1 seconds 465 curve 0.11056 0.03630 0.02762 0.02418 0.02198 0.02057 0.02004 0.01838 0.01788 0.01767 0.01739 0.01704 0.01690 0.01683 0.01679 0.01665 0.01657 0.01651 0.01649 0.01647 0.01639 0.01634 0.01631 0.01630 0.01628 0.01622 0.01618 0.01616 0.01614 0.01613 0.01607 0.01604 0.01601 0.01599 0.01598 0.01593 0.01590
+### train.py c1_0.2 gpu 1 exit 0 (2930s)
+ring: smallest eigenvalues -1.1e-15 1.8e-03 (one zero expected)
+fit (2, 1631, 11) (810s)
+evaluated (901s)
+fit (2, 1631, 11) (907s)
+evaluated (1001s)
+exact (1606s)
+printed (1613s)
+/kaggle/working/nets/yukawa_c0_0.2.npz 
+kappa integral against ring: rms difference/size 0.4726 pull 0.51
+exact ratios m_k/m1 [0.68562 0.47742 0.45915 0.4194  0.32402 0.27569 0.22364 0.18491 0.11209
+ 0.10301] 
+             errors [0.00199 0.00111 0.00134 0.00195 0.00093 0.00071 0.00056 0.00042 0.00027
+ 0.00025]
+untrained      sigma 0.3207 min-eig 0.0365 non-positive 0 m2/m1 0.60511 +- 0.00462 (-11.74% of exact)  worst ratio 46.76%  uncorrected 0.58920  route 3/exact 1.021 to 1.194
+scratch_0_1    sigma 0.2994 min-eig 0.0350 non-positive 0 m2/m1 0.62295 +- 0.00423 (-9.14% of exact)  worst ratio 41.25%  uncorrected 0.60512  route 3/exact 1.029 to 1.202
+scratch_0_16   sigma 0.0388 min-eig 0.0313 non-positive 0 m2/m1 0.69171 +- 0.00228 (+0.89% of exact)  worst ratio 9.49%  uncorrected 0.67598  route 3/exact 1.023 to 1.191
+scratch_0_2    sigma 0.2096 min-eig 0.0364 non-positive 0 m2/m1 0.64479 +- 0.00412 (-5.95% of exact)  worst ratio 36.45%  uncorrected 0.62716  route 3/exact 1.023 to 1.192
+scratch_0_36   sigma 0.0239 min-eig 0.0312 non-positive 0 m2/m1 0.69406 +- 0.00145 (+1.23% of exact)  worst ratio 3.99%  uncorrected 0.68031  route 3/exact 1.023 to 1.192
+scratch_0_4    sigma 0.1483 min-eig 0.0371 non-positive 0 m2/m1 0.66703 +- 0.00390 (-2.71% of exact)  worst ratio 29.17%  uncorrected 0.64888  route 3/exact 1.023 to 1.192
+scratch_0_8    sigma 0.0852 min-eig 0.0332 non-positive 0 m2/m1 0.67934 +- 0.00305 (-0.92% of exact)  worst ratio 18.77%  uncorrected 0.66213  route 3/exact 1.023 to 1.191
+scratch_1_1    sigma 0.3294 min-eig 0.0313 non-positive 0 m2/m1 0.60697 +- 0.00473 (-11.47% of exact)  worst ratio 45.97%  uncorrected 0.59013  route 3/exact 1.026 to 1.199
+scratch_1_16   sigma 0.0333 min-eig 0.0316 non-positive 0 m2/m1 0.69212 +- 0.00198 (+0.95% of exact)  worst ratio 7.58%  uncorrected 0.67718  route 3/exact 1.023 to 1.191
+scratch_1_2    sigma 0.2834 min-eig 0.0286 non-positive 0 m2/m1 0.62698 +- 0.00447 (-8.55% of exact)  worst ratio 40.85%  uncorrected 0.61044  route 3/exact 1.027 to 1.197
+scratch_1_36   sigma 0.0233 min-eig 0.0314 non-positive 0 m2/m1 0.69447 +- 0.00152 (+1.29% of exact)  worst ratio 3.63%  uncorrected 0.68087  route 3/exact 1.023 to 1.191
+scratch_1_4    sigma 0.2064 min-eig 0.0340 non-positive 0 m2/m1 0.66884 +- 0.00345 (-2.45% of exact)  worst ratio 26.28%  uncorrected 0.65009  route 3/exact 1.029 to 1.200
+scratch_1_8    sigma 0.0752 min-eig 0.0326 non-positive 0 m2/m1 0.68699 +- 0.00262 (+0.20% of exact)  worst ratio 13.67%  uncorrected 0.67058  route 3/exact 1.024 to 1.192
+village_0_0    sigma 0.0828 min-eig 0.0327 non-positive 0 m2/m1 0.70995 +- 0.00196 (+3.55% of exact)  worst ratio 6.73%  uncorrected 0.69439  route 3/exact 1.023 to 1.193
+village_0_1    sigma 0.0307 min-eig 0.0320 non-positive 0 m2/m1 0.70477 +- 0.00166 (+2.79% of exact)  worst ratio 4.35%  uncorrected 0.69018  route 3/exact 1.023 to 1.191
+village_0_16   sigma 0.0209 min-eig 0.0312 non-positive 0 m2/m1 0.69602 +- 0.00142 (+1.52% of exact)  worst ratio 2.95%  uncorrected 0.68267  route 3/exact 1.023 to 1.191
+village_0_2    sigma 0.0271 min-eig 0.0318 non-positive 0 m2/m1 0.70114 +- 0.00165 (+2.26% of exact)  worst ratio 4.53%  uncorrected 0.68670  route 3/exact 1.023 to 1.191
+village_0_36   sigma 0.0199 min-eig 0.0312 non-positive 0 m2/m1 0.69547 +- 0.00138 (+1.44% of exact)  worst ratio 2.65%  uncorrected 0.68232  route 3/exact 1.023 to 1.191
+village_0_4    sigma 0.0244 min-eig 0.0316 non-positive 0 m2/m1 0.69875 +- 0.00161 (+1.91% of exact)  worst ratio 4.31%  uncorrected 0.68454  route 3/exact 1.023 to 1.191
+village_0_8    sigma 0.0220 min-eig 0.0314 non-positive 0 m2/m1 0.69630 +- 0.00146 (+1.56% of exact)  worst ratio 3.53%  uncorrected 0.68262  route 3/exact 1.023 to 1.191
+village_1_0    sigma 0.0827 min-eig 0.0329 non-positive 0 m2/m1 0.71063 +- 0.00209 (+3.65% of exact)  worst ratio 6.67%  uncorrected 0.69518  route 3/exact 1.023 to 1.193
+village_1_1    sigma 0.0308 min-eig 0.0317 non-positive 0 m2/m1 0.70736 +- 0.00180 (+3.17% of exact)  worst ratio 4.44%  uncorrected 0.69281  route 3/exact 1.023 to 1.191
+village_1_16   sigma 0.0212 min-eig 0.0312 non-positive 0 m2/m1 0.69738 +- 0.00143 (+1.72% of exact)  worst ratio 3.07%  uncorrected 0.68392  route 3/exact 1.023 to 1.191
+village_1_2    sigma 0.0274 min-eig 0.0315 non-positive 0 m2/m1 0.70484 +- 0.00174 (+2.80% of exact)  worst ratio 4.27%  uncorrected 0.69054  route 3/exact 1.023 to 1.191
+village_1_36   sigma 0.0202 min-eig 0.0314 non-positive 0 m2/m1 0.69650 +- 0.00139 (+1.59% of exact)  worst ratio 2.77%  uncorrected 0.68320  route 3/exact 1.023 to 1.191
+village_1_4    sigma 0.0247 min-eig 0.0315 non-positive 0 m2/m1 0.70270 +- 0.00166 (+2.49% of exact)  worst ratio 3.94%  uncorrected 0.68860  route 3/exact 1.023 to 1.191
+village_1_8    sigma 0.0228 min-eig 0.0312 non-positive 0 m2/m1 0.69954 +- 0.00150 (+2.03% of exact)  worst ratio 3.30%  uncorrected 0.68593  route 3/exact 1.023 to 1.191
+unsolved forms [0.6504 0.4394 0.4358] K/exact [1.248 1.938]
+LARGER BASIS 2927 columns
+/kaggle/working/nets/larger_c0_0.2.npz 
+kappa integral against ring: rms difference/size 0.4726 pull 0.51
+exact ratios m_k/m1 [0.68562 0.47742 0.45915 0.4194  0.32402 0.27569 0.22364 0.18491 0.11209
+ 0.10301] 
+             errors [0.00199 0.00111 0.00134 0.00195 0.00093 0.00071 0.00056 0.00042 0.00027
+ 0.00025]
+untrained      sigma 0.3207 min-eig 0.0365 non-positive 0 m2/m1 0.60401 +- 0.00465 (-11.90% of exact)  worst ratio 46.63%  uncorrected 0.58930  route 3/exact 1.013 to 1.172
+scratch_0_36   sigma 0.0239 min-eig 0.0312 non-positive 0 m2/m1 0.69368 +- 0.00143 (+1.18% of exact)  worst ratio 3.95%  uncorrected 0.68157  route 3/exact 1.015 to 1.170
+village_0_36   sigma 0.0199 min-eig 0.0312 non-positive 0 m2/m1 0.69518 +- 0.00136 (+1.39% of exact)  worst ratio 2.63%  uncorrected 0.68365  route 3/exact 1.015 to 1.170
+unsolved forms [0.6504 0.4394 0.4358] K/exact [1.248 1.938]
+larger basis (2112s)
+### yukawa.py c0_0.2 gpu 0 exit 0 (4572s)
+exact (1670s)
+printed (1676s)
+/kaggle/working/nets/yukawa_c1_0.2.npz 
+kappa integral against ring: rms difference/size 1.4649 pull 1.17
+exact ratios m_k/m1 [0.53324 0.39486 0.3425  0.31309 0.24258 0.21847 0.15857 0.13071 0.10758
+ 0.04387] 
+             errors [0.00247 0.00103 0.00124 0.00127 0.00093 0.00068 0.00055 0.00046 0.00042
+ 0.00018]
+untrained      sigma 0.3484 min-eig 0.0368 non-positive 0 m2/m1 0.39903 +- 0.00328 (-25.17% of exact)  worst ratio 50.92%  uncorrected 0.40891  route 3/exact 1.008 to 1.110
+scratch_0_1    sigma 0.3681 min-eig 0.0287 non-positive 0 m2/m1 0.41726 +- 0.00352 (-21.75% of exact)  worst ratio 45.05%  uncorrected 0.42591  route 3/exact 1.022 to 1.124
+scratch_0_16   sigma 0.0360 min-eig 0.0333 non-positive 0 m2/m1 0.53254 +- 0.00121 (-0.13% of exact)  worst ratio 4.48%  uncorrected 0.54665  route 3/exact 1.011 to 1.111
+scratch_0_2    sigma 0.2248 min-eig 0.0358 non-positive 0 m2/m1 0.44974 +- 0.00304 (-15.66% of exact)  worst ratio 35.78%  uncorrected 0.46067  route 3/exact 1.011 to 1.111
+scratch_0_36   sigma 0.0220 min-eig 0.0336 non-positive 0 m2/m1 0.53578 +- 0.00083 (+0.48% of exact)  worst ratio 1.41%  uncorrected 0.55015  route 3/exact 1.011 to 1.111
+scratch_0_4    sigma 0.1657 min-eig 0.0338 non-positive 0 m2/m1 0.48633 +- 0.00257 (-8.80% of exact)  worst ratio 24.57%  uncorrected 0.49849  route 3/exact 1.012 to 1.112
+scratch_0_8    sigma 0.0947 min-eig 0.0334 non-positive 0 m2/m1 0.50802 +- 0.00217 (-4.73% of exact)  worst ratio 14.87%  uncorrected 0.52114  route 3/exact 1.012 to 1.111
+scratch_1_1    sigma 0.3304 min-eig 0.0346 non-positive 0 m2/m1 0.40576 +- 0.00331 (-23.91% of exact)  worst ratio 48.57%  uncorrected 0.41568  route 3/exact 1.010 to 1.111
+scratch_1_16   sigma 0.0350 min-eig 0.0334 non-positive 0 m2/m1 0.53160 +- 0.00128 (-0.31% of exact)  worst ratio 3.87%  uncorrected 0.54577  route 3/exact 1.012 to 1.111
+scratch_1_2    sigma 0.2474 min-eig 0.0364 non-positive 0 m2/m1 0.42467 +- 0.00276 (-20.36% of exact)  worst ratio 38.82%  uncorrected 0.43495  route 3/exact 1.015 to 1.114
+scratch_1_36   sigma 0.0200 min-eig 0.0336 non-positive 0 m2/m1 0.53462 +- 0.00078 (+0.26% of exact)  worst ratio 1.18%  uncorrected 0.54899  route 3/exact 1.011 to 1.111
+scratch_1_4    sigma 0.1397 min-eig 0.0354 non-positive 0 m2/m1 0.50886 +- 0.00261 (-4.57% of exact)  worst ratio 19.83%  uncorrected 0.52179  route 3/exact 1.012 to 1.112
+scratch_1_8    sigma 0.0807 min-eig 0.0332 non-positive 0 m2/m1 0.53996 +- 0.00206 (+1.26% of exact)  worst ratio 7.53%  uncorrected 0.55398  route 3/exact 1.012 to 1.112
+village_0_0    sigma 0.1204 min-eig 0.0335 non-positive 0 m2/m1 0.52779 +- 0.00192 (-1.02% of exact)  worst ratio 14.90%  uncorrected 0.54139  route 3/exact 1.011 to 1.110
+village_0_1    sigma 0.0426 min-eig 0.0333 non-positive 0 m2/m1 0.53624 +- 0.00111 (+0.56% of exact)  worst ratio 2.87%  uncorrected 0.55062  route 3/exact 1.012 to 1.112
+village_0_16   sigma 0.0191 min-eig 0.0336 non-positive 0 m2/m1 0.53302 +- 0.00080 (-0.04% of exact)  worst ratio 1.45%  uncorrected 0.54738  route 3/exact 1.011 to 1.111
+village_0_2    sigma 0.0324 min-eig 0.0336 non-positive 0 m2/m1 0.53721 +- 0.00108 (+0.74% of exact)  worst ratio 2.12%  uncorrected 0.55173  route 3/exact 1.012 to 1.111
+village_0_36   sigma 0.0179 min-eig 0.0337 non-positive 0 m2/m1 0.53289 +- 0.00078 (-0.07% of exact)  worst ratio 1.26%  uncorrected 0.54726  route 3/exact 1.011 to 1.111
+village_0_4    sigma 0.0260 min-eig 0.0335 non-positive 0 m2/m1 0.53474 +- 0.00103 (+0.28% of exact)  worst ratio 2.14%  uncorrected 0.54916  route 3/exact 1.011 to 1.111
+village_0_8    sigma 0.0209 min-eig 0.0335 non-positive 0 m2/m1 0.53322 +- 0.00085 (-0.00% of exact)  worst ratio 1.66%  uncorrected 0.54758  route 3/exact 1.011 to 1.111
+village_1_0    sigma 0.1201 min-eig 0.0336 non-positive 0 m2/m1 0.52865 +- 0.00187 (-0.86% of exact)  worst ratio 14.70%  uncorrected 0.54229  route 3/exact 1.011 to 1.110
+village_1_1    sigma 0.0421 min-eig 0.0333 non-positive 0 m2/m1 0.53926 +- 0.00115 (+1.13% of exact)  worst ratio 2.13%  uncorrected 0.55380  route 3/exact 1.012 to 1.112
+village_1_16   sigma 0.0188 min-eig 0.0335 non-positive 0 m2/m1 0.53167 +- 0.00084 (-0.29% of exact)  worst ratio 1.74%  uncorrected 0.54602  route 3/exact 1.011 to 1.111
+village_1_2    sigma 0.0321 min-eig 0.0334 non-positive 0 m2/m1 0.53690 +- 0.00104 (+0.69% of exact)  worst ratio 2.26%  uncorrected 0.55146  route 3/exact 1.012 to 1.112
+village_1_36   sigma 0.0175 min-eig 0.0338 non-positive 0 m2/m1 0.53192 +- 0.00078 (-0.25% of exact)  worst ratio 1.47%  uncorrected 0.54627  route 3/exact 1.011 to 1.111
+village_1_4    sigma 0.0255 min-eig 0.0335 non-positive 0 m2/m1 0.53264 +- 0.00106 (-0.11% of exact)  worst ratio 2.62%  uncorrected 0.54703  route 3/exact 1.011 to 1.111
+village_1_8    sigma 0.0206 min-eig 0.0336 non-positive 0 m2/m1 0.53185 +- 0.00092 (-0.26% of exact)  worst ratio 2.11%  uncorrected 0.54621  route 3/exact 1.011 to 1.111
+unsolved forms [0.5189 0.3555 0.2982] K/exact [1.289 2.115]
+### yukawa.py c1_0.2 gpu 1 exit 0 (4610s)
+TRAIN c0_0.5 scratch seed 0 seconds 397 curve 0.39381 0.32720 0.22960 0.17473 0.14952 0.14290 0.11047 0.10096 0.07820 0.06485 0.05621 0.04723 0.04503 0.03814 0.03821 0.03262 0.03048 0.02995 0.02718 0.02627 0.02574 0.02426 0.02356 0.02316 0.02269 0.02199 0.02170 0.02136 0.02079 0.02051 0.02033 0.02021 0.02012 0.01993 0.01972 0.01960 0.01951
+TRAIN c0_0.5 village seed 0 seconds 388 curve 0.21190 0.06651 0.03969 0.03312 0.02930 0.02714 0.02691 0.02286 0.02198 0.02164 0.02144 0.02103 0.02071 0.02054 0.02043 0.02014 0.01994 0.01984 0.01976 0.01971 0.01955 0.01944 0.01937 0.01931 0.01927 0.01916 0.01906 0.01901 0.01897 0.01894 0.01883 0.01877 0.01872 0.01869 0.01867 0.01857 0.01853
+TRAIN c0_0.5 scratch seed 1 seconds 387 curve 0.39459 0.38485 0.29985 0.26546 0.23703 0.15175 0.09491 0.08965 0.05842 0.04417 0.04294 0.03734 0.03446 0.03333 0.03083 0.02986 0.02933 0.02890 0.02760 0.02717 0.02665 0.02567 0.02516 0.02491 0.02433 0.02390 0.02367 0.02353 0.02324 0.02284 0.02259 0.02240 0.02208 0.02170 0.02150 0.02136 0.02112
+TRAIN c0_0.5 village seed 1 seconds 388 curve 0.21212 0.06443 0.04064 0.03364 0.02980 0.02761 0.02731 0.02334 0.02253 0.02222 0.02126 0.02089 0.02070 0.02058 0.02021 0.01997 0.01983 0.01972 0.01965 0.01942 0.01929 0.01921 0.01915 0.01911 0.01898 0.01890 0.01884 0.01881 0.01878 0.01870 0.01865 0.01861 0.01859 0.01857 0.01851 0.01848 0.01846
+### train.py c0_0.5 gpu 0 exit 0 (6156s)
+ring: smallest eigenvalues -1.7e-16 5.1e-04 (one zero expected)
+fit (2, 1631, 11) (682s)
+evaluated (769s)
+exact (1357s)
+printed (1363s)
+/kaggle/working/nets/yukawa_c0_0.5.npz 
+kappa integral against ring: rms difference/size 0.5892 pull 0.99
+exact ratios m_k/m1 [0.63978 0.33418 0.27882 0.21861 0.16772 0.14609 0.12251 0.1032  0.08105
+ 0.04394] 
+             errors [0.00267 0.00168 0.00161 0.00097 0.00075 0.00073 0.00058 0.00046 0.00037
+ 0.00019]
+untrained      sigma 0.3448 min-eig 0.0363 non-positive 0 m2/m1 0.52548 +- 0.00826 (-17.87% of exact)  worst ratio 55.95%  uncorrected 0.52204  route 3/exact 1.011 to 1.131
+scratch_0_1    sigma 0.3011 min-eig 0.0360 non-positive 0 m2/m1 0.53290 +- 0.00833 (-16.71% of exact)  worst ratio 53.89%  uncorrected 0.52951  route 3/exact 1.013 to 1.133
+scratch_0_16   sigma 0.0358 min-eig 0.0311 non-positive 0 m2/m1 0.57510 +- 0.00573 (-10.11% of exact)  worst ratio 18.15%  uncorrected 0.57176  route 3/exact 1.013 to 1.135
+scratch_0_2    sigma 0.2254 min-eig 0.0346 non-positive 0 m2/m1 0.52633 +- 0.00830 (-17.73% of exact)  worst ratio 48.92%  uncorrected 0.52308  route 3/exact 1.012 to 1.132
+scratch_0_36   sigma 0.0232 min-eig 0.0310 non-positive 0 m2/m1 0.58617 +- 0.00470 (-8.38% of exact)  worst ratio 12.64%  uncorrected 0.58273  route 3/exact 1.013 to 1.135
+scratch_0_4    sigma 0.1590 min-eig 0.0322 non-positive 0 m2/m1 0.51736 +- 0.00792 (-19.13% of exact)  worst ratio 42.50%  uncorrected 0.51409  route 3/exact 1.013 to 1.133
+scratch_0_8    sigma 0.0892 min-eig 0.0317 non-positive 0 m2/m1 0.54274 +- 0.00733 (-15.17% of exact)  worst ratio 30.88%  uncorrected 0.53935  route 3/exact 1.014 to 1.134
+scratch_1_1    sigma 0.3564 min-eig 0.0319 non-positive 0 m2/m1 0.54655 +- 0.00821 (-14.57% of exact)  worst ratio 53.90%  uncorrected 0.54274  route 3/exact 1.020 to 1.140
+scratch_1_16   sigma 0.0348 min-eig 0.0315 non-positive 0 m2/m1 0.57030 +- 0.00561 (-10.86% of exact)  worst ratio 18.30%  uncorrected 0.56690  route 3/exact 1.013 to 1.135
+scratch_1_2    sigma 0.2870 min-eig 0.0322 non-positive 0 m2/m1 0.53024 +- 0.00849 (-17.12% of exact)  worst ratio 48.07%  uncorrected 0.52594  route 3/exact 1.020 to 1.140
+scratch_1_36   sigma 0.0250 min-eig 0.0314 non-positive 0 m2/m1 0.58007 +- 0.00492 (-9.33% of exact)  worst ratio 14.03%  uncorrected 0.57670  route 3/exact 1.013 to 1.135
+scratch_1_4    sigma 0.2390 min-eig 0.0261 non-positive 0 m2/m1 0.51596 +- 0.00810 (-19.35% of exact)  worst ratio 35.86%  uncorrected 0.51406  route 3/exact 1.027 to 1.145
+scratch_1_8    sigma 0.0659 min-eig 0.0303 non-positive 0 m2/m1 0.55960 +- 0.00684 (-12.53% of exact)  worst ratio 24.24%  uncorrected 0.55623  route 3/exact 1.014 to 1.135
+village_0_0    sigma 0.2178 min-eig 0.0324 non-positive 0 m2/m1 0.48433 +- 0.00604 (-24.30% of exact)  worst ratio 34.11%  uncorrected 0.48107  route 3/exact 1.014 to 1.139
+village_0_1    sigma 0.0736 min-eig 0.0327 non-positive 0 m2/m1 0.53488 +- 0.00571 (-16.40% of exact)  worst ratio 23.04%  uncorrected 0.53183  route 3/exact 1.013 to 1.136
+village_0_16   sigma 0.0236 min-eig 0.0310 non-positive 0 m2/m1 0.58360 +- 0.00475 (-8.78% of exact)  worst ratio 13.31%  uncorrected 0.58020  route 3/exact 1.013 to 1.135
+village_0_2    sigma 0.0460 min-eig 0.0319 non-positive 0 m2/m1 0.55987 +- 0.00551 (-12.49% of exact)  worst ratio 19.27%  uncorrected 0.55662  route 3/exact 1.013 to 1.136
+village_0_36   sigma 0.0218 min-eig 0.0311 non-positive 0 m2/m1 0.58557 +- 0.00457 (-8.47% of exact)  worst ratio 12.49%  uncorrected 0.58214  route 3/exact 1.013 to 1.135
+village_0_4    sigma 0.0346 min-eig 0.0314 non-positive 0 m2/m1 0.57062 +- 0.00540 (-10.81% of exact)  worst ratio 17.22%  uncorrected 0.56726  route 3/exact 1.013 to 1.135
+village_0_8    sigma 0.0261 min-eig 0.0309 non-positive 0 m2/m1 0.57954 +- 0.00494 (-9.42% of exact)  worst ratio 14.66%  uncorrected 0.57615  route 3/exact 1.013 to 1.135
+village_1_0    sigma 0.2175 min-eig 0.0326 non-positive 0 m2/m1 0.48206 +- 0.00595 (-24.65% of exact)  worst ratio 34.36%  uncorrected 0.47873  route 3/exact 1.014 to 1.139
+village_1_1    sigma 0.0735 min-eig 0.0321 non-positive 0 m2/m1 0.52283 +- 0.00584 (-18.28% of exact)  worst ratio 23.91%  uncorrected 0.51973  route 3/exact 1.013 to 1.136
+village_1_16   sigma 0.0235 min-eig 0.0312 non-positive 0 m2/m1 0.57877 +- 0.00430 (-9.54% of exact)  worst ratio 13.58%  uncorrected 0.57532  route 3/exact 1.013 to 1.135
+village_1_2    sigma 0.0472 min-eig 0.0316 non-positive 0 m2/m1 0.55061 +- 0.00577 (-13.94% of exact)  worst ratio 20.83%  uncorrected 0.54734  route 3/exact 1.013 to 1.135
+village_1_36   sigma 0.0219 min-eig 0.0312 non-positive 0 m2/m1 0.58097 +- 0.00419 (-9.19% of exact)  worst ratio 12.87%  uncorrected 0.57756  route 3/exact 1.013 to 1.135
+village_1_4    sigma 0.0356 min-eig 0.0317 non-positive 0 m2/m1 0.56542 +- 0.00533 (-11.62% of exact)  worst ratio 17.82%  uncorrected 0.56206  route 3/exact 1.013 to 1.135
+village_1_8    sigma 0.0267 min-eig 0.0314 non-positive 0 m2/m1 0.57383 +- 0.00474 (-10.31% of exact)  worst ratio 15.09%  uncorrected 0.57043  route 3/exact 1.013 to 1.135
+unsolved forms [0.5647 0.2767 0.2346] K/exact [1.136 1.932]
+### yukawa.py c0_0.5 gpu 0 exit 0 (7523s)
+DONE (7523s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 284293 bytes to __results__.html

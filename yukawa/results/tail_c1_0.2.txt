@@ -1,0 +1,10 @@
+ring: smallest eigenvalues 1.8e-15 1.8e-03 (one zero expected)
+c1_0.2 300000 uniform points: smallest |dp|^2 over median 9.2e-02
+share of points | volume of metric / true volume, mean and rms error | share of true volume, of trace K, of K[H,H]
+0 to 1e-05 (29 pts): 0.833 0.185 | 0.0003 0.0177 0.0330
+1e-05 to 0.0001 (62 pts): 0.884 0.138 | 0.0009 0.0272 0.0412
+0.0001 to 0.001 (240 pts): 0.937 0.090 | 0.0047 0.0654 0.0955
+0.001 to 0.01 (1068 pts): 0.984 0.050 | 0.0306 0.1631 0.1989
+0.01 to 0.1 (3981 pts): 1.001 0.031 | 0.1708 0.3071 0.3106
+0.1 to 1 (14620 pts): 1.001 0.020 | 0.7926 0.4195 0.3208
+m2/m1, first order: true volume 0.5378  metric volume 0.5347  metric volume but true below the 0.1%, 1%, 10% quantile [np.float64(0.5411), np.float64(0.5381), np.float64(0.5378)]
