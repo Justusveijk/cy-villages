@@ -1,0 +1,9 @@
+yukawa_c0_0.2.npz exact m2/m1 0.6856 +- 0.0020  volume Omega, finite basis 0.6748 +- 0.0081
+  seed 0: village/scratch - 1 = +0.20 +- 0.07%   village/exact +1.44 +- 0.36%   scratch/exact +1.23 +- 0.36%   worst of ten, village/scratch: m6/m1 +1.39 +- 0.08%
+  seed 1: village/scratch - 1 = +0.29 +- 0.08%   village/exact +1.59 +- 0.36%   scratch/exact +1.29 +- 0.37%   worst of ten, village/scratch: m9/m1 +0.91 +- 0.05%
+yukawa_c1_0.2.npz exact m2/m1 0.5332 +- 0.0025  volume Omega, finite basis 0.5476 +- 0.0083
+  seed 0: village/scratch - 1 = -0.54 +- 0.07%   village/exact -0.07 +- 0.49%   scratch/exact +0.48 +- 0.49%   worst of ten, village/scratch: m2/m1 -0.54 +- 0.07%
+  seed 1: village/scratch - 1 = -0.51 +- 0.05%   village/exact -0.25 +- 0.48%   scratch/exact +0.26 +- 0.49%   worst of ten, village/scratch: m2/m1 -0.51 +- 0.05%
+yukawa_c0_0.5.npz exact m2/m1 0.6398 +- 0.0027  volume Omega, finite basis 0.6363 +- 0.0146
+  seed 0: village/scratch - 1 = -0.10 +- 0.07%   village/exact -8.47 +- 0.81%   scratch/exact -8.38 +- 0.83%   worst of ten, village/scratch: m4/m1 +0.22 +- 0.09%
+  seed 1: village/scratch - 1 = +0.16 +- 0.17%   village/exact -9.19 +- 0.76%   scratch/exact -9.33 +- 0.86%   worst of ten, village/scratch: m9/m1 +1.35 +- 0.15%

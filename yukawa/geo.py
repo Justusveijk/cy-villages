@@ -37,8 +37,9 @@ def fs(z, J):
     for s in (0, 3):
         q = z[:, s:s+3]; k = (abs(q)**2).sum(1)[:, None, None]; G[:, s:s+3, s:s+3] = (k*np.eye(3) - np.einsum('ni,nj->nij', q.conj(), q))/k**2/np.pi
     return np.einsum('nai,nij,nbj->nab', J, G, J.conj())
-def points(c, n, rng):                                                             # float32 arrays in the layout of optimizer/small_gn.py
-    z = lines(c, n//3 + 3, rng)[:n]; J, g, el, _ = pullback(z, c); F = fs(z, J)
+def points(c, n, rng): return arrays(lines(c, n//3 + 3, rng)[:n], c)
+def arrays(z, c):                                                                  # float32 arrays in the layout of optimizer/small_gn.py
+    J, g, el, _ = pullback(z, c); F = fs(z, J)
     return dict(X=np.concatenate([z.real, z.imag], 1).astype('f4'), pb=J.astype('c8'), fs=F.astype('c8'), om=(1/abs(g[np.arange(len(z)), el])**2).astype('f4'))
 def kappa(c, n, rng):                                                              # value and standard error (from 20 independent batches of lines)
     m = []
@@ -53,3 +54,11 @@ def gauge(c):                                                                   
                 if e[i]: f = e.copy(); f[i] -= 1; f[j] += 1; T[ix[tuple(f)], k] = e[i]
             cols += [(T@C).ravel(), (C@T.T).ravel()]
     U, s, _ = np.linalg.svd(np.array(cols).T, full_matrices=False); return U[:, s > 1e-8*s[0]]
+def size2(z, c):                                                                   # |dp|^2 in the Fubini-Study metric, scale-free
+    G = grads(z, c); a = (abs(z[:, :3])**2).sum(1), (abs(z[:, 3:])**2).sum(1); return (a[0]*(abs(G[:, :3])**2).sum(1) + a[1]*(abs(G[:, 3:])**2).sum(1))/(a[0]*a[1])**3
+def tail(c, n, pool, rng):                                                         # n points from the 15% with the smallest |dp|^2 of a pool, evenly spread in log(rank)
+    Z, R = [], []
+    for _ in range(max(1, pool//200000)): z = lines(c, min(pool, 200000)//3, rng); r = size2(z, c); k = r < np.quantile(r, .16); Z.append(z[k]); R.append(r[k])
+    z, r = np.concatenate(Z), np.concatenate(R); z = z[np.argsort(r)][:int(.15*pool)]; m = n
+    while len(i := np.unique(np.geomspace(1, len(z), m).astype(int)) - 1) < n: m = int(m*1.05) + 1
+    return z[np.random.default_rng(0).permutation(i)[:n]]

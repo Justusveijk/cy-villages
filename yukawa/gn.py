@@ -1,7 +1,15 @@
 # The network and trainer of optimizer/small_gn.py (patch-invariant inputs, tanh, Levenberg-Marquardt on all points), as functions, so many runs share one compilation.
 import time, numpy as np, jax, jax.numpy as jnp
 iu = np.triu_indices(3, 1)
-def sizes(w, d): return [18] + [w]*d + [1]
+CP = None                                                                          # recipe matrix (10, 10): if set, the network also gets log(s/S0 + c), s = |dp|^2 (singular/PLAN.md); set before the first compilation
+S0 = 1.; EX3 = np.array([m for m in __import__('itertools').product(range(4), repeat=3) if sum(m) == 3])
+def sizes(w, d): return [18 if CP is None else 21] + [w]*d + [1]
+def mono3(z):
+    pw = jnp.stack([jnp.ones_like(z), z, z*z, z*z*z], 1); dp = jnp.stack([0*z, jnp.ones_like(z), 2*z, 3*z*z], 1); i = np.arange(3); q, d = pw[i, EX3], dp[i, EX3]
+    return q.prod(1), jnp.stack([d[:, 0]*q[:, 1]*q[:, 2], q[:, 0]*d[:, 1]*q[:, 2], q[:, 0]*q[:, 1]*d[:, 2]])
+def grad2(x):                                                                      # as in optimizer/small_gn.py
+    a, b = x[:3] + 1j*x[6:9], x[3:6] + 1j*x[9:12]; a, b = a/jnp.sqrt(jnp.sum(jnp.abs(a)**2)), b/jnp.sqrt(jnp.sum(jnp.abs(b)**2)); ma, da = mono3(a); mb, db = mono3(b); u, v = da@(CP@mb), db@(ma@CP)
+    return jnp.sum(u.real**2 + u.imag**2) + jnp.sum(v.real**2 + v.imag**2)
 def init(sz, seed):                                                                # same random start as small_gn.py
     r = np.random.default_rng(seed); P = [(r.normal(size=(m, n)).astype('f4')/np.sqrt(m)*(1 if n > 1 else 0.1), r.normal(size=n).astype('f4')*(n > 1)) for m, n in zip(sz, sz[1:])]
     return np.concatenate([q.ravel() for p in P for q in p]).astype('f4')
@@ -15,6 +23,7 @@ def phi(p, x):
         a, b = x[s:s+3], x[s+6:s+9]; n = a@a + b@b
         o += [(a*a + b*b)/n - 1/3, (a[iu[0]]*a[iu[1]] + b[iu[0]]*b[iu[1]])/n, (b[iu[0]]*a[iu[1]] - a[iu[0]]*b[iu[1]])/n]
     h = 2*jnp.concatenate(o)
+    if CP is not None: h = jnp.concatenate([h, jnp.log(grad2(x)/S0 + jnp.array([.02, .2, 1.], 'f4'))])
     for W, b in p[:-1]: h = jnp.tanh(h@W + b)
     return (h@p[-1][0])[0]*0.1
 def det3(g): return (g[0,0]*(g[1,1]*g[2,2]-g[1,2]*g[2,1]) - g[0,1]*(g[1,0]*g[2,2]-g[1,2]*g[2,0]) + g[0,2]*(g[1,0]*g[2,1]-g[1,1]*g[2,0])).real
