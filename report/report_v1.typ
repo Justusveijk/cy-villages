@@ -1,6 +1,6 @@
 // Report v1. Build from the repo root: python report/build.py
 #set document(title: "How far does a Calabi-Yau metric network transfer?", author: "Justus van Eijk")
-#set page(paper: "a4", margin: (x: 2.4cm, y: 2.3cm), numbering: "1", header: context if counter(page).get().first() > 1 [#set text(8pt, fill: luma(110)); How far does a Calabi–Yau metric network transfer? #h(1fr) Draft v1, 27 December 2026])
+#set page(paper: "a4", margin: (x: 2.4cm, y: 2.3cm), numbering: "1", header: context if counter(page).get().first() > 1 [#set text(8pt, fill: luma(110)); How far does a Calabi–Yau metric network transfer? #h(1fr) Draft v1, updated 28 December 2026])
 #set text(font: "New Computer Modern", size: 10.3pt, lang: "en", region: "gb")
 #set par(justify: true, leading: .62em, spacing: .95em)
 #set heading(numbering: "1.1")
@@ -24,12 +24,12 @@
   #v(.3em)
   Justus van Eijk \
   #text(9.3pt)[Numina Labs / University of Amsterdam] \
-  #text(9.3pt)[Draft v1, 27 December 2026. Not peer reviewed.]
+  #text(9.3pt)[Draft v1, updated 28 December 2026. Not peer reviewed.]
 ]
 
 #block(inset: (x: 1.1cm, y: .3em))[
   #set text(9.5pt)
-  *Abstract.* Neural networks can approximate the Ricci-flat metric of a Calabi–Yau threefold, but they are usually trained for one shape at a time. We measure how much of that work carries over to nearby shapes when the complex structure moves in random directions. A _village_ is a neighbourhood of shapes around a centre, served by a network trained there. On generic bicubics in $PP^2 times PP^2$ and generic $(2,4)$ hypersurfaces in $PP^1 times PP^3$ we find the same picture. The error of a reused network rises gradually with distance, with no sudden edge. Starting from the village centre mainly saves time: on the second family, at distance 0.2, it needs a median 19% of the time that training from scratch needs to come within 10% of the scratch result, not counting the one-off training of the centre. The final error is only slightly lower, by 8.5% on the bicubic and 7.3% on the second family, both under the 10% limit set in advance. An earlier version of this work found a much larger gain in final error (0.039 against 0.055). That gain belonged mostly to the network and optimiser used then, and it shrinks when both are improved. A classical method without neural networks shows the same gradual fade, so part of the effect is geometric. The evidence is limited to two families, six villages and random directions, with one or two random seeds per run.
+  *Abstract.* Neural networks can approximate the Ricci-flat metric of a Calabi–Yau threefold, but they are usually trained for one shape at a time. We measure how much of that work carries over to nearby shapes when the complex structure moves in random directions. A _village_ is a neighbourhood of shapes around a centre, served by a network trained there. On generic bicubics in $PP^2 times PP^2$ and generic $(2,4)$ hypersurfaces in $PP^1 times PP^3$ the error of a reused network rises gradually with distance. Starting from a trained neighbour mainly saves time. On the bicubic the training steps needed, as a fraction of those from scratch, are close to $0.75 d$ for a neighbour at distance $d$, and the help is gone at $d approx 1.3$, where shapes are unrelated. The planned test for a gradual fade was met up to $d approx 1$ and just missed in the last interval (slope 1.52, limit 1.5). The final error is only 7 to 9% lower than from scratch, under the 10% limit set in advance. Villages are lopsided: at equal distance the worst direction costs 7 to 8 times as much extra error as the best. In a toy model with 11 families, metrics from a village start and from scratch give the same ratio of two masses within 0.7%. They match a calculation that needs no metric within 1%, but only after extra training near almost-singular points and a correction for the finite set of trial forms. The evidence is limited to two families, few villages, and one or two random seeds per run.
 ]
 
 = Introduction
@@ -43,9 +43,10 @@ There are many candidate shapes. The Kreuzer–Skarke list alone contains 473,80
 We call the neighbourhood in which the help is useful a _village_. The main findings are:
 
 + One shared network for unrelated shapes failed at the sizes we tried, while one network per neighbourhood works (@sec-spec).
-+ Transfer fades as a slope, not a cliff, on both families tested (@sec-dist).
++ Transfer fades gradually with distance on both families tested (@sec-dist). On the bicubic one curve describes the work saved for all pairs of villages (@sec-curve).
 + A village start saves a large part of the training time. With a good training setup it changes the final error by less than 10% (@sec-catch, @sec-second).
-+ The fade also appears for Donaldson's classical method, and there villages are lopsided: some directions of change cost far more than others (@sec-classical).
++ Villages are lopsided: some directions of change cost far more than others (@sec-shape). Both the fade and the lopsidedness also appear for Donaldson's classical method (@sec-classical).
++ In a toy model, a village start gives the same mass ratio as training from scratch. The average error $sigma$ does not show whether that ratio is right (@sec-yukawa).
 
 We also correct two earlier statements of this project: that training from scratch never catches up, and that covering a whole moduli space with villages is only a matter of engineering (@sec-disc).
 
@@ -55,7 +56,9 @@ We also correct two earlier statements of this project: that training from scrat
 
 *Dependence on moduli.* Anderson et al. @anderson were the first to learn metrics with complex-structure dependence, on a one-parameter family of quintics. Lee and Lukas @leelukas fitted analytic Kähler potentials on one-parameter quintic and bicubic families. Constantin, Lukas and Nutricati @cln treated the Kähler moduli of a symmetric bicubic and a symmetric $(2,4)$ hypersurface, the same two families as here. They start each network from the nearest point already solved, and report that 10 epochs then suffice after a first run of 240. Their complex structure is fixed. A follow-up covers 2037 points in the combined moduli space of a one-parameter bicubic family @clln.
 
-*What is different here.* These papers move along one to three chosen parameters, mostly on symmetric shapes. We move in random directions of the full coefficient space of generic shapes (83 and 86 complex-structure directions), and measure how the benefit depends on distance. In the searches we did up to 27 December 2026 we found no earlier work that measures this. Those searches do not amount to a systematic review.
+*What is different here.* These papers move along one to three chosen parameters, mostly on symmetric shapes. We move in random directions of the full coefficient space of generic shapes (83 and 86 complex-structure directions), and measure how the benefit depends on distance. In the searches we did up to 28 December 2026 we found no earlier work that measures this. Those searches do not amount to a systematic review.
+
+*Physical couplings.* Normalised Yukawa couplings have been computed with learned metrics for several models with standard embedding @yuk1 @yuk2 @cymyc. In that setting the matter-field normalisation is also known without a metric, which gives us an exact value to compare with (@sec-yukawa).
 
 *Warm starts in general.* Starting a network from earlier weights can also harm the final result @ash. We tested for this with the remedy proposed there (@sec-catch).
 
@@ -150,6 +153,33 @@ Mean errors on 50,000 fresh points were 0.0149 (P) and 0.0139 (Q) from the villa
 
 *A wrong volume constant.* These are the second set of runs. The first set used the value of $kappa$ that `cymetric` estimated from its samples, which on this family came out 2 to 3.5% too low. We traced about two thirds to three quarters of that, on two shapes, to the sampling: points are drawn in equal numbers from two kinds of lines, while the weights fit a 2 to 1 mixture. The rest is unexplained. In the bicubic the two factors play the same role and this error cancels; there any error is below 1%. An independent calculation of $kappa$, which reproduces the exact volume of 14 to 0.01%, fixed it. With the old constant, four networks had 539 non-positive points among 8 million; with the new one and the same training points, 3; with 30,000 extra training points near almost-singular spots, none. The village verdicts were the same before and after. Our first check could not see the error, because it used the same points and weights as $kappa$ itself. We have not yet confirmed this diagnosis with the authors of `cymetric`.
 
+== One curve for the work saved <sec-curve>
+
+The tests so far compare a few fixed distances. To get a curve we took all six pairs of bicubic villages and placed three shapes on the straight line between the two centres, at 10%, 30% and 50%. Each shape was trained from scratch and from both ends, which gives 36 transfers at distances $d$ from 0.11 to 1.31. We count training steps until the error is within 10% of the final value from scratch, and write $R$ for the steps from the neighbour divided by the steps from scratch. All runs use the second setup without additions. The best power law is
+$ R = 0.75 thin d^(1.03 plus.minus 0.04), $
+so half the distance means about half the work (@fig-curve, left). It reaches 1 at $d approx 1.3$, the distance between two unrelated shapes. At $d = 0.2$ it gives 14%, close to the 19% of the time measured on the $(2,4)$ family.
+
+#figure(image("figures/fig6_curve.svg", width: 100%), caption: [Work needed from a trained neighbour, bicubic, second setup, one run per point. Left: 36 transfers between pairs of villages, with the fitted power law, and six starts from an unrelated third village. Right: the same measure at distance 0.29 along the best, a random and the worst direction, in three villages.])<fig-curve>
+
+@tab-curve gives the planned tests. The slope test was *just missed*. It asked that $log R$ never rise more than 1.5 times as fast as $log d$ between neighbouring distance bins, and the last interval, from 1.03 to 1.26, gave 1.52. We had defined a cliff as a slope above 2, so this is not a cliff, but a gradual fade is confirmed only up to $d approx 1$.
+
+#figure(caption: [The transfer curve on the bicubic: planned limits and results.],
+tab((1.35fr, 1.5fr, 1.5fr, auto), al: left, [*Question*], [*Limit set in advance*], [*Result*], [*Met*], mid,
+[Does one curve predict a village pair left out of the fit?], [error in $log R$ at most 0.25; at least half the variance explained], [0.17; 96%], [yes],
+[Gradual at every distance?], [largest log slope between bins at most 1.5], [1.14, 0.80, 0.95, *1.52*], [*just missed*],
+[Is it closeness?], [an unrelated third village is worse for all 6 shapes], [6 of 6: $R$ of 0.88 to 1.14, against 0.06 to 0.10], [yes],
+[Does distance matter?], [shuffled distances fit as well in under 1% of cases], [0 of 1000], [yes]))<tab-curve>
+
+The exponent depends somewhat on the accuracy asked for: between 1.07 and 1.36 when the target is 1.3 to 2.5 times the final error from scratch. The 36 transfers share 18 target shapes and 4 centres, so the quoted uncertainty is probably too small. These runs stop at a fixed error, so they say nothing about which start ends better.
+
+== The shape of a village <sec-shape>
+
+Is a village a round ball, or a thin slice that is long in some directions? For a small move the error of a reused network is linear in the move, so a single matrix describes every direction at once. We computed it for the four bicubic centre networks, with coordinate changes removed, which leaves 166 real directions. We then checked it on fresh shapes. At a distance of 0.05 it predicts the extra error within 5% for the worst and the random directions. At 0.2 it is 17 to 29% too high in the worst direction, so the ratios below are measured, not predicted.
+
+The answer is neither: villages are _lopsided_. At distance 0.2 the worst direction costs 7.1 to 7.6 times as much extra error (root mean square) as the best, in all four villages. The effective number of directions (participation ratio) is 63 to 71 out of 166; a round village would give 165. Both meet the limits set in advance for "lopsided", a ratio above 4 and at least 25 directions. The directions towards the other villages are not special by the planned test.
+
+Training agrees (@fig-curve, right). At distance 0.29 a start along the best direction needs 9 to 11% of the steps from scratch, and along the worst 26 to 41%, with one run each in three villages. In village A the random direction needed slightly more steps than the worst one. So the curve above holds for typical directions, and direction can change the work by a factor of 2 to 4 at the same distance. A distance that weights directions by their cost did not repair this: it overstates the effect about as much as plain distance ignores it.
+
 == Are difficult shapes nearly singular? <sec-sing>
 
 Perhaps distant shapes are hard only because some lie near a singular shape. As a proxy we used the first percentile of the gradient norm $|nabla p|$ over sampled points, divided by its median. All 118 shapes of the first setup fall between 0.48 and 0.55, inside the band of 40 fresh random bicubics (0.47 to 0.56). None is close to singular by this measure, although a very small singular region could be missed. Over the 24 shapes of the distance test, the untrained error follows $epsilon$ almost perfectly (Spearman 0.99). In these samples difficulty is distance.
@@ -174,19 +204,40 @@ Is the gradual fade a property of the networks or of the geometry? Donaldson's b
 
 *The fade is there too.* The error rises smoothly with distance, and faster for the more accurate metric (@fig-classical, left). At $epsilon = 0.2$ on the bicubic, reuse costs 17% at $k = 2$ and 71% at $k = 3$. The networks of the first setup, more accurate still, continue the trend. If the trend holds, a village shrinks as the accuracy target tightens, so its size should always be quoted together with an error level. Two values of $k$ and one centre are not enough for a law. Because the balanced metric is unique, a warm start cannot end better there, and it saved at most two of about ten to thirteen iterations.
 
-*Villages are lopsided.* We moved the centre shape along 60 random directions, after removing pure coordinate changes, and looked at how strongly the metric responds. The effective number of directions (participation ratio) is 19 on the quintic and 21 on the bicubic, where a uniform response would give about 57. At distance 0.2 the stiffest direction costs roughly 9 times as much extra error as the softest on the quintic and 6 times on the bicubic (@fig-classical, right). A village is therefore neither a round ball nor a thin slice. On three unrelated quintics the stiff directions overlap only in part. All of this is for the classical method at low accuracy. It has not been tested on the networks.
+*Lopsided here as well.* We moved the centre shape along 60 random directions, after removing pure coordinate changes, and looked at how strongly the metric responds. The effective number of directions (participation ratio) is 19 on the quintic and 21 on the bicubic, where a uniform response would give about 57. At distance 0.2 the stiffest direction costs roughly 9 times as much extra error as the softest on the quintic and 6 times on the bicubic (@fig-classical, right). On three unrelated quintics the stiff directions overlap only in part. This agrees with the network result of @sec-shape, although the numbers of directions cannot be compared one to one, because this test sampled only 60.
 
 #figure(image("figures/fig5_classical.svg", width: 100%), caption: [Classical control. Left: error of the reused centre metric divided by the error of the shape's own metric, on the bicubic. $k = 2$ is the mean of two shapes; $k = 3$ is two shapes at 0.1 and 0.2 and one elsewhere. The network curve divides by a fixed 0.045, the specialists' typical error, so it can fall below 1. Right: extra error after a move of 0.2 along the stiffest, a random, and the softest direction, coordinate changes removed, one centre each.])<fig-classical>
 
+== A first physics number <sec-yukawa>
+
+Is a metric from a village start good enough for physics? We tested one number in a toy model: the bicubic divided by $ZZ_3 times ZZ_3$, with standard embedding. It has 11 shape parameters and 11 matter families, not three, and its gauge group is $E_6$. One of the 11 matter fields plays the role of the Higgs. The number is $m_2 \/ m_1$, the ratio of the second-heaviest to the heaviest mass after all fields are normalised. In this model the ratio can also be computed without any metric, from algebra and the Weil–Petersson metric, up to a sampling error of 0.3 to 0.5%. We call that value exact.
+
+We used three shapes in two villages of this symmetric family, two seeds each. The plan asked that village start and scratch agree within 1%, and that both lie within 1% of the exact value.
+
+*First run: inconclusive.* With the usual 45,000 training points the two starts agreed within 0.6% on every shape, but on one shape both missed the exact value by 8 to 9% (@tab-yukawa). The average error did not warn of this: $sigma$ was 0.022 to 0.025 there, about the same as on the other two. The miss came from the 0.1% of points where the shape is closest to singular. There the metric has only half to nine tenths of the correct volume, and those points carry 30% of the Higgs normalisation.
+
+*Second run: agreement.* We then planned a repair with two recipes, both reported here. Adding 30,000 training points near the almost-singular spots brought the miss down to 2 to 3%. Adding the near-singular input of @tab-setup as well brought all 12 networks within 1% of the exact value, and village and scratch within 0.5% of each other. The largest miss over all ten mass ratios was 1.1%.
+
+#figure(caption: [$m_2 \/ m_1$ in the toy model: deviation from the exact value in per cent, seeds 0 and 1, after the finite-basis correction described in the text.],
+tab((1.25fr, auto, 1fr, 1fr, 1fr, 1fr), al: (left, center, center, center, center, center), [], [], table.cell(colspan: 2)[*First run, 45,000 points*], table.cell(colspan: 2)[*Extra points and input*],
+[*Shape*], [*Exact*], [village start], [scratch], [village start], [scratch], mid,
+[Village 0, distance 0.2], [0.686 ± 0.002], [+1.4, +1.6], [+1.2, +1.3], [0.0, +0.1], [0.0, −0.1],
+[Village 0, distance 0.5], [0.640 ± 0.003], [*−8.5, −9.2*], [*−8.4, −9.3*], [−0.8, −0.7], [−0.3, −0.4],
+[Village 1, distance 0.2], [0.533 ± 0.003], [−0.1, −0.2], [+0.5, +0.3], [0.0, 0.0], [0.0, 0.0]))<tab-yukawa>
+
+*Time.* With the second recipe a village start at distance 0.2 was within 0.4% of the exact value after 4 of 36 steps, about 75 seconds, in all four runs. From scratch the miss at that point was 0.3 to 6.7%. At distance 0.5 there was no clear advantage at 4 steps. Using the village network without any training is not enough: it misses by 1 to 4% at 0.2 and by about 25% at 0.5.
+
+*How much this shows.* It is a mild test, for two reasons. First, the matter normalisation in this model is topological, so the metric enters only through its volume. An untrained metric still misses by 12 to 25%, so the number does feel the metric, but a general model has more ways to go wrong. Second, our finite set of trial forms leaves an error of its own. We measured it with the true volume on the same points and divided it out, and that correction uses the exact normalisation. Without it the second-recipe networks miss the exact value by 0.9 to 2.7%, in the same way for village start and scratch. The agreement between the two starts is therefore the stronger result, and the agreement with the exact value mainly tests the volume of the metric.
+
 = Discussion <sec-disc>
 
-*What a village is good for.* Its main use is saving time. If several shapes are needed in one region, one centre network cuts the time per shape to about a fifth on the second family, if an error within 10% of the scratch result is enough. If only one shape is needed, train it from scratch. A better final metric is not a reason to use villages: with a good setup the gain was below 10% in both families.
+*What a village is good for.* Its main use is saving time. If several shapes are needed in one region, one centre network cuts the work per shape a lot: at distance 0.2, to about a seventh of the steps from scratch on the bicubic and a fifth of the time on the second family. This holds if an error within 10% of the scratch result is enough. If only one shape is needed, train it from scratch. A better final metric is not a reason to use villages: with a good setup the gain was below 10% in both families.
 
 *A lesson about baselines.* At $epsilon = 0.2$ on the bicubic, the gap in final error went from a factor of about 4 (first setup, ten epochs), to 1.4 (first setup, converged), to 1.09 (second setup). The first step came from giving scratch enough time, the second from a better network and optimiser for both. Similar claims about warm starts should be tested against a strong from-scratch baseline.
 
-*Covering moduli space.* An earlier version of the project page called full coverage an engineering problem. We withdraw that for whole families. With villages of radius 0.2 to 0.4 in 83 complex dimensions, simple counting gives between $10^29$ and $10^86$ villages for the bicubic, even if the lopsidedness is used. These exponents are very rough, but no plausible correction makes the number practical. Small families are different. The same counting gives roughly 10 to 1000 villages for the three-parameter quotient of the split bicubic that carries a three-generation model @triad. It gives $10^4$ to $10^11$ for the $ZZ_3 times ZZ_3$ quotient of the bicubic with $h^(2,1) = 11$ @cd. The counting borrows its lopsidedness from the quintic and has not been tested on either quotient.
+*Covering moduli space.* An earlier version of the project page called full coverage an engineering problem. We withdraw that for whole families. With villages of radius 0.2 to 0.4 in 83 complex dimensions, simple counting gives between $10^29$ and $10^86$ villages for the bicubic, even if the lopsidedness is used. These exponents are very rough, but no plausible correction makes the number practical. Small families are different. The same counting gives roughly 10 to 1000 villages for the three-parameter quotient of the split bicubic that carries a three-generation model @triad. It gives $10^4$ to $10^11$ for the $ZZ_3 times ZZ_3$ quotient of the bicubic with $h^(2,1) = 11$ @cd. The counting borrows its lopsidedness from the classical test on the quintic. It has not been redone with the network values of @sec-shape, or tested on either quotient.
 
-*Is the accuracy enough for physics?* We cannot say yet. A recent calculation of quark masses used a network metric with a validation Monge–Ampère error of 0.0215 @chervonyi, near the level reached here, though the definitions may differ. We ran our own test on the tetra-quadric model of @quark. Masses changed by at most 0.25% between $sigma approx 0.02$ and our finest metric. However, the test did not reproduce the published ratio of two masses (0.56 in the paper, at least 0.88 here), and we do not know why. We therefore treat it as inconclusive.
+*Is the accuracy enough for physics?* In the toy model of @sec-yukawa it is, but $sigma$ is the wrong thing to look at. Two networks with nearly the same $sigma$ missed the mass ratio by 9% and by 2.5%, depending on whether the almost-singular spots had been sampled well. A metric meant for physics should be checked there, not only on average. For realistic models we cannot say yet. A recent calculation of quark masses used a network metric with a validation Monge–Ampère error of 0.0215 @chervonyi, near the level reached here, though the definitions may differ. Our own test on the tetra-quadric model of @quark changed the masses by at most 0.25% between $sigma approx 0.02$ and our finest metric. However, it did not reproduce the published ratio of two masses (0.56 in the paper, at least 0.88 here), and we do not know why. We therefore treat that test as inconclusive.
 
 = Limitations <sec-limits>
 
@@ -194,9 +245,10 @@ Is the gradual fade a property of the networks or of the geometry? Donaldson's b
 
 - *Seeds share data.* The two seeds of a shape change the initial weights, not the sampled points. The spread between them understates the full uncertainty, and pairs that share a shape are not independent.
 - *Distance is not intrinsic.* Coefficient distance includes coordinate changes. In village A, rewriting a shape in other coordinates raised the specialist's error 5 to 8 times on the same manifold, and undoing the change removed that penalty. Recipes from other sources must therefore be aligned first. For random moves this matters little, since aligning them lowered the error by about 4% at $epsilon <= 0.2$. The Weil–Petersson metric would be a better measure.
-- *Random directions, generic shapes.* We did not walk towards a singular shape on purpose, and did not test symmetric shapes, where most physics models live. The Kähler class was fixed.
-- *$sigma$ is an average.* It can hide small regions where the metric is poor. No non-positive point in a sample does not prove that there are none.
-- *Time is hardware time.* Speed-ups are wall-clock ratios on a T4, read off in steps of 16 to 20 seconds, and exclude training the centre.
+- *Random directions, generic shapes.* We did not walk towards a singular shape on purpose. Most physics models live on symmetric shapes, and there we tested only the three of @sec-yukawa. The Kähler class was fixed.
+- *$sigma$ is an average.* It can hide small regions where the metric is poor, and in @sec-yukawa it did. No non-positive point in a sample does not prove that there are none.
+- *The physics test is a toy.* It has 11 families, and the metric enters only through its volume. It says nothing about real particles.
+- *Time is hardware time.* Except in @sec-curve and @sec-shape, which count steps, speed-ups are wall-clock ratios on a T4, read off in steps of 16 to 20 seconds, and exclude training the centre.
 
 #figure(caption: [What each result rests on.],
 tab((1.75fr, 1.35fr, 1.6fr), al: left, [*Result*], [*Evidence*], [*Main gap*], mid,
@@ -208,18 +260,21 @@ tab((1.75fr, 1.35fr, 1.6fr), al: left, [*Result*], [*Evidence*], [*Main gap*], m
 [(2,4), faster start], [2 villages, 2 shapes each, 2 seeds], [Only $epsilon = 0.2$],
 [(2,4), closeness (null test)], [4 shapes, 1 seed], [One seed],
 [Network against optimiser], [1 shape, 1 seed], [Adam not tuned],
-[Classical fade and lopsidedness], [1 centre per family for the fade and the direction test], [Low accuracy; not tested on networks]))<tab-ledger>
+[Transfer curve, bicubic], [6 pairs of villages, 36 transfers, 1 run each], [One family; slope test just missed at the far end],
+[Lopsided villages, networks], [4 villages; training checked in 3, 1 run each], [One family, one network per village],
+[Classical fade and lopsidedness], [1 centre per family for the fade and the direction test], [Low accuracy],
+[Mass ratio], [3 symmetric shapes in 2 villages, 2 seeds], [Toy model; metric enters only through its volume; second attempt after a repair]))<tab-ledger>
 
 = Next steps
 
-+ *One transfer curve.* Measure the time saved against distance for many pairs of shapes in both families, at several error levels. This would replace "useful at 0.2, not much at 0.8" by a curve.
-+ *Lopsidedness in the networks.* Repeat the direction test with the trained networks, which decides where new villages should be placed.
-+ *A physical output.* Compute one Yukawa ratio on a quotient of the bicubic, from a village-started and a from-scratch metric, and compare. This needs the tetra-quadric discrepancy above to be understood first.
-+ *A better distance.* Replace coefficient distance by Weil–Petersson distance @kl.
++ *A physical output that tests the whole metric.* Repeat the mass-ratio test in a model with a line bundle or a general bundle, where the metric enters through more than its volume. For quark masses the tetra-quadric discrepancy above has to be understood first.
++ *A better distance.* Neither plain distance nor the village's own cost describes distance and direction together. Something in between, or the Weil–Petersson distance @kl, may do so.
++ *The curve on the second family.* The transfer curve and the village shape were measured on the bicubic only.
++ *Confirm the volume constant.* Check the diagnosis of @sec-second with the authors of `cymetric`.
 
 = Reproducibility and acknowledgements
 
-Code, plans, logs and this report are at #link("https://github.com/Justusveijk/cy-villages")[github.com/Justusveijk/cy-villages]. The first setup is in `scripts/` and `results/`, the second in `optimizer/`. At the time of writing the other parts are in open pull requests: the nightly classical runs (1), the hardware repeats (2 and 3), the coordinate test (4), the accuracy and quark-mass tests (6), and the second family (7). The figures are drawn from the logs by `report/make_figures.py`.
+Code, plans, logs and this report are at #link("https://github.com/Justusveijk/cy-villages")[github.com/Justusveijk/cy-villages]. The first setup is in `scripts/` and `results/`, the second in `optimizer/`. At the time of writing the other parts are in open pull requests: the nightly classical runs (1), the hardware repeats (2 and 3), the coordinate test (4), the accuracy and quark-mass tests (6), the second family (7), the transfer curve and village shape (9), and the mass ratio (10). The figures are drawn from the logs by `report/make_figures.py`.
 
 This work uses `cymetric` by Larfors, Lukas, Ruehle and Schneider. AI assistance: the September experiments were built in conversation with Claude (Anthropic). The December experiments, including plans, code, runs and first analysis, were carried out by Claude for the author, as was the drafting of this report. Computing used Google Colab and free Kaggle GPUs.
 

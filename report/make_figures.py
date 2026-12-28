@@ -64,3 +64,13 @@ D = {'stiffest': ([1.278, 1.185], [1.205, 1.292]), 'random': ([1.090, 1.138], [1
 for i, (l, m, c, o) in enumerate((('quintic, k = 3', 'o', BLUE, -.1), ('bicubic, k = 2', 's', ORANGE, .1))):
     for j, q in enumerate(D.values()): b.plot([j + o]*2, 100*(np.array(q[i]) - 1), m, color=c, label=l if not j else None)
 b.set_xticks(range(3), D); b.set_xlim(-.5, 2.5); b.set_ylim(0, 33); b.grid(axis='x', visible=False); b.set_ylabel('extra error, %'); b.set_xlabel('direction of the move (distance 0.2, both signs)'); b.set_title('Villages are lopsided'); b.legend(loc='upper right'); save(f, 'fig5_classical')
+
+# 6. work from a trained neighbour, bicubic, second setup
+T = rd('report/data/transfer_curve.csv'); f, (a, b) = plt.subplots(1, 2, figsize=(6.7, 2.8), gridspec_kw=dict(width_ratios=[1.6, 1]), constrained_layout=True)
+P, X = T[T.kind == 'pair'], T[T.kind == 'third']; p, q = np.polyfit(np.log(P.distance), np.log(P.ratio), 1); x = np.linspace(.03, 1.42, 200)
+a.axhline(100, color=MUTED, lw=.8); a.text(.02, 102, 'same work as from scratch', color=MUTED, fontsize=7.5)
+a.plot(x, 100*np.exp(q)*x**p, color=BLUE, lw=1.5, label=f'fit: {np.exp(q):.2f} d^{p:.2f}'); a.plot(P.distance, 100*P.ratio, 'o', color=BLUE, mec='white', mew=.6, label='between two villages (36)'); a.plot(X.distance, 100*X.ratio, 's', color=ORANGE, mec='white', mew=.6, label='from an unrelated third village (6)')
+a.set_xlim(0, 1.45); a.set_ylim(0, 122); a.set_xlabel('distance d between start and target shape'); a.set_ylabel('steps needed, % of scratch'); a.set_title('Closer starts need less work'); a.legend(loc='lower right')
+D = T[T.kind == 'dir']; k = ['softest', 'random0', 'stiffest']
+for v, m, c, o in (('A', 'o', BLUE, -.12), ('B', 's', ORANGE, 0), ('C', '^', AQUA, .12)): b.plot(np.arange(3) + o, [100*D[(D.start == v) & D.target.str.contains(n)].ratio.iloc[0] for n in k], m, color=c, label=f'village {v}')
+b.set_xticks(range(3), ['best', 'random', 'worst']); b.set_xlim(-.5, 2.5); b.set_ylim(0, 50); b.grid(axis='x', visible=False); b.set_xlabel('direction of the move (distance 0.29)'); b.set_title('Direction matters too'); b.legend(loc='upper left'); save(f, 'fig6_curve')
