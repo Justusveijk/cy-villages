@@ -1,0 +1,18 @@
+repairP_c0_0.2.npz exact m2/m1 0.6856 +- 0.0020  volume Omega, finite basis 0.6749 +- 0.0081
+  seed 0: village/scratch - 1 = +0.07 +- 0.03%   village/exact +0.22 +- 0.30%   scratch/exact +0.15 +- 0.30%   worst of ten, village/scratch: m6/m1 +0.27 +- 0.03%
+  seed 1: village/scratch - 1 = +0.02 +- 0.02%   village/exact +0.15 +- 0.30%   scratch/exact +0.13 +- 0.30%   worst of ten, village/scratch: m6/m1 +0.18 +- 0.03%
+repairP_c0_0.5.npz exact m2/m1 0.6398 +- 0.0027  volume Omega, finite basis 0.6361 +- 0.0146
+  seed 0: village/scratch - 1 = +0.65 +- 0.09%   village/exact -2.13 +- 0.50%   scratch/exact -2.76 +- 0.53%   worst of ten, village/scratch: m5/m1 +0.92 +- 0.08%
+  seed 1: village/scratch - 1 = +0.04 +- 0.07%   village/exact -2.51 +- 0.51%   scratch/exact -2.55 +- 0.52%   worst of ten, village/scratch: m9/m1 +0.09 +- 0.08%
+repairP_c1_0.2.npz exact m2/m1 0.5332 +- 0.0025  volume Omega, finite basis 0.5476 +- 0.0083
+  seed 0: village/scratch - 1 = +0.10 +- 0.03%   village/exact -0.12 +- 0.46%   scratch/exact -0.22 +- 0.47%   worst of ten, village/scratch: m8/m1 +0.12 +- 0.03%
+  seed 1: village/scratch - 1 = +0.06 +- 0.02%   village/exact -0.13 +- 0.46%   scratch/exact -0.19 +- 0.46%   worst of ten, village/scratch: m5/m1 +0.15 +- 0.03%
+repairS_c0_0.2.npz exact m2/m1 0.6856 +- 0.0020  volume Omega, finite basis 0.6749 +- 0.0081
+  seed 0: village/scratch - 1 = -0.01 +- 0.03%   village/exact -0.01 +- 0.29%   scratch/exact -0.00 +- 0.29%   worst of ten, village/scratch: m10/m1 +0.09 +- 0.02%
+  seed 1: village/scratch - 1 = +0.16 +- 0.03%   village/exact +0.06 +- 0.29%   scratch/exact -0.09 +- 0.29%   worst of ten, village/scratch: m7/m1 +0.27 +- 0.03%
+repairS_c0_0.5.npz exact m2/m1 0.6398 +- 0.0027  volume Omega, finite basis 0.6361 +- 0.0146
+  seed 0: village/scratch - 1 = -0.52 +- 0.10%   village/exact -0.82 +- 0.43%   scratch/exact -0.30 +- 0.42%   worst of ten, village/scratch: m4/m1 -0.64 +- 0.10%
+  seed 1: village/scratch - 1 = -0.25 +- 0.07%   village/exact -0.69 +- 0.43%   scratch/exact -0.43 +- 0.42%   worst of ten, village/scratch: m6/m1 -0.30 +- 0.06%
+repairS_c1_0.2.npz exact m2/m1 0.5332 +- 0.0025  volume Omega, finite basis 0.5476 +- 0.0083
+  seed 0: village/scratch - 1 = -0.02 +- 0.03%   village/exact -0.01 +- 0.46%   scratch/exact +0.02 +- 0.46%   worst of ten, village/scratch: m9/m1 +0.03 +- 0.02%
+  seed 1: village/scratch - 1 = -0.05 +- 0.03%   village/exact -0.02 +- 0.46%   scratch/exact +0.03 +- 0.46%   worst of ten, village/scratch: m2/m1 -0.05 +- 0.03%

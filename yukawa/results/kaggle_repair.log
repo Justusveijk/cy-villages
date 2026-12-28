@@ -1,0 +1,194 @@
+GPU 0: Tesla T4 (UUID: GPU-54b79856-d50b-e475-814b-11af88c2f365)
+GPU 1: Tesla T4 (UUID: GPU-9a2446d5-4d3d-079b-0697-9ebb1620763f)
+4470c39855a59e8a57684528915e7c74dd0b3a88
+[CudaDevice(id=0), CudaDevice(id=1)]
+E1228 03:09:28.401486     185 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 03:09:40.475554     183 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN P c0 scratch seed 0 seconds 640 curve 0.35494 0.42515 0.28295 0.22282 0.16375 0.16882 0.11452 0.10189 0.09078 0.07765 0.06831 0.06090 0.05330 0.05072 0.04556 0.04394 0.03916 0.03549 0.03450 0.03120 0.03024 0.02858 0.02758 0.02701 0.02600 0.02508 0.02451 0.02417 0.02396 0.02382 0.02339 0.02312 0.02294 0.02280 0.02270 0.02235 0.02217
+TRAIN S c0 scratch seed 0 seconds 687 curve 0.36282 0.16842 0.14686 0.09765 0.07663 0.06420 0.05523 0.05300 0.03981 0.03577 0.03076 0.02751 0.02585 0.02317 0.02208 0.02136 0.01964 0.01899 0.01838 0.01710 0.01648 0.01611 0.01551 0.01489 0.01457 0.01438 0.01395 0.01361 0.01342 0.01307 0.01273 0.01256 0.01244 0.01235 0.01214 0.01197 0.01186
+TRAIN P c0 scratch seed 1 seconds 632 curve 0.35593 0.36443 0.29330 0.29680 0.25021 0.21041 0.18493 0.13793 0.11174 0.07952 0.06802 0.05150 0.04146 0.04101 0.03432 0.03257 0.03097 0.02928 0.02837 0.02794 0.02713 0.02634 0.02584 0.02508 0.02428 0.02383 0.02356 0.02339 0.02296 0.02262 0.02243 0.02230 0.02220 0.02213 0.02188 0.02174 0.02164
+### P train.py c0 gpu 0 exit 0 (1456s)
+TRAIN S c0 scratch seed 1 seconds 667 curve 0.35640 0.14776 0.18504 0.11499 0.08412 0.06027 0.05495 0.04023 0.03460 0.02739 0.02626 0.02020 0.02163 0.01680 0.01404 0.01290 0.01252 0.01234 0.01206 0.01174 0.01155 0.01143 0.01134 0.01127 0.01110 0.01098 0.01088 0.01082 0.01077 0.01066 0.01057 0.01051 0.01047 0.01044 0.01036 0.01031 0.01027
+### S train.py c0 gpu 1 exit 0 (1547s)
+E1228 03:33:21.272036     840 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 03:33:31.090422     840 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN P c0_0.5 scratch seed 0 seconds 641 curve 0.39381 0.35617 0.23189 0.19113 0.18573 0.15186 0.11854 0.12380 0.11311 0.10714 0.11795 0.09174 0.09138 0.08012 0.08113 0.07012 0.06740 0.05734 0.05290 0.04529 0.04239 0.03924 0.03649 0.03567 0.03180 0.03077 0.02999 0.02886 0.02784 0.02733 0.02703 0.02625 0.02573 0.02542 0.02525 0.02512 0.02469
+TRAIN S c0_0.5 scratch seed 0 seconds 682 curve 0.40189 0.17627 0.17331 0.13446 0.09790 0.07032 0.05695 0.04754 0.03920 0.03450 0.02955 0.02731 0.02351 0.02223 0.02131 0.01946 0.01864 0.01766 0.01652 0.01601 0.01572 0.01525 0.01463 0.01431 0.01412 0.01376 0.01342 0.01323 0.01310 0.01283 0.01257 0.01240 0.01229 0.01222 0.01204 0.01190 0.01181
+TRAIN P c0_0.5 village seed 0 seconds 637 curve 0.21235 0.07074 0.04537 0.03754 0.03357 0.03172 0.02854 0.02763 0.02660 0.02571 0.02530 0.02505 0.02490 0.02443 0.02416 0.02396 0.02382 0.02372 0.02340 0.02319 0.02305 0.02294 0.02287 0.02261 0.02245 0.02234 0.02226 0.02201 0.02184 0.02173 0.02166 0.02160 0.02141 0.02131 0.02123 0.02118 0.02114
+TRAIN S c0_0.5 village seed 0 seconds 669 curve 0.15149 0.04670 0.02554 0.02117 0.01868 0.01721 0.01643 0.01426 0.01361 0.01333 0.01317 0.01279 0.01251 0.01235 0.01224 0.01217 0.01195 0.01183 0.01175 0.01169 0.01165 0.01151 0.01142 0.01136 0.01132 0.01118 0.01109 0.01104 0.01099 0.01096 0.01094 0.01087 0.01082 0.01079 0.01077 0.01067 0.01064
+TRAIN P c0_0.5 scratch seed 1 seconds 635 curve 0.39459 0.38921 0.33333 0.35883 0.35333 0.19993 0.15195 0.09793 0.08416 0.06519 0.06005 0.06548 0.04509 0.03549 0.03220 0.03196 0.02908 0.02803 0.02720 0.02631 0.02535 0.02493 0.02464 0.02447 0.02434 0.02392 0.02369 0.02353 0.02340 0.02331 0.02302 0.02284 0.02272 0.02263 0.02257 0.02235 0.02222
+TRAIN S c0_0.5 scratch seed 1 seconds 668 curve 0.39491 0.17650 0.16997 0.10009 0.07768 0.06773 0.06658 0.07231 0.04484 0.03165 0.03232 0.02289 0.01751 0.01562 0.01468 0.01414 0.01347 0.01321 0.01286 0.01234 0.01208 0.01193 0.01165 0.01140 0.01126 0.01117 0.01110 0.01096 0.01086 0.01080 0.01076 0.01073 0.01070 0.01062 0.01057 0.01053 0.01051
+TRAIN P c0_0.5 village seed 1 seconds 635 curve 0.21186 0.07462 0.04762 0.03868 0.03418 0.03103 0.02831 0.02713 0.02560 0.02503 0.02471 0.02448 0.02392 0.02354 0.02330 0.02316 0.02278 0.02252 0.02236 0.02225 0.02217 0.02211 0.02189 0.02177 0.02167 0.02159 0.02135 0.02122 0.02112 0.02105 0.02100 0.02097 0.02085 0.02077 0.02072 0.02068 0.02055
+### P train.py c0_0.5 gpu 0 exit 0 (4075s)
+TRAIN S c0_0.5 village seed 1 seconds 665 curve 0.15244 0.04789 0.02602 0.02125 0.01855 0.01696 0.01592 0.01378 0.01322 0.01297 0.01283 0.01250 0.01226 0.01212 0.01202 0.01196 0.01180 0.01168 0.01160 0.01155 0.01151 0.01140 0.01131 0.01125 0.01121 0.01118 0.01108 0.01102 0.01098 0.01096 0.01094 0.01087 0.01083 0.01080 0.01078 0.01077 0.01071
+### S train.py c0_0.5 gpu 1 exit 0 (4309s)
+fit (314s)
+ARM P
+/kaggle/working/netsP/repairP_c0_0.5.npz 
+kappa integral against ring: rms difference/size 0.5892 pull 0.99
+exact ratios m_k/m1 [0.63978 0.33418 0.27882 0.21861 0.16772 0.14609 0.12251 0.1032  0.08105
+ 0.04394] 
+             errors [0.00267 0.00168 0.00161 0.00097 0.00075 0.00073 0.00058 0.00046 0.00037
+ 0.00019]
+scratch_0_36   sigma 0.0243 min-eig 0.0312 non-positive 0 m2/m1 0.62212 +- 0.00221 (-2.76% of exact)  worst ratio 3.86%  uncorrected 0.61842  route 3/exact 1.013 to 1.135
+scratch_0_4    sigma 0.1905 min-eig 0.0297 non-positive 0 m2/m1 0.53001 +- 0.00815 (-17.16% of exact)  worst ratio 37.51%  uncorrected 0.52697  route 3/exact 1.016 to 1.136
+scratch_1_36   sigma 0.0226 min-eig 0.0311 non-positive 0 m2/m1 0.62345 +- 0.00210 (-2.55% of exact)  worst ratio 3.47%  uncorrected 0.61986  route 3/exact 1.013 to 1.135
+scratch_1_4    sigma 0.3437 min-eig -0.0340 non-positive 18 m2/m1 0.50567 +- 0.00748 (-20.96% of exact)  worst ratio 31.35%  uncorrected 0.50485  route 3/exact 1.049 to 1.166
+village_0_0    sigma 0.2181 min-eig 0.0322 non-positive 0 m2/m1 0.48089 +- 0.00573 (-24.84% of exact)  worst ratio 33.09%  uncorrected 0.47754  route 3/exact 1.014 to 1.140
+village_0_36   sigma 0.0217 min-eig 0.0315 non-positive 0 m2/m1 0.62615 +- 0.00185 (-2.13% of exact)  worst ratio 3.04%  uncorrected 0.62254  route 3/exact 1.013 to 1.135
+village_0_4    sigma 0.0356 min-eig 0.0321 non-positive 0 m2/m1 0.61159 +- 0.00307 (-4.41% of exact)  worst ratio 6.30%  uncorrected 0.60802  route 3/exact 1.013 to 1.135
+village_1_0    sigma 0.2177 min-eig 0.0324 non-positive 0 m2/m1 0.47883 +- 0.00575 (-25.16% of exact)  worst ratio 33.36%  uncorrected 0.47549  route 3/exact 1.014 to 1.140
+village_1_36   sigma 0.0213 min-eig 0.0314 non-positive 0 m2/m1 0.62371 +- 0.00192 (-2.51% of exact)  worst ratio 3.41%  uncorrected 0.62007  route 3/exact 1.013 to 1.135
+village_1_4    sigma 0.0359 min-eig 0.0312 non-positive 0 m2/m1 0.60167 +- 0.00316 (-5.96% of exact)  worst ratio 7.11%  uncorrected 0.59796  route 3/exact 1.013 to 1.135
+unsolved forms [0.5647 0.2767 0.2346] K/exact [1.136 1.932]
+done (376s)
+### P yukawa2.py c0_0.5 gpu 0 exit 0 (4453s)
+E1228 04:21:50.164332    2627 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+fit (326s)
+ARM S
+/kaggle/working/netsS/repairS_c0_0.5.npz 
+kappa integral against ring: rms difference/size 0.5892 pull 0.99
+exact ratios m_k/m1 [0.63978 0.33418 0.27882 0.21861 0.16772 0.14609 0.12251 0.1032  0.08105
+ 0.04394] 
+             errors [0.00267 0.00168 0.00161 0.00097 0.00075 0.00073 0.00058 0.00046 0.00037
+ 0.00019]
+scratch_0_36   sigma 0.0123 min-eig 0.0313 non-positive 0 m2/m1 0.63786 +- 0.00035 (-0.30% of exact)  worst ratio 0.43%  uncorrected 0.63416  route 3/exact 1.013 to 1.134
+scratch_0_4    sigma 0.1057 min-eig 0.0317 non-positive 0 m2/m1 0.64982 +- 0.00579 (+1.57% of exact)  worst ratio 2.84%  uncorrected 0.64541  route 3/exact 1.013 to 1.133
+scratch_1_36   sigma 0.0110 min-eig 0.0312 non-positive 0 m2/m1 0.63700 +- 0.00040 (-0.43% of exact)  worst ratio 0.61%  uncorrected 0.63332  route 3/exact 1.013 to 1.135
+scratch_1_4    sigma 0.0870 min-eig 0.0313 non-positive 0 m2/m1 0.63691 +- 0.00274 (-0.45% of exact)  worst ratio 3.11%  uncorrected 0.63302  route 3/exact 1.014 to 1.133
+village_0_0    sigma 0.1583 min-eig 0.0336 non-positive 0 m2/m1 0.47242 +- 0.00675 (-26.16% of exact)  worst ratio 33.20%  uncorrected 0.47031  route 3/exact 1.013 to 1.137
+village_0_36   sigma 0.0112 min-eig 0.0314 non-positive 0 m2/m1 0.63451 +- 0.00075 (-0.82% of exact)  worst ratio 1.07%  uncorrected 0.63093  route 3/exact 1.013 to 1.135
+village_0_4    sigma 0.0202 min-eig 0.0312 non-positive 0 m2/m1 0.62780 +- 0.00196 (-1.87% of exact)  worst ratio 3.20%  uncorrected 0.62394  route 3/exact 1.013 to 1.134
+village_1_0    sigma 0.1592 min-eig 0.0337 non-positive 0 m2/m1 0.47991 +- 0.00612 (-24.99% of exact)  worst ratio 32.00%  uncorrected 0.47715  route 3/exact 1.013 to 1.136
+village_1_36   sigma 0.0112 min-eig 0.0312 non-positive 0 m2/m1 0.63538 +- 0.00068 (-0.69% of exact)  worst ratio 0.88%  uncorrected 0.63165  route 3/exact 1.013 to 1.134
+village_1_4    sigma 0.0196 min-eig 0.0315 non-positive 0 m2/m1 0.63468 +- 0.00116 (-0.80% of exact)  worst ratio 0.99%  uncorrected 0.63073  route 3/exact 1.013 to 1.134
+unsolved forms [0.5647 0.2767 0.2346] K/exact [1.136 1.932]
+done (386s)
+### S yukawa2.py c0_0.5 gpu 1 exit 0 (4698s)
+E1228 04:25:51.453346    2928 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 04:26:01.255557    2925 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN P c0_0.2 scratch seed 0 seconds 637 curve 0.36020 0.29963 0.21455 0.20134 0.16841 0.16276 0.11723 0.13834 0.10837 0.12087 0.10679 0.09005 0.07413 0.06408 0.05958 0.05384 0.04985 0.04658 0.04441 0.03786 0.03553 0.03388 0.03260 0.03066 0.02992 0.02878 0.02768 0.02696 0.02648 0.02613 0.02543 0.02487 0.02453 0.02429 0.02412 0.02371 0.02344
+TRAIN S c0_0.2 scratch seed 0 seconds 676 curve 0.36815 0.17853 0.15593 0.10378 0.07855 0.06621 0.05566 0.04766 0.04248 0.03840 0.03119 0.02826 0.02688 0.02524 0.02356 0.02238 0.02026 0.01938 0.01887 0.01821 0.01726 0.01679 0.01649 0.01607 0.01548 0.01518 0.01497 0.01462 0.01418 0.01394 0.01362 0.01315 0.01292 0.01278 0.01249 0.01225 0.01212
+TRAIN P c0_0.2 village seed 0 seconds 633 curve 0.08000 0.03028 0.02690 0.02513 0.02400 0.02326 0.02279 0.02236 0.02189 0.02171 0.02159 0.02151 0.02125 0.02110 0.02100 0.02093 0.02088 0.02071 0.02060 0.02053 0.02049 0.02045 0.02034 0.02025 0.02020 0.02017 0.02014 0.02004 0.01998 0.01995 0.01992 0.01990 0.01983 0.01978 0.01975 0.01974 0.01972
+TRAIN S c0_0.2 village seed 0 seconds 664 curve 0.05676 0.01784 0.01478 0.01367 0.01298 0.01243 0.01206 0.01159 0.01145 0.01136 0.01116 0.01098 0.01088 0.01082 0.01077 0.01065 0.01056 0.01050 0.01046 0.01043 0.01041 0.01034 0.01029 0.01026 0.01024 0.01017 0.01013 0.01010 0.01008 0.01006 0.01001 0.00998 0.00995 0.00993 0.00992 0.00987 0.00984
+TRAIN P c0_0.2 scratch seed 1 seconds 635 curve 0.36142 0.36341 0.26205 0.28009 0.26968 0.20181 0.19344 0.13671 0.11647 0.07891 0.07819 0.05776 0.05599 0.04224 0.03442 0.03131 0.03029 0.02929 0.02789 0.02729 0.02635 0.02534 0.02489 0.02458 0.02436 0.02420 0.02379 0.02350 0.02328 0.02312 0.02300 0.02292 0.02268 0.02250 0.02238 0.02230 0.02207
+TRAIN S c0_0.2 scratch seed 1 seconds 665 curve 0.36182 0.15773 0.17756 0.12158 0.07984 0.06152 0.04421 0.03355 0.02832 0.02505 0.02360 0.02234 0.02073 0.01993 0.01891 0.01778 0.01717 0.01667 0.01563 0.01520 0.01470 0.01397 0.01364 0.01343 0.01308 0.01268 0.01246 0.01231 0.01207 0.01179 0.01162 0.01151 0.01136 0.01115 0.01101 0.01093 0.01083
+TRAIN P c0_0.2 village seed 1 seconds 633 curve 0.07952 0.03050 0.02629 0.02447 0.02307 0.02216 0.02182 0.02129 0.02107 0.02094 0.02086 0.02061 0.02045 0.02036 0.02029 0.02024 0.02010 0.01998 0.01991 0.01985 0.01981 0.01967 0.01959 0.01953 0.01949 0.01946 0.01935 0.01929 0.01924 0.01920 0.01918 0.01909 0.01904 0.01901 0.01899 0.01897 0.01891
+### P train.py c0_0.2 gpu 0 exit 0 (7066s)
+fit (291s)
+ARM P
+/kaggle/working/netsP/repairP_c0_0.2.npz 
+kappa integral against ring: rms difference/size 0.4726 pull 0.51
+exact ratios m_k/m1 [0.68562 0.47742 0.45915 0.4194  0.32402 0.27569 0.22364 0.18491 0.11209
+ 0.10301] 
+             errors [0.00199 0.00111 0.00134 0.00195 0.00093 0.00071 0.00056 0.00042 0.00027
+ 0.00025]
+scratch_0_36   sigma 0.0235 min-eig 0.0317 non-positive 0 m2/m1 0.68667 +- 0.00045 (+0.15% of exact)  worst ratio 0.92%  uncorrected 0.67524  route 3/exact 1.023 to 1.191
+scratch_0_4    sigma 0.1770 min-eig 0.0345 non-positive 0 m2/m1 0.65414 +- 0.00355 (-4.59% of exact)  worst ratio 27.61%  uncorrected 0.63727  route 3/exact 1.025 to 1.195
+scratch_1_36   sigma 0.0221 min-eig 0.0316 non-positive 0 m2/m1 0.68651 +- 0.00038 (+0.13% of exact)  worst ratio 0.87%  uncorrected 0.67513  route 3/exact 1.023 to 1.191
+scratch_1_4    sigma 0.2640 min-eig 0.0261 non-positive 0 m2/m1 0.67479 +- 0.00374 (-1.58% of exact)  worst ratio 23.10%  uncorrected 0.65706  route 3/exact 1.038 to 1.208
+village_0_0    sigma 0.0832 min-eig 0.0327 non-positive 0 m2/m1 0.71295 +- 0.00142 (+3.99% of exact)  worst ratio 3.99%  uncorrected 0.69857  route 3/exact 1.023 to 1.193
+village_0_36   sigma 0.0196 min-eig 0.0314 non-positive 0 m2/m1 0.68716 +- 0.00037 (+0.22% of exact)  worst ratio 0.71%  uncorrected 0.67585  route 3/exact 1.023 to 1.191
+village_0_4    sigma 0.0239 min-eig 0.0312 non-positive 0 m2/m1 0.68808 +- 0.00049 (+0.36% of exact)  worst ratio 1.09%  uncorrected 0.67643  route 3/exact 1.023 to 1.191
+village_1_0    sigma 0.0829 min-eig 0.0312 non-positive 0 m2/m1 0.71229 +- 0.00148 (+3.89% of exact)  worst ratio 3.89%  uncorrected 0.69803  route 3/exact 1.023 to 1.193
+village_1_36   sigma 0.0189 min-eig 0.0310 non-positive 0 m2/m1 0.68668 +- 0.00039 (+0.15% of exact)  worst ratio 0.69%  uncorrected 0.67538  route 3/exact 1.023 to 1.191
+village_1_4    sigma 0.0233 min-eig 0.0301 non-positive 0 m2/m1 0.68804 +- 0.00056 (+0.35% of exact)  worst ratio 0.88%  uncorrected 0.67646  route 3/exact 1.023 to 1.191
+unsolved forms [0.6504 0.4394 0.4358] K/exact [1.248 1.938]
+done (345s)
+### P yukawa2.py c0_0.2 gpu 0 exit 0 (7414s)
+TRAIN S c0_0.2 village seed 1 seconds 665 curve 0.05658 0.01746 0.01411 0.01275 0.01193 0.01140 0.01112 0.01074 0.01062 0.01054 0.01039 0.01027 0.01021 0.01017 0.01014 0.01007 0.01002 0.00998 0.00996 0.00994 0.00993 0.00989 0.00987 0.00985 0.00984 0.00980 0.00977 0.00976 0.00975 0.00974 0.00971 0.00969 0.00967 0.00966 0.00966 0.00963 0.00961
+### S train.py c0_0.2 gpu 1 exit 0 (7444s)
+E1228 05:11:09.202366    3979 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 05:11:41.776341    4014 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+fit (305s)
+ARM S
+/kaggle/working/netsS/repairS_c0_0.2.npz 
+kappa integral against ring: rms difference/size 0.4726 pull 0.51
+exact ratios m_k/m1 [0.68562 0.47742 0.45915 0.4194  0.32402 0.27569 0.22364 0.18491 0.11209
+ 0.10301] 
+             errors [0.00199 0.00111 0.00134 0.00195 0.00093 0.00071 0.00056 0.00042 0.00027
+ 0.00025]
+scratch_0_36   sigma 0.0125 min-eig 0.0313 non-positive 0 m2/m1 0.68560 +- 0.00023 (-0.00% of exact)  worst ratio 0.34%  uncorrected 0.67466  route 3/exact 1.023 to 1.191
+scratch_0_4    sigma 0.0846 min-eig 0.0312 non-positive 0 m2/m1 0.67493 +- 0.00204 (-1.56% of exact)  worst ratio 11.56%  uncorrected 0.66003  route 3/exact 1.023 to 1.191
+scratch_1_36   sigma 0.0111 min-eig 0.0314 non-positive 0 m2/m1 0.68498 +- 0.00023 (-0.09% of exact)  worst ratio 0.46%  uncorrected 0.67408  route 3/exact 1.023 to 1.191
+scratch_1_4    sigma 0.0878 min-eig 0.0312 non-positive 0 m2/m1 0.66054 +- 0.00376 (-3.66% of exact)  worst ratio 7.36%  uncorrected 0.64917  route 3/exact 1.023 to 1.192
+village_0_0    sigma 0.0593 min-eig 0.0321 non-positive 0 m2/m1 0.70938 +- 0.00150 (+3.47% of exact)  worst ratio 3.47%  uncorrected 0.69522  route 3/exact 1.023 to 1.192
+village_0_36   sigma 0.0102 min-eig 0.0314 non-positive 0 m2/m1 0.68552 +- 0.00020 (-0.01% of exact)  worst ratio 0.26%  uncorrected 0.67468  route 3/exact 1.023 to 1.191
+village_0_4    sigma 0.0135 min-eig 0.0312 non-positive 0 m2/m1 0.68599 +- 0.00023 (+0.05% of exact)  worst ratio 0.16%  uncorrected 0.67511  route 3/exact 1.023 to 1.191
+village_1_0    sigma 0.0593 min-eig 0.0320 non-positive 0 m2/m1 0.70955 +- 0.00142 (+3.49% of exact)  worst ratio 3.49%  uncorrected 0.69553  route 3/exact 1.023 to 1.192
+village_1_36   sigma 0.0098 min-eig 0.0313 non-positive 0 m2/m1 0.68605 +- 0.00015 (+0.06% of exact)  worst ratio 0.19%  uncorrected 0.67519  route 3/exact 1.023 to 1.191
+village_1_4    sigma 0.0125 min-eig 0.0312 non-positive 0 m2/m1 0.68634 +- 0.00024 (+0.10% of exact)  worst ratio 0.32%  uncorrected 0.67536  route 3/exact 1.023 to 1.191
+unsolved forms [0.6504 0.4394 0.4358] K/exact [1.248 1.938]
+done (366s)
+### S yukawa2.py c0_0.2 gpu 1 exit 0 (7813s)
+E1228 05:17:48.749618    4979 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 05:17:58.717279    4980 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN P c1 scratch seed 0 seconds 640 curve 0.40930 0.34941 0.22459 0.21919 0.20586 0.19680 0.16954 0.15364 0.10884 0.06779 0.06540 0.04300 0.04193 0.03217 0.02951 0.02735 0.02653 0.02477 0.02398 0.02360 0.02318 0.02221 0.02181 0.02155 0.02137 0.02125 0.02093 0.02069 0.02052 0.02040 0.02031 0.02006 0.01990 0.01978 0.01969 0.01963 0.01943
+TRAIN S c1 scratch seed 0 seconds 672 curve 0.41761 0.17340 0.14075 0.11515 0.08645 0.06897 0.05447 0.04424 0.03956 0.03354 0.03012 0.02693 0.02541 0.02389 0.02189 0.02105 0.01994 0.01878 0.01829 0.01655 0.01582 0.01516 0.01409 0.01361 0.01330 0.01286 0.01232 0.01204 0.01187 0.01160 0.01130 0.01114 0.01103 0.01084 0.01063 0.01051 0.01043
+TRAIN P c1 scratch seed 1 seconds 629 curve 0.41103 0.39043 0.40041 0.23581 0.19349 0.16674 0.10582 0.09701 0.08687 0.06066 0.05589 0.04706 0.04396 0.04068 0.03927 0.03320 0.03114 0.02950 0.02762 0.02644 0.02578 0.02476 0.02379 0.02326 0.02244 0.02162 0.02124 0.02101 0.02050 0.02009 0.01984 0.01970 0.01961 0.01954 0.01933 0.01920 0.01911
+### P train.py c1 gpu 0 exit 0 (8756s)
+E1228 05:33:26.588439    5352 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN S c1 scratch seed 1 seconds 666 curve 0.41080 0.18527 0.17208 0.08886 0.05802 0.04194 0.03739 0.03061 0.02807 0.02411 0.02363 0.01946 0.01899 0.01619 0.01515 0.01471 0.01425 0.01355 0.01319 0.01297 0.01263 0.01221 0.01199 0.01184 0.01159 0.01132 0.01117 0.01093 0.01064 0.01049 0.01039 0.01023 0.01005 0.00994 0.00987 0.00975 0.00962
+### S train.py c1 gpu 1 exit 0 (9228s)
+E1228 05:41:21.805099    5522 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+E1228 05:41:31.889937    5523 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+TRAIN P c1_0.2 scratch seed 0 seconds 633 curve 0.39996 0.35989 0.24642 0.27109 0.21337 0.17179 0.11656 0.10347 0.08420 0.07648 0.06015 0.06089 0.05661 0.03987 0.03112 0.02854 0.02746 0.02692 0.02611 0.02521 0.02478 0.02451 0.02386 0.02338 0.02307 0.02285 0.02269 0.02258 0.02222 0.02199 0.02181 0.02168 0.02141 0.02108 0.02089 0.02075 0.02065
+TRAIN S c1_0.2 scratch seed 0 seconds 675 curve 0.40814 0.18204 0.14637 0.11102 0.08652 0.06622 0.05511 0.04840 0.03978 0.03511 0.03121 0.03047 0.02390 0.02154 0.02077 0.01990 0.01860 0.01799 0.01720 0.01622 0.01574 0.01520 0.01434 0.01391 0.01364 0.01325 0.01276 0.01253 0.01236 0.01209 0.01171 0.01153 0.01140 0.01132 0.01126 0.01110 0.01099
+TRAIN P c1_0.2 village seed 0 seconds 630 curve 0.11134 0.04422 0.03153 0.02733 0.02456 0.02291 0.02144 0.02094 0.02070 0.02014 0.01983 0.01965 0.01953 0.01945 0.01921 0.01908 0.01897 0.01889 0.01884 0.01866 0.01854 0.01846 0.01840 0.01836 0.01823 0.01814 0.01807 0.01803 0.01800 0.01790 0.01783 0.01777 0.01773 0.01771 0.01762 0.01756 0.01752
+TRAIN S c1_0.2 village seed 0 seconds 663 curve 0.09026 0.02764 0.01859 0.01633 0.01488 0.01387 0.01338 0.01176 0.01142 0.01125 0.01098 0.01071 0.01057 0.01048 0.01042 0.01025 0.01014 0.01006 0.01001 0.00997 0.00988 0.00981 0.00976 0.00973 0.00971 0.00965 0.00960 0.00957 0.00954 0.00953 0.00948 0.00945 0.00942 0.00940 0.00939 0.00938 0.00934
+TRAIN P c1_0.2 scratch seed 1 seconds 637 curve 0.40167 0.38810 0.36692 0.24554 0.17250 0.15000 0.10855 0.09541 0.07664 0.07096 0.05908 0.05239 0.04768 0.04330 0.03948 0.03802 0.03353 0.03188 0.03037 0.02828 0.02738 0.02668 0.02511 0.02437 0.02357 0.02244 0.02180 0.02145 0.02122 0.02107 0.02096 0.02065 0.02044 0.02030 0.02020 0.02013 0.01991
+TRAIN S c1_0.2 scratch seed 1 seconds 666 curve 0.40183 0.19839 0.26423 0.20133 0.10871 0.07636 0.06392 0.04908 0.03328 0.03830 0.02380 0.01622 0.01435 0.01386 0.01359 0.01311 0.01262 0.01235 0.01205 0.01151 0.01129 0.01113 0.01101 0.01085 0.01062 0.01049 0.01040 0.01034 0.01026 0.01010 0.01001 0.00997 0.00993 0.00990 0.00983 0.00978 0.00974
+TRAIN P c1_0.2 village seed 1 seconds 636 curve 0.10983 0.04321 0.03072 0.02664 0.02413 0.02235 0.02125 0.02086 0.02024 0.01987 0.01967 0.01954 0.01945 0.01912 0.01894 0.01881 0.01871 0.01864 0.01842 0.01829 0.01820 0.01814 0.01809 0.01794 0.01785 0.01779 0.01775 0.01772 0.01761 0.01754 0.01749 0.01745 0.01734 0.01725 0.01719 0.01715 0.01712
+### P train.py c1_0.2 gpu 0 exit 0 (11360s)
+fit (296s)
+ARM P
+/kaggle/working/netsP/repairP_c1_0.2.npz 
+kappa integral against ring: rms difference/size 1.4649 pull 1.17
+exact ratios m_k/m1 [0.53324 0.39486 0.3425  0.31309 0.24258 0.21847 0.15857 0.13071 0.10758
+ 0.04387] 
+             errors [0.00247 0.00103 0.00124 0.00127 0.00093 0.00068 0.00055 0.00046 0.00042
+ 0.00018]
+scratch_0_36   sigma 0.0204 min-eig 0.0332 non-positive 0 m2/m1 0.53207 +- 0.00028 (-0.22% of exact)  worst ratio 0.37%  uncorrected 0.54641  route 3/exact 1.011 to 1.111
+scratch_0_4    sigma 0.2144 min-eig 0.0316 non-positive 0 m2/m1 0.49060 +- 0.00262 (-8.00% of exact)  worst ratio 20.92%  uncorrected 0.50228  route 3/exact 1.018 to 1.116
+scratch_1_36   sigma 0.0200 min-eig 0.0326 non-positive 0 m2/m1 0.53222 +- 0.00021 (-0.19% of exact)  worst ratio 0.42%  uncorrected 0.54654  route 3/exact 1.011 to 1.111
+scratch_1_4    sigma 0.1810 min-eig 0.0301 non-positive 0 m2/m1 0.56075 +- 0.00269 (+5.16% of exact)  worst ratio 5.16%  uncorrected 0.57452  route 3/exact 1.018 to 1.118
+village_0_0    sigma 0.1205 min-eig 0.0325 non-positive 0 m2/m1 0.52853 +- 0.00176 (-0.88% of exact)  worst ratio 14.05%  uncorrected 0.54218  route 3/exact 1.011 to 1.110
+village_0_36   sigma 0.0176 min-eig 0.0340 non-positive 0 m2/m1 0.53262 +- 0.00018 (-0.12% of exact)  worst ratio 0.29%  uncorrected 0.54696  route 3/exact 1.011 to 1.111
+village_0_4    sigma 0.0248 min-eig 0.0338 non-positive 0 m2/m1 0.53260 +- 0.00030 (-0.12% of exact)  worst ratio 0.15%  uncorrected 0.54695  route 3/exact 1.012 to 1.111
+village_1_0    sigma 0.1203 min-eig 0.0324 non-positive 0 m2/m1 0.52831 +- 0.00184 (-0.92% of exact)  worst ratio 14.00%  uncorrected 0.54193  route 3/exact 1.011 to 1.110
+village_1_36   sigma 0.0172 min-eig 0.0333 non-positive 0 m2/m1 0.53254 +- 0.00021 (-0.13% of exact)  worst ratio 0.28%  uncorrected 0.54687  route 3/exact 1.011 to 1.111
+village_1_4    sigma 0.0250 min-eig 0.0333 non-positive 0 m2/m1 0.53133 +- 0.00033 (-0.36% of exact)  worst ratio 0.36%  uncorrected 0.54564  route 3/exact 1.012 to 1.111
+unsolved forms [0.5189 0.3555 0.2982] K/exact [1.289 2.115]
+done (351s)
+### P yukawa2.py c1_0.2 gpu 0 exit 0 (11714s)
+TRAIN S c1_0.2 village seed 1 seconds 666 curve 0.09048 0.02694 0.01801 0.01560 0.01407 0.01302 0.01223 0.01127 0.01102 0.01078 0.01045 0.01029 0.01014 0.00981 0.00967 0.00957 0.00950 0.00937 0.00923 0.00915 0.00909 0.00905 0.00896 0.00887 0.00882 0.00879 0.00877 0.00875 0.00869 0.00866 0.00864 0.00862 0.00856 0.00853 0.00850 0.00848 0.00847
+### S train.py c1_0.2 gpu 1 exit 0 (11975s)
+E1228 06:27:05.091000    6577 cuda_timer.cc:88] Delay kernel timed out: measured time has sub-optimal accuracy. There may be a missing warmup execution, please investigate in Nsight Systems.
+fit (287s)
+ARM S
+/kaggle/working/netsS/repairS_c1_0.2.npz 
+kappa integral against ring: rms difference/size 1.4649 pull 1.17
+exact ratios m_k/m1 [0.53324 0.39486 0.3425  0.31309 0.24258 0.21847 0.15857 0.13071 0.10758
+ 0.04387] 
+             errors [0.00247 0.00103 0.00124 0.00127 0.00093 0.00068 0.00055 0.00046 0.00042
+ 0.00018]
+scratch_0_36   sigma 0.0114 min-eig 0.0338 non-positive 0 m2/m1 0.53332 +- 0.00020 (+0.02% of exact)  worst ratio 0.05%  uncorrected 0.54767  route 3/exact 1.011 to 1.111
+scratch_0_4    sigma 0.0923 min-eig 0.0344 non-positive 0 m2/m1 0.49750 +- 0.00146 (-6.70% of exact)  worst ratio 13.69%  uncorrected 0.51052  route 3/exact 1.010 to 1.110
+scratch_1_36   sigma 0.0102 min-eig 0.0336 non-positive 0 m2/m1 0.53338 +- 0.00017 (+0.03% of exact)  worst ratio 0.03%  uncorrected 0.54774  route 3/exact 1.011 to 1.111
+scratch_1_4    sigma 0.1221 min-eig 0.0303 non-positive 0 m2/m1 0.53185 +- 0.00315 (-0.26% of exact)  worst ratio 6.51%  uncorrected 0.54609  route 3/exact 1.014 to 1.113
+village_0_0    sigma 0.0979 min-eig 0.0338 non-positive 0 m2/m1 0.52709 +- 0.00177 (-1.15% of exact)  worst ratio 13.70%  uncorrected 0.54064  route 3/exact 1.011 to 1.110
+village_0_36   sigma 0.0097 min-eig 0.0337 non-positive 0 m2/m1 0.53320 +- 0.00016 (-0.01% of exact)  worst ratio 0.04%  uncorrected 0.54756  route 3/exact 1.011 to 1.111
+village_0_4    sigma 0.0157 min-eig 0.0338 non-positive 0 m2/m1 0.53201 +- 0.00028 (-0.23% of exact)  worst ratio 0.32%  uncorrected 0.54632  route 3/exact 1.011 to 1.111
+village_1_0    sigma 0.0982 min-eig 0.0338 non-positive 0 m2/m1 0.52747 +- 0.00183 (-1.08% of exact)  worst ratio 13.71%  uncorrected 0.54102  route 3/exact 1.011 to 1.110
+village_1_36   sigma 0.0089 min-eig 0.0337 non-positive 0 m2/m1 0.53312 +- 0.00013 (-0.02% of exact)  worst ratio 0.06%  uncorrected 0.54748  route 3/exact 1.011 to 1.111
+village_1_4    sigma 0.0150 min-eig 0.0339 non-positive 0 m2/m1 0.53151 +- 0.00023 (-0.32% of exact)  worst ratio 0.46%  uncorrected 0.54582  route 3/exact 1.011 to 1.111
+unsolved forms [0.5189 0.3555 0.2982] K/exact [1.289 2.115]
+done (347s)
+### S yukawa2.py c1_0.2 gpu 1 exit 0 (12325s)
+DONE (12325s)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 284304 bytes to __results__.html
