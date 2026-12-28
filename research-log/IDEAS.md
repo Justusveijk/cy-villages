@@ -28,7 +28,8 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   networks' advantage is not the training set.
 - [next, GPU] Zero-shot radius of the new network setup (sigma 0.02) vs the classical sigma^1.8 trend.
 - [done 27 Dec] **Lopsidedness on the bicubic:** PR 21 of 60, ~6x spread; random moves near the stiff end.
-- [next, CPU] The Z3xZ3-invariant bicubic family (action from 0809.4681): read the action, sample it, repeat.
+- [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
+- [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
   zero-shot sigma along classical-stiff vs classical-soft directions. Can the cheap classical axes
   predict where the networks are fragile? That would make the CPU method a planning tool.

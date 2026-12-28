@@ -1,0 +1,2 @@
+a=1: 72 fixed points checked; min |P| there over 5 invariant P = 1.657e-02; min max|dP| on X = 1.507e-01
+a=2: 72 fixed points checked; min |P| there over 5 invariant P = 9.344e-03; min max|dP| on X = 4.727e-02
