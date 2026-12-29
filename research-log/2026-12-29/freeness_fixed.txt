@@ -1,0 +1,4 @@
+a=1: invariance group (p,q,r) = [(0, 0, 0), (0, 1, 1), (0, 2, 2), (1, 0, 1), (1, 1, 2), (1, 2, 0), (2, 0, 2), (2, 1, 0), (2, 2, 1)]
+a=1: 72 fixed points of the true group; min |P| over 5 invariant P = 1.408e-02
+a=2: invariance group (p,q,r) = [(0, 0, 0), (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 1, 1), (1, 2, 0), (2, 0, 1), (2, 1, 0), (2, 2, 2)]
+a=2: 72 fixed points of the true group; min |P| over 5 invariant P = 3.013e-03
