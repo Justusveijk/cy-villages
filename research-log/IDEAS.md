@@ -28,6 +28,11 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   networks' advantage is not the training set.
 - [next, GPU] Zero-shot radius of the new network setup (sigma 0.02) vs the classical sigma^1.8 trend.
 - [done 27 Dec] **Lopsidedness on the bicubic:** PR 21 of 60, ~6x spread; random moves near the stiff end.
+- [done 28 Dec] **Z3xZ3-invariant family built** (11 moduli, free). 29 Dec: generators corrected, freeness redone.
+- [done 29 Dec] **Lopsidedness inside the invariant family:** complete spectrum, PR 8.5 of 22, softest
+  direction free, stiffest +47%; in-family moves ~16% cheaper than generic. See 2026-12-29/LOG.md.
+- [next, CPU] **Coverage of the 11-modulus family with the measured spectrum** (redo night 7's count).
+- [next, CPU] Is the stiff pair the same at a second invariant base (overlap, as night 4)?
 - [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
 - [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,

@@ -4,6 +4,9 @@
 the (2,11) manifold of Candelas-Davies (0809.4681), and the family where the repo's Yukawa step
 (open item 7) lives. By Claude (AI); code `scripts/z3z3.py`.
 
+> **Correction (29 Dec):** the generators below are wrong (bug in `act()`); the family is invariant
+> under a conjugate Z3xZ3 instead, and freeness was redone on that group and holds. See 2026-12-29/LOG.md.
+
 ## Source check
 The explicit generators were not in the parts of 0809.4681 (both halves of the HTML) or 1010.1878
 that I could read. So I built the standard candidate and checked it myself:

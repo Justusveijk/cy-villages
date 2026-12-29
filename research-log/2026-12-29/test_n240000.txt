@@ -1,0 +1,12 @@
+top       +1 zero-shot 0.2624 own 0.1826 penalty 1.437
+top       -1 zero-shot 0.3090 own 0.2045 penalty 1.511
+bottom    +1 zero-shot 0.1864 own 0.1875 penalty 0.994
+bottom    -1 zero-shot 0.1838 own 0.1838 penalty 1.000
+rand_inv  +1 zero-shot 0.2059 own 0.1970 penalty 1.045
+rand_inv  -1 zero-shot 0.1927 own 0.1805 penalty 1.068
+rand_inv2 +1 zero-shot 0.2215 own 0.1842 penalty 1.202
+rand_inv2 -1 zero-shot 0.2009 own 0.1925 penalty 1.044
+rand_gen  +1 zero-shot 0.2037 own 0.1866 penalty 1.092
+rand_gen  -1 zero-shot 0.2030 own 0.1864 penalty 1.089
+rand_gen2 +1 zero-shot 0.2123 own 0.1935 penalty 1.097
+rand_gen2 -1 zero-shot 0.2010 own 0.1861 penalty 1.080
