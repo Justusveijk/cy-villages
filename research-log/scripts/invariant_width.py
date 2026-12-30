@@ -6,9 +6,9 @@ _a = sys.argv[1:]; sys.argv = [sys.argv[0], '--k=2']
 import bicubic_balanced as B, bicubic_sampler as S, z3z3 as Z
 import bicubic_width as W                      # gauge_basis(c)
 from multiprocessing import Pool
-NTR = int(os.environ.get('NTR', 60000)); EPS0, ND = 0.15, 22; WD = '../2026-12-29/cache' + ('' if NTR == 60000 else f'_n{NTR}'); os.makedirs(WD, exist_ok=True)
+NTR = int(os.environ.get('NTR', 60000)); EPS0, ND = 0.15, 22; BASE = int(os.environ.get('BASE', 0)); WD = '../2026-12-29/cache' + ('' if NTR == 60000 else f'_n{NTR}') + ('' if BASE == 0 else f'_b{BASE}'); os.makedirs(WD, exist_ok=True)
 Bv = Z.inv_basis(1)                            # 100 x 12, orthonormal
-r0 = np.random.default_rng(0); c0 = Bv @ (r0.normal(size=12) + 1j * r0.normal(size=12)); c0 /= np.linalg.norm(c0)
+r0 = np.random.default_rng(BASE); c0 = Bv @ (r0.normal(size=12) + 1j * r0.normal(size=12)); c0 /= np.linalg.norm(c0)
 Q = Bv - np.outer(c0, c0.conj() @ Bv); U_, s_, _ = np.linalg.svd(Q, full_matrices=False); Cinv = U_[:, :11]   # 11 complex dirs
 Qg, RANK = W.gauge_basis(c0)
 def inv_dir(i): return Cinv[:, i % 11] * (1 if i < 11 else 1j)
@@ -36,13 +36,13 @@ def sec_action(g):
     s = B.sections(z)[0]; sg = B.sections(zz)[0]; return np.linalg.lstsq(s, sg, rcond=None)[0].T
 if __name__ == '__main__':
     if _a[0] == 'resp':
-        jobs = [('base', 0, 11), ('base', 0, 12)] + [('inv', i, 11) for i in range(ND)] + [('gen', i, 11) for i in range(ND)] + [('inv', i, 12) for i in range(4)] + [('gen', i, 12) for i in range(4)]
+        jobs = [('base', 0, 11), ('base', 0, 12)] + [('inv', i, 11) for i in range(ND)] + ([('gen', i, 11) for i in range(ND)] if BASE == 0 else []) + [('inv', i, 12) for i in range(4)] + ([('gen', i, 12) for i in range(4)] if BASE == 0 else [])
         with Pool(4) as p: p.map(job, jobs)
         print('gauge rank', RANK, '| invariance of c0 under g1, g2:',
               [float(np.abs(Z.matrix(g) @ c0 - c0).max()) for g in ((1, 0),)], float(np.abs(np.diag(Z.act((0, 1))[1]) @ c0 - c0).max()))
     elif _a[0] == 'report':
         b11, b12 = vec(np.load(f'{WD}/base_0_11.npy')), vec(np.load(f'{WD}/base_0_12.npy'))
-        R = {k: np.stack([vec(np.load(f'{WD}/{k}_{i}_11.npy')) - b11 for i in range(ND)]) for k in ('inv', 'gen')}
+        R = {k: np.stack([vec(np.load(f'{WD}/{k}_{i}_11.npy')) - b11 for i in range(ND)]) for k in (('inv', 'gen') if BASE == 0 else ('inv',))}
         for k in R:
             crn = [np.linalg.norm(vec(np.load(f'{WD}/{k}_{i}_12.npy')) - b12 - R[k][i]) for i in range(4)]
             n = np.linalg.norm(R[k], axis=1); U, s, _ = np.linalg.svd(R[k], full_matrices=False); np.save(f'{WD}/U_{k}.npy', U)

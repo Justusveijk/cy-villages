@@ -1,0 +1,20 @@
+--- candidate a=1: commute? True
+  sector (0,0): dimension 12 -> h21 11
+  sector (0,1): dimension 11 -> h21 10
+  sector (0,2): dimension 11 -> h21 10
+  sector (1,0): dimension 11 -> h21 10
+  sector (1,1): dimension 11 -> h21 10
+  sector (1,2): dimension 11 -> h21 10
+  sector (2,0): dimension 11 -> h21 10
+  sector (2,1): dimension 11 -> h21 10
+  sector (2,2): dimension 11 -> h21 10
+--- candidate a=2: commute? True
+  sector (0,0): dimension 12 -> h21 11
+  sector (0,1): dimension 11 -> h21 10
+  sector (0,2): dimension 11 -> h21 10
+  sector (1,0): dimension 11 -> h21 10
+  sector (1,1): dimension 11 -> h21 10
+  sector (1,2): dimension 11 -> h21 10
+  sector (2,0): dimension 11 -> h21 10
+  sector (2,1): dimension 11 -> h21 10
+  sector (2,2): dimension 11 -> h21 10
