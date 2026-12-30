@@ -37,7 +37,7 @@ def sec_action(g):
 if __name__ == '__main__':
     if _a[0] == 'resp':
         jobs = [('base', 0, 11), ('base', 0, 12)] + [('inv', i, 11) for i in range(ND)] + ([('gen', i, 11) for i in range(ND)] if BASE == 0 else []) + [('inv', i, 12) for i in range(4)] + ([('gen', i, 12) for i in range(4)] if BASE == 0 else [])
-        with Pool(4) as p: p.map(job, jobs)
+        with Pool(int(os.environ.get('NPROC', 4))) as p: p.map(job, jobs)
         print('gauge rank', RANK, '| invariance of c0 under g1, g2:',
               [float(np.abs(Z.matrix(g) @ c0 - c0).max()) for g in ((1, 0),)], float(np.abs(np.diag(Z.act((0, 1))[1]) @ c0 - c0).max()))
     elif _a[0] == 'report':

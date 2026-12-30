@@ -1,0 +1,2 @@
+top-2: mean cos^2 0.400 (angles cos^2 [0.664 0.137]) | chance 0.101 +- 0.063
+top-4: mean cos^2 0.407 (angles cos^2 [0.837 0.588 0.202 0.002]) | chance 0.199 +- 0.054

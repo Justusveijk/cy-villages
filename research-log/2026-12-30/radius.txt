@@ -18,3 +18,23 @@
   sector (2,0): dimension 11 -> h21 10
   sector (2,1): dimension 11 -> h21 10
   sector (2,2): dimension 11 -> h21 10
+dir  0 eps 0.1 zero-shot 0.1985 own 0.1817 penalty 1.092
+dir  0 eps 0.2 zero-shot 0.2624 own 0.1826 penalty 1.437
+dir  0 eps 0.4 zero-shot 0.3206 own 0.1891 penalty 1.695
+dir  0 eps 0.8 zero-shot 0.3828 own 0.1852 penalty 2.067
+dir  2 eps 0.1 zero-shot 0.1935 own 0.1877 penalty 1.031
+dir  2 eps 0.2 zero-shot 0.2146 own 0.1852 penalty 1.159
+dir  2 eps 0.4 zero-shot 0.2870 own 0.1711 penalty 1.677
+dir  2 eps 0.8 zero-shot 0.4659 own 0.1831 penalty 2.545
+dir  8 eps 0.1 zero-shot 0.1996 own 0.1929 penalty 1.035
+dir  8 eps 0.2 zero-shot 0.2165 own 0.1980 penalty 1.093
+dir  8 eps 0.4 zero-shot 0.2474 own 0.2019 penalty 1.225
+dir  8 eps 0.8 zero-shot 0.2919 own 0.1888 penalty 1.546
+dir 14 eps 0.1 zero-shot 0.1821 own 0.1849 penalty 0.984
+dir 14 eps 0.2 zero-shot 0.1777 own 0.1803 penalty 0.986
+dir 14 eps 0.4 zero-shot 0.1878 own 0.1793 penalty 1.048
+dir 14 eps 0.8 zero-shot 0.2350 own 0.1866 penalty 1.259
+dir 21 eps 0.1 zero-shot 0.1874 own 0.1881 penalty 0.996
+dir 21 eps 0.2 zero-shot 0.1864 own 0.1875 penalty 0.994
+dir 21 eps 0.4 zero-shot 0.1825 own 0.1822 penalty 1.002
+dir 21 eps 0.8 zero-shot 0.1884 own 0.1750 penalty 1.077
