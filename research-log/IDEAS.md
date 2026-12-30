@@ -31,8 +31,12 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [done 28 Dec] **Z3xZ3-invariant family built** (11 moduli, free). 29 Dec: generators corrected, freeness redone.
 - [done 29 Dec] **Lopsidedness inside the invariant family:** complete spectrum, PR 8.5 of 22, softest
   direction free, stiffest +47%; in-family moves ~16% cheaper than generic. See 2026-12-29/LOG.md.
-- [next, CPU] **Coverage of the 11-modulus family with the measured spectrum** (redo night 7's count).
-- [next, CPU] Is the stiff pair the same at a second invariant base (overlap, as night 4)?
+- [done 30 Dec] **Coverage of the 11-modulus family:** ~10^2 classical villages (10^1-10^3); ~10^11 if
+  radii shrink to network accuracy (rough). Stiff directions partly shared at a second base (0.40 vs
+  chance 0.10). See 2026-12-30/LOG.md.
+- [next, GPU] Network lopsidedness and radius inside the invariant family (replaces the 0.22 guess).
+- [next, CPU] Radius vs k inside the family (k=3 needs the invariant quotient basis) to test the
+  "accuracy drives the count" scaling without networks.
 - [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
 - [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,
