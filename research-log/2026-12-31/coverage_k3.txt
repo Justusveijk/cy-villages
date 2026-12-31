@@ -4,3 +4,6 @@ k=2 (fit, no 0.8 cap): count 10^1.9, 8 directions
 k=3 (rescaled): count 10^7.2, 18 directions
 extrapolated to sigma 0.045: count 10^25.2, 22 directions
 extrapolated to sigma 0.02: count 10^41.2, 22 directions
+sigma 0.08: classical trend 10^13.9 (22 dirs); with network 3x bonus 10^3.4
+sigma 0.05: classical trend 10^23.2 (22 dirs); with network 3x bonus 10^12.7
+sigma 0.02: classical trend 10^41.2 (22 dirs); with network 3x bonus 10^30.7

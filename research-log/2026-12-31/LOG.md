@@ -50,3 +50,17 @@ Trend prediction (sigma ratio 0.608)^1.8 = 0.41. Direction 0's ratio 0.45 is wit
 ## Limits
 Two directions measured at k=3, the other 20 rescaled; base 0 only; extrapolation beyond k=3 assumes
 the exponents stay fixed; k >= 4 needs a proper quotient basis.
+
+## Addendum: counts at the accuracy physics needs
+The precision-gap thread (PR 6, folder requirement/, 25 Dec; a different manifold, the tetra-quadric of
+2402.01615) found quark masses within 1% of the finest metric at sigma ~0.08 and within 0.25% at ~0.02;
+arXiv 2611.21751 reports realistic quark masses at sigma 0.0215. Not re-checked tonight. Using night
+16's exponents (classical trend), and night 10's ~3x network radius bonus as a rough second column:
+| sigma | classical trend | with network bonus |
+|---|---|---|
+| 0.08 | 10^14 | 10^3 |
+| 0.05 | 10^23 | 10^13 |
+| 0.02 | 10^41 | 10^31 |
+So a few thousand network villages could cover the family only at the loose end (1% masses), and only
+if the networks keep their 3x bonus inside this family (untested, GPU). At sigma 0.02 no tiling of the
+whole family is feasible; targeted regions or a path through moduli space are the realistic use.
