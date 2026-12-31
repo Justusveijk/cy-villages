@@ -1,4 +1,4 @@
-# Follow-up of PLAN.md: the count at T = 0.08 with a wider mixture of directions.   python recount.py BASE   (CPU about 25 minutes, GPU a few)
+# Follow-up of PLAN.md: the count at T = 0.08 with a wider mixture of directions.   python recount.py BASE   (a few minutes on a GPU; use kaggle_recount.py)
 import sys, os, gzip, numpy as np, scan, shapes, verdicts
 from concurrent.futures import ThreadPoolExecutor
 POW = (1, .75, .5, .25, 0); A = np.array([.06, .1, .15, .21, .3, .42, .6, .9, 1.4]); T = .08

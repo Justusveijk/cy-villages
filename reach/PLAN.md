@@ -42,5 +42,5 @@ About 2.5 hours of Kaggle (2x T4); 11.2 of 30 weekly hours are left. Stops itsel
 
 ## Follow-up after the first results (31 Dec, written before it was run)
 Two checks of Part 2 failed: the effective sample is 8 to 55 instead of 40 at T = 0.08, and at small angles the weighted directions missed the stiff side of the village (check 4). By the rules above Part 2 is INCONCLUSIVE as first run.
-`recount.py` repeats it (n0, c0 on CPU; n1, c1 on Kaggle) with the stored networks (seed 0) and a wider mixture of directions: 5 x 300 new directions per centre, drawn from the fitted ellipsoid with its axis costs raised to the powers 1, 0.75, 0.5, 0.25 and 0 (0 is uniform), all weighted by the one mixture density.
+`recount.py` repeats it with the stored networks (seed 0) and a wider mixture of directions: 5 x 300 new directions per centre, drawn from the fitted ellipsoid with its axis costs raised to the powers 1, 0.75, 0.5, 0.25 and 0 (0 is uniform), all weighted by the one mixture density.
 T = 0.08 only, new points, none of the old directions. Same limits: effective sample at least 40 in all centres, check 4 within 3 standard errors at angles 0.15, 0.21 and 0.3, and the verdict limits 10^4 and 10^5 unchanged.
