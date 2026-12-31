@@ -35,8 +35,9 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
   radii shrink to network accuracy (rough). Stiff directions partly shared at a second base (0.40 vs
   chance 0.10). See 2026-12-30/LOG.md.
 - [next, GPU] Network lopsidedness and radius inside the invariant family (replaces the 0.22 guess).
-- [next, CPU] Radius vs k inside the family (k=3 needs the invariant quotient basis) to test the
-  "accuracy drives the count" scaling without networks.
+- [done 31 Dec] **Radius vs k inside the family:** k=3 radii 0.45x (stiff) and 0.34x (middle) of k=2,
+  matching the sigma^1.8 trend; count 10^2 -> 10^7; slab gets rounder with accuracy. See 2026-12-31/LOG.md.
+- [next, ask] What sigma does the Yukawa step actually need? That fixes which count is the real one.
 - [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
 - [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,

@@ -1,0 +1,6 @@
+k=2 radii {0: 0.237, 8: 0.724} | k=3 radii {0: 0.106, 8: 0.244}
+ratio {0: 0.447, 8: 0.337} | exponent {0: np.float64(1.62), 8: np.float64(2.19)} | trend prediction (sigma ratio 0.608)^1.8 = 0.409
+k=2 (fit, no 0.8 cap): count 10^1.9, 8 directions
+k=3 (rescaled): count 10^7.2, 18 directions
+extrapolated to sigma 0.045: count 10^25.2, 22 directions
+extrapolated to sigma 0.02: count 10^41.2, 22 directions

@@ -1,0 +1,28 @@
+--- candidate a=1: commute? True
+  sector (0,0): dimension 12 -> h21 11
+  sector (0,1): dimension 11 -> h21 10
+  sector (0,2): dimension 11 -> h21 10
+  sector (1,0): dimension 11 -> h21 10
+  sector (1,1): dimension 11 -> h21 10
+  sector (1,2): dimension 11 -> h21 10
+  sector (2,0): dimension 11 -> h21 10
+  sector (2,1): dimension 11 -> h21 10
+  sector (2,2): dimension 11 -> h21 10
+--- candidate a=2: commute? True
+  sector (0,0): dimension 12 -> h21 11
+  sector (0,1): dimension 11 -> h21 10
+  sector (0,2): dimension 11 -> h21 10
+  sector (1,0): dimension 11 -> h21 10
+  sector (1,1): dimension 11 -> h21 10
+  sector (1,2): dimension 11 -> h21 10
+  sector (2,0): dimension 11 -> h21 10
+  sector (2,1): dimension 11 -> h21 10
+  sector (2,2): dimension 11 -> h21 10
+dir  0 eps 0.1 zero-shot 0.1572 own 0.1103 penalty 1.425 it 10
+dir  0 eps 0.2 zero-shot 0.2622 own 0.1117 penalty 2.347 it 10
+dir  0 eps 0.4 zero-shot 0.3755 own 0.1152 penalty 3.259 it 9
+dir  0 eps 0.8 zero-shot 0.5056 own 0.1122 penalty 4.504 it 9
+dir  8 eps 0.1 zero-shot 0.1312 own 0.1171 penalty 1.120 it 10
+dir  8 eps 0.2 zero-shot 0.1615 own 0.1199 penalty 1.346 it 10
+dir  8 eps 0.4 zero-shot 0.2269 own 0.1204 penalty 1.885 it 9
+dir  8 eps 0.8 zero-shot 0.3313 own 0.1127 penalty 2.941 it 10
