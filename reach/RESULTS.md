@@ -1,4 +1,4 @@
-NULL (no small atlas: covering the family with untrained villages takes at least about 10^12 of them at sigma 0.08, not a thousand)
+NULL (no small atlas: covering the family with untrained villages takes at least 10^11 to 10^12 of them at sigma 0.08, not a thousand)
 
 # Networks keep most of their extra reach in the symmetric family, but the village count was far too low
 
