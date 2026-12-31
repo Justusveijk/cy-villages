@@ -10,6 +10,11 @@ NTR = int(os.environ.get('NTR', 60000)); EPS0, ND = 0.15, 22; BASE = int(os.envi
 Bv = Z.inv_basis(1)                            # 100 x 12, orthonormal
 r0 = np.random.default_rng(BASE); c0 = Bv @ (r0.normal(size=12) + 1j * r0.normal(size=12)); c0 /= np.linalg.norm(c0)
 Q = Bv - np.outer(c0, c0.conj() @ Bv); U_, s_, _ = np.linalg.svd(Q, full_matrices=False); Cinv = U_[:, :11]   # 11 complex dirs
+# inv_basis's SVD basis of a degenerate projector depends on LAPACK threading (found night 16), so c0/Cinv
+# are frozen to files written by the multithreaded runs of nights 14-15; reuse them in every process.
+_BF = f'../2026-12-29/basis_b{BASE}.npz'
+if os.path.exists(_BF): _z = np.load(_BF); c0, Cinv = _z['c0'], _z['Cinv']
+else: np.savez(_BF, c0=c0, Cinv=Cinv)
 Qg, RANK = W.gauge_basis(c0)
 def inv_dir(i): return Cinv[:, i % 11] * (1 if i < 11 else 1j)
 def gen_dir(i):

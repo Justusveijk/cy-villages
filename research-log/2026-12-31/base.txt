@@ -1,0 +1,3 @@
+k3 base sigma 0.11487177302117493 iterations 10
+warm (other start) vs cold |dA|/|A| 6.28285877049637e-05 iterations 11
+k2 base sigma 0.40520823599941863
