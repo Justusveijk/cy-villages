@@ -1,0 +1,32 @@
+PART 1 bonus = reach / classical trend at the same own sigma (n0)
+  S 0_0.05   own 0.0505  reach 0.0684 0.1473  trend 0.0280 0.0403  bonus 2.44 3.66
+  S 0_0.08   own 0.0840  reach 0.1231 0.3569  trend 0.0638 0.1228  bonus 1.93 2.91
+  S 0_sharp  own 0.0113  reach 0.0140 0.0276  trend 0.0025 0.0015  bonus 5.64 18.15
+  S 1_0.05   own 0.0492  reach 0.0657 0.1403  trend 0.0268 0.0381  bonus 2.45 3.68
+  S 1_0.08   own 0.0720  reach 0.1090 0.2689  trend 0.0497 0.0876  bonus 2.19 3.07
+  S 1_sharp  own 0.0108  reach 0.0133 0.0266  trend 0.0023 0.0014  bonus 5.75 19.27
+  N 0_0.05   own 0.0562  reach 0.0508 0.1098  trend 0.0333 0.0510  bonus 1.53 2.15
+  N 0_0.08   own 0.0879  reach 0.0767 0.1749  trend 0.0686 0.1356  bonus 1.12 1.29
+  N 0_sharp  own 0.0228  reach 0.0211 0.0419  trend 0.0077 0.0071  bonus 2.74 5.92
+  N 1_0.05   own 0.0563  reach 0.0507 0.1090  trend 0.0333 0.0511  bonus 1.52 2.13
+  N 1_0.08   own 0.0741  reach 0.0643 0.1394  trend 0.0521 0.0935  bonus 1.23 1.49
+  N 1_sharp  own 0.0203  reach 0.0189 0.0370  trend 0.0064 0.0055  bonus 2.96 6.75
+PART 2 log10 of the smallest number of villages: planned estimate, and all 900 directions pooled (weights 1/mixture density); effective sample in brackets
+  S T 0.03 n0: 22.67 (119) pooled 22.68 (257) n1: 22.48 (152) pooled 22.48 (286) c0: 21.16 (144) pooled 21.18 (347) c1: 21.54 (56) pooled 21.59 (308) | mean 21.96 pooled 21.98
+  S T 0.05 n0: 17.15 (25) pooled 17.19 (40) n1: 16.73 (39) pooled 16.72 (79) c0: 15.73 (82) pooled 15.76 (223) c1: 16.22 (77) pooled 16.25 (164) | mean 16.46 pooled 16.48
+  S T 0.08 n0: 12.28 (8) pooled 12.34 (11) n1: 11.88 (25) pooled 11.88 (52) c0: 11.14 (55) pooled 11.13 (139) c1: 11.46 (27) pooled 11.56 (45) | mean 11.69 pooled 11.73
+  S T 0.12 n0: 8.22 (9) pooled 8.31 (21) n1: 7.73 (8) pooled 7.79 (15) c0: 7.15 (11) pooled 7.17 (26) c1: 7.32 (4) pooled 7.54 (7) | mean 7.60 pooled 7.70
+  N T 0.03 n0: 28.65 (152) pooled 28.63 (247) c0: 27.66 (108) pooled 27.63 (204) | mean 28.16 pooled 28.13
+  N T 0.05 n0: 21.08 (196) pooled 21.14 (369) c0: 19.67 (201) pooled 19.63 (350) | mean 20.38 pooled 20.38
+  N T 0.08 n0: 15.89 (121) pooled 15.93 (209) c0: 14.36 (94) pooled 14.35 (191) | mean 15.12 pooled 15.14
+  N T 0.12 n0: 11.75 (66) pooled 11.80 (111) c0: 10.19 (18) pooled 10.19 (43) | mean 10.97 pooled 11.00
+CHECK 4 share of uniform directions with sigma <= 0.08: counted, and predicted by the weighted directions (z)
+  n0 counted [0.95  0.405 0.025] weighted [1.    1.    0.025] z [ 3.2 17.1  0. ] effective sample of the weights 12.7
+  n1 counted [0.975 0.57  0.03 ] weighted [1.    1.    0.046] z [ 2.3 12.3  0.8] effective sample of the weights 12.0
+  c0 counted [1.   0.88 0.15] weighted [1.    1.    0.166] z [-0.   5.2  0.3] effective sample of the weights 13.2
+  c1 counted [0.84  0.355 0.02 ] weighted [1.    1.    0.133] z [ 6.2 19.1  2.2] effective sample of the weights 11.0
+RECOUNT T 0.08, wider mixture, 1500 new directions
+  n0: villages 10^12.33, relative error 0.14, effective sample 51, mean weight 0.98 | inside counted [0.95  0.405 0.025] weighted [0.963 0.431 0.015] z [ 0.7  0.6 -0.9]
+  n1: villages 10^11.69, relative error 0.13, effective sample 60, mean weight 1.01 | inside counted [0.975 0.57  0.03 ] weighted [0.977 0.64  0.048] z [0.1 1.7 1.4]
+  c0: villages 10^11.03, relative error 0.12, effective sample 64, mean weight 0.98 | inside counted [1.   0.88 0.15] weighted [1.    0.852 0.137] z [ 0.  -1.  -0.5]
+  c1: villages 10^11.63, relative error 0.12, effective sample 72, mean weight 1.01 | inside counted [0.84  0.355 0.02 ] weighted [0.822 0.356 0.022] z [-0.5  0.   0.2]

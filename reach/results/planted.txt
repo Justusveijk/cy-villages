@@ -1,0 +1,1 @@
+40 planted villages with refined axes, p/exact quantiles 10/50/90% [0.91 0.98 1.08] median effective sample 207.0
