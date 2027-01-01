@@ -37,7 +37,12 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [next, GPU] Network lopsidedness and radius inside the invariant family (replaces the 0.22 guess).
 - [done 31 Dec] **Radius vs k inside the family:** k=3 radii 0.45x (stiff) and 0.34x (middle) of k=2,
   matching the sigma^1.8 trend; count 10^2 -> 10^7; slab gets rounder with accuracy. See 2026-12-31/LOG.md.
-- [next, ask] What sigma does the Yukawa step actually need? That fixes which count is the real one.
+- [done 31 Dec] Needed sigma taken from the precision-gap thread (0.02-0.08): whole family 10^14-10^41.
+- [done 1 Jan] **Path across the family:** 1 village (k=2), 4 (k=3); extrapolated ~10-100 at sigma
+  0.02-0.08. Sweeps are cheap, atlases are not. See 2027-01-01/LOG.md.
+- [next, GPU] A real sweep: chain of warm-started network villages along this path, count vs prediction.
+- [next, CPU] Which paths matter physically: the conifold route from the (2,11) quotient to X^{3,3}
+  (Triadophilia 0706.3134) as the sweep target.
 - [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
 - [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,

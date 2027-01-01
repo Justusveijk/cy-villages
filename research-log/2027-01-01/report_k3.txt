@@ -1,0 +1,6 @@
+k=3: FS angle 1.411 rad, chord |c1-c0| 1.297; own sigma 0.106-0.134, max own/neighbours 1.08; iterations 8-10; diag 0.0e+00
+threshold 1.3: villages 5; mean one-sided reach 0.131
+threshold 1.5: villages 4; mean one-sided reach 0.178
+threshold 2.0: villages 3; mean one-sided reach 0.266
+k3 P from start every 4: [1.   1.26 1.76 2.36 2.97 3.6  4.17 4.58 4.65 4.46 4.15]
+from middle: [5.68 4.36 3.32 2.24 1.33 1.   1.26 2.03 2.85 3.52 3.96]
