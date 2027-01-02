@@ -43,6 +43,11 @@ Status: [done] tried, see the dated log; [next] queued; [later] needs GPU, cymyc
 - [next, GPU] A real sweep: chain of warm-started network villages along this path, count vs prediction.
 - [next, CPU] Which paths matter physically: the conifold route from the (2,11) quotient to X^{3,3}
   (Triadophilia 0706.3134) as the sweep target.
+- [done 2 Jan] **Sweep toward a nodal symmetric shape:** inconclusive; k=2,3 metrics don't see the node
+  (flat sigma, last village reaches d=0.003). See 2027-01-02/LOG.md.
+- [next, CPU] Local error near the node: sigma restricted to points within distance r of z*
+  (importance-sample near z*) vs d. Tests whether the average sigma hides a local blow-up.
+- [next, GPU] Same sweep with networks at sigma ~0.02.
 - [done 28 Dec] **Z3xZ3-invariant family built and verified** (11 moduli, free action). scripts/z3z3.py.
 - [next, CPU] Lopsidedness inside the invariant family (11 directions only, so all of them can be measured).
 - [next, GPU] **Lopsidedness in the real networks:** 20-30 directions on the bicubic, specialist A,

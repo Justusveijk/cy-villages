@@ -1,0 +1,25 @@
+path length 1.474 rad; iterations 7-10; diag dev 0.0e+00
+d 1.4741 own sigma 0.1168 reach toward singular 0.3369
+d 1.3056 own sigma 0.1195 reach toward singular 0.1685
+d 1.1372 own sigma 0.1179 reach toward singular 0.1685
+d 0.9687 own sigma 0.1151 reach toward singular 0.1685
+d 0.8002 own sigma 0.1158 reach toward singular 0.1685
+d 0.6318 own sigma 0.1156 reach toward singular 0.1685
+d 0.4633 own sigma 0.1172 reach toward singular 0.0000
+d 0.2948 own sigma 0.1225 reach toward singular 0.0779
+d 0.2169 own sigma 0.1232 reach toward singular 0.0573
+d 0.1595 own sigma 0.1293 reach toward singular 0.0732
+d 0.1174 own sigma 0.1235 reach toward singular 0.0921
+d 0.0863 own sigma 0.1232 reach toward singular 0.0834  (reaches end)
+d 0.0635 own sigma 0.1242 reach toward singular 0.0606  (reaches end)
+d 0.0467 own sigma 0.1245 reach toward singular 0.0438  (reaches end)
+d 0.0344 own sigma 0.1244 reach toward singular 0.0314  (reaches end)
+d 0.0253 own sigma 0.1232 reach toward singular 0.0223  (reaches end)
+d 0.0186 own sigma 0.1227 reach toward singular 0.0157  (reaches end)
+d 0.0137 own sigma 0.1225 reach toward singular 0.0107  (reaches end)
+d 0.0101 own sigma 0.1226 reach toward singular 0.0071  (reaches end)
+d 0.0074 own sigma 0.1228 reach toward singular 0.0045  (reaches end)
+d 0.0054 own sigma 0.1229 reach toward singular 0.0025  (reaches end)
+d 0.0040 own sigma 0.1230 reach toward singular 0.0011  (reaches end)
+d 0.0029 own sigma 0.1231 reach toward singular 0.0000
+fit reach ~ d^-0.77 over 3 shapes (d 0.1174-0.2169)
