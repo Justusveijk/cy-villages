@@ -48,3 +48,11 @@ the real question and needs networks or far more points near the node.
 ## Limits
 One singular shape, one path, classical k <= 3; sigma is an average over points, so it can miss
 localised error by construction (a local error measure near z* would be the next CPU check).
+
+## Correction noted for nights 15-16 (from the GPU reach study, PR 11, reach/RESULTS.md, 31 Dec)
+Nights 15-16 counted villages with a box formula (product over directions of 1.4 / 2r). That ignores
+that errors along several directions add up, so it undercounts: PR 11's covering estimate (share of
+directions covered, sin(r)^22) gives at least 10^11-10^12 at sigma 0.08. The 10^2 (night 15) and
+10^7 (night 16) whole-family counts are too low and are superseded by PR 11. Night 17's path counts
+are measured directly on a 1-D path, so the box formula does not enter; only its extrapolation to
+sigma 0.02-0.08 uses night 16's exponent.
