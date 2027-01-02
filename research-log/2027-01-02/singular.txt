@@ -1,0 +1,5 @@
+condition rank (expect 5): 5 singular values [249.6245 114.2967  67.1498  47.3218  34.7117   0.       0.    ]
+|P(z*)| 6.780229729928199e-15 max|dP(z*)| 1.6328961570311263e-14
+images under the group: max |P|,|dP| = 5.576635996375892e-14
+base0: degeneration score (1st pct / median of |grad P|) 0.6006, min 5.98e-02
+singular: degeneration score (1st pct / median of |grad P|) 0.4501, min 2.07e-02
